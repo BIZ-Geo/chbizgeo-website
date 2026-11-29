@@ -21,7 +21,7 @@
   "page": "Startseite",
   "url": "index.html",
   "title": "Nächste Veranstaltungen",
-  "text": "Aus dem Kalender Die Terminliste wird direkt aus der Veranstaltungsdatenbank gespeist. 28 Okt Alpine Fernerkundung 28.–30.10.2026 · Davos Kurs 20 Nov Mobile Mapping mit SLAM-Technologie 08:30 – 16:30 Uhr · Inforama Rütti Kurs 27 Nov Abschlussfeier Fachausweis Geomatiktechnik 2026 18:00 – 21:00 Uhr · Bern, Hotel Kreuz Highlight 03 Dez Modulabschluss Bautechnik (S8-26) 17:00 – 19:00 Uhr · PH Zürich Prüfung Ausgewählte Höhepunkte im Jahr – auch Hinweise unserer Partnerschulen. 28.–30. Oktober 2026 · Davos Dreitägiger Praxiskurs in hochalpiner Umgebung. 20. November 2026 · Inforama Rütti 27. November 2026 · Bern, Hotel Kreuz Feierliche Übergabe der eidg. Fachausweise Geomatiktechnik."
+  "text": "Aus dem Kalender Die Terminliste wird direkt aus der Veranstaltungsdatenbank gespeist. 03 Dez Modulabschluss Bautechnik (S8-26) 17:00 – 19:00 Uhr · PH Zürich Prüfung Ausgewählte Höhepunkte im Jahr – auch Hinweise unserer Partnerschulen. 3. Dezember 2026 · FHNW · Muttenz Infoanlässe und „Student for a day“ zum Bachelorstudium Geomatik an der FHNW. Partner · FHNW 8. Dezember 2026 · Inforama Rütti"
  },
  {
   "page": "Startseite",
@@ -99,13 +99,13 @@
   "page": "Weiterbildung",
   "url": "weiterbildung.html#fachgebiete",
   "title": "Fachgebiete",
-  "text": "Fachgebiete Fünf Fachgebiete bündeln das gesamte Kursangebot. Amtliche Vermessung, Fixpunkte, Erfassungstechnik und Ingenieurvermessung. Alpine Fernerkundung Amtliche Vermessung Baugrund / Geologie Digitale Photogrammetrie Fehlertheorie Fixpunktnetze Fixpunktnetze mit rmDATA Geodatenmodell der amtlichen Vermessung DMAV Grundbuchrechte / Rechte Hydrologie und Wasserbau Ingenieurvermessung IoT und Sensorik mit RaspberryPi Klimawandel sichtbar machen Messtechnik Mobilität & Infrastruktur ÖREB & DMAV Raumplanung Technisches Rechnen Umwelttechnik Werkleitungskataster Geodatenmodellierung, Analyse, Publikation und Geodateninfrastrukturen. Datenbank Datenbankverarbeitung FME GIS Betriebsorganisation GIS Kompetenz GIS Werkstatt Interlis QGIS Vertiefung und OGD Netzinformationssysteme Python – Geodatenverarbeitung Punktwolken, Fernerkundung, Modellierung und Visualisierung. Additive Fertigung Bau"
+  "text": "Fachgebiete Fünf Fachgebiete bündeln das gesamte Kursangebot. Amtliche Vermessung, Fixpunkte, Erfassungstechnik und Ingenieurvermessung. Alpine Fernerkundung Amtliche Vermessung Baugrund / Geologie Digitale Photogrammetrie Fehlertheorie Fixpunktnetze Fixpunktnetze mit rmDATA Geodatenmodell der amtlichen Vermessung DMAV Grundbuchrechte / Rechte Ingenieurvermessung IoT und Sensorik mit RaspberryPi Klimawandel sichtbar machen Messtechnik Mobilität & Infrastruktur ÖREB & DMAV Raumplanung Technisches Rechnen Umwelttechnik Wasserbau / Hydrologie Werkleitungskataster Geodatenmodellierung, Analyse, Publikation und Geodateninfrastrukturen. Datenbank Datenbankverarbeitung FME GIS Betriebsorganisation GIS Kompetenz GIS Werkstatt Interlis Netzinformationssysteme Python – Geodatenverarbeitung QGIS Vertiefung und OGD Punktwolken, Fernerkundung, Modellierung und Visualisierung. 3D-Geodatenerfassung 3D-"
  },
  {
   "page": "Weiterbildung",
   "url": "weiterbildung.html#kurse",
   "title": "Aktuelle Kurse",
-  "text": "Nächste Durchführungen Kurs S8-26 Alpine Fernerkundung 28.–30. Oktober 2026 · Davos Kurs B1-2026 Berufsbildnerkurs 3. November 2026 Einzelkurs Mobile Mapping mit SLAM-Technologie 20. November 2026 · Inforama Rütti Jeder Kurs trägt das Eyecatcher-Motiv seines Moduls – die Kachelfläche entspricht der Motivfarbe (Basismodule Greige, Wahlmodule Secondary Navy). Im Livebetrieb wird diese Liste aus der Veranstaltungsdatenbank gefüllt und lässt sich nach Fachgebiet, Datum, Ort und Sprache filtern."
+  "text": "Nächste Durchführungen Einzelkurs 3D-Objekte aus Bilddaten digital rekonstruieren 8. Dezember 2026 · Inforama Rütti Jeder Kurs trägt das Eyecatcher-Motiv seines Moduls – die Kachelfläche entspricht der Motivfarbe (Basismodule Greige, Wahlmodule Secondary Navy). Im Livebetrieb wird diese Liste aus der Veranstaltungsdatenbank gefüllt und lässt sich nach Fachgebiet, Datum, Ort und Sprache filtern."
  },
  {
   "page": "Weiterbildung",
@@ -123,13 +123,13 @@
   "page": "Veranstaltungen",
   "url": "veranstaltungen.html",
   "title": "Kommende Veranstaltungen",
-  "text": "Alle Termine 28 Okt Alpine Fernerkundung 28.–30.10.2026 · Davos Kurs 28 Okt Infoanlass Bachelor Geomatik FHNW · Muttenz Anlass 30 Okt Dozentinnen- und Dozentenkonferenz Zürich 18:00 – 21:00 Uhr · PH Zürich Anlass 31 Okt Datenmodelle (B4-2026) 08:30 – 16:30 Uhr · PH Zürich Unterricht 03 Nov Berufsbildnerkurs 08:30 – 16:30 Uhr Kurs 05 Nov Infoanlass Bachelor Geomatik FHNW · Muttenz Anlass 13 Nov ÖREB & DMAV (S1-26) 08:30 – 16:30 Uhr · PH Zürich Unterricht 20 Nov Mobile Mapping mit SLAM-Technologie 08:30 – 16:30 Uhr · Inforama Rütti Kurs 24 Nov Infoanlass Bachelor Geomatik FHNW · Muttenz Anlass 26 Nov 3D-Geodatenerfassung und -verwaltung (S2-27) 26.–28.11.2026 Unterricht 27 Nov Abschlussfeier Fachausweis Geomatiktechnik 2026 18:00 – 21:00 Uhr · Bern, Hotel Kreuz Highlight 03 Dez Infoanlass Bachelor Geomatik FHNW · Muttenz Anlass 03 Dez Modulabschluss Bautechnik (S8-26) 17:00 – 19:00 Uhr · P"
+  "text": "Alle Termine 03 Dez Infoanlass Bachelor Geomatik FHNW · Muttenz Anlass 03 Dez Modulabschluss Bautechnik (S8-26) 17:00 – 19:00 Uhr · PH Zürich Prüfung 08 Dez 3D-Objekte aus Bilddaten digital rekonstruieren 08:30 – 16:30 Uhr · Inforama Rütti Kurs 10 Dez Modulabschluss Persönliche Kompetenzen (B1-2026) 17:00 – 19:00 Uhr · PH Zürich Prüfung Im Livebetrieb: Filter nach Typ (Unterricht, Prüfung, Kurs, Anlass, Frist), Sprachregion und Zeitraum sowie iCal-Abo pro Klasse."
  },
  {
   "page": "Veranstaltungen",
   "url": "veranstaltungen.html#highlights",
   "title": "Highlights",
-  "text": "Höhepunkte Ausgewählte Höhepunkte im Jahr – über den regulären Unterricht hinaus. Hier zeigen wir auch Hinweise unserer Partnerschulen. 28.–30. Oktober 2026 · Davos Dreitägiger Praxiskurs in hochalpiner Umgebung. Partner · FHNW FHNW · Muttenz Nächste Termine: 28.10., 5.11., 24.11. und 3.12.2026 Infoanlässe und „Student for a day“ zum Bachelorstudium Geomatik an der FHNW. 20. November 2026 · Inforama Rütti 27. November 2026 · Bern, Hotel Kreuz Feierliche Übergabe der eidg. Fachausweise Geomatiktechnik. 8. Dezember 2026 · Inforama Rütti"
+  "text": "Höhepunkte Ausgewählte Höhepunkte im Jahr – über den regulären Unterricht hinaus. Hier zeigen wir auch Hinweise unserer Partnerschulen. Partner · FHNW 3. Dezember 2026 · FHNW · Muttenz Infoanlässe und „Student for a day“ zum Bachelorstudium Geomatik an der FHNW. 8. Dezember 2026 · Inforama Rütti"
  },
  {
   "page": "Über uns",

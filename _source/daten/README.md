@@ -1,78 +1,97 @@
-# Inhalte pflegen (CSV)
+# Inhalte pflegen (Excel)
 
-Beschreibungen, Preise, Kursangebot und Kalender der Website stehen in CSV-Dateien –
-**je Sprachregion ein eigener Ordner**, jede Datei nur in der Sprache der Region:
+Module, Kurse, Fachgebiete und Termine der Website werden in **einer Excel-Datei je Sprachregion**
+gepflegt. Jede Datei enthält nur Inhalte in der Sprache ihrer Region:
 
-| Ordner | Region | Sprache der Inhalte | erscheint unter |
+| Datei | Region | Sprache | erscheint unter |
 |---|---|---|---|
-| `de/` | Deutschschweiz | Deutsch | `/de/` |
-| `fr/` | Romandie | Französisch | `/fr/` |
-| `it/` | Ticino | Italienisch | `/it/` |
+| `de/inhalte.xlsx` | Deutschschweiz | Deutsch | `/de/` |
+| `fr/inhalte.xlsx` | Romandie | Französisch | `/fr/` |
+| `it/inhalte.xlsx` | Ticino | Italienisch | `/it/` |
 
-Jeder Ordner enthält dieselben vier Dateien:
-
-| Datei | Inhalt | erscheint auf |
-|---|---|---|
-| `module.csv` | 13 Module: Titel, Kurzbeschreibung, Kompetenzen, Voraussetzungen, Kurse, Lektionen, Kosten | Modulseiten, Startseite, Fachausweis |
-| `fachgebiete.csv` | Die Fachgebiete mit Beschreibung | Weiterbildung |
-| `kursangebot.csv` | Alle Einzelkurse, je einem Fachgebiet zugeordnet | Weiterbildung |
-| `veranstaltungen.csv` | Termine (Unterricht, Kurse, Prüfungen, Anlässe, Fristen, Highlights) | Kalender, Startseite, Weiterbildung |
-
-Die Regionen sind vollständig getrennt: Ein Termin in `de/veranstaltungen.csv` erscheint nur auf
-den deutschsprachigen Seiten. Soll ein Anlass in mehreren Regionen erscheinen, wird er in jeder
+Die Regionen sind vollständig getrennt: Ein Termin in `de/inhalte.xlsx` erscheint nur auf den
+deutschsprachigen Seiten. Soll ein Anlass in mehreren Regionen erscheinen, wird er in jeder
 Region-Datei eingetragen (in der jeweiligen Sprache).
 
-Nach einer Änderung committen und pushen (oder direkt auf GitHub bearbeiten) – die GitHub Action
-baut und veröffentlicht die Site. Lokal vorab prüfen: `cd _source && ./build.sh`
-(zeigt je Region die Anzahl Module, Kurse und kommender Termine).
+## Ablauf
 
-## Format
+1. **Aktuelle Datei holen:** auf GitHub `_source/daten/<region>/inhalte.xlsx` öffnen → «Download raw file».
+   Immer mit der Datei aus dem Repo arbeiten, nicht mit einer alten Kopie.
+2. **In Excel ändern und speichern** (als `.xlsx`, Name unverändert `inhalte.xlsx`).
+3. **Hochladen:** auf GitHub in den Ordner `_source/daten/<region>/` wechseln → «Add file» →
+   «Upload files» → Datei hineinziehen → «Create a new branch … and start a pull request» → «Propose changes»
+   → «Create pull request».
+4. **Prüfung abwarten (1–2 Min.):** Die Action «Inhalte aus Excel übernehmen» prüft die Datei, erzeugt
+   die CSV-Dateien, committet sie in den Pull Request und schreibt einen Bericht als Kommentar
+   (✅ ok · ⚠️ Hinweise · ❌ Fehler). Bei ❌ die Excel-Datei korrigieren und erneut in **denselben** Branch
+   hochladen.
+5. **Kontrollieren und mergen:** Im Tab «Files changed» sind die Änderungen in den CSV-Dateien Zeile
+   für Zeile sichtbar. Passt alles → «Merge pull request». Die Website ist wenige Minuten später live.
 
-- **Trennzeichen Semikolon**, Kodierung **UTF-8** – so öffnet und speichert Excel (CH) die Dateien
-  direkt. Beim Speichern in Excel «CSV UTF-8 (durch Trennzeichen getrennt)» wählen.
-- **Spaltennamen** (erste Zeile) sind in allen Regionen gleich und bleiben deutsch – nicht umbenennen.
-- **Listen in einer Zelle** mit ` | ` trennen, z. B. `Präsentieren | Kommunizieren`.
-- **Ja/Nein-Spalten:** `ja` (auch `oui`, `sì`, `x`) oder leer.
-- **Datum:** `TT.MM.JJJJ` (auch `TT.MM.JJ` oder `JJJJ-MM-TT` wird erkannt).
-- Die **Reihenfolge der Zeilen** bestimmt die Reihenfolge auf der Website (Ausnahme: Termine,
-  die nach Datum sortiert werden).
+Die Website wird ausserdem jede Nacht neu gebaut – vergangene Termine verschwinden dadurch von selbst.
 
-## module.csv
+## Aufbau der Excel-Datei
 
+Blatt «Anleitung» enthält die Kurzfassung. **Blattnamen und Spaltentitel (Zeile 1) nicht ändern**;
+die Spaltentitel bleiben in allen Regionen deutsch. Dunkle Spaltentitel = Pflichtfelder.
+
+### Blatt «Module»
 | Spalte | Beispiel | Hinweis |
 |---|---|---|
-| `code` | `B1` | B1–B5, S1–S8; bestimmt Seitenname `modul-b1.html` und Eyecatcher-Bild |
-| `art` | `Basismodul` / `Wahlmodul` (FR `Module de base` / `Module à option`, IT `Modulo di base` / `Modulo a scelta`) | |
-| `lektionen` | `68` | nur die Zahl |
-| `kosten_chf` | `1600` | nur die Zahl, wird als `CHF 1'600` angezeigt |
-| `titel`, `kurzbeschreibung` | | |
-| `kompetenzen`, `voraussetzungen`, `kurse` | | Listen mit ` \| ` |
+| Code | `B1` | B1–B5, S1–S8; bestimmt Seite `modul-b1.html` und Eyecatcher-Bild |
+| Titel | `Persönliche Kompetenzen` | |
+| Modultyp | `Basismodul` / `Wahlmodul` (FR `Module de base` / `Module à option`, IT `Modulo di base` / `Modulo a scelta`) | |
+| Lektionen | `68` | Zahl |
+| Kosten CHF | `1600` | Zahl (auch «CHF 1'600.-» wird erkannt) |
+| Kurzbeschreibung | | ein Satz unter dem Modultitel |
+| Kompetenzen | | **eine Angabe pro Zeile** (Zeilenumbruch in der Zelle: Alt+Enter, Mac: ctrl+option+Enter) |
+| Voraussetzungen | | eine Angabe pro Zeile |
+| Modulseite (Quelle) | | nur zur Information |
 
-## fachgebiete.csv / kursangebot.csv
+### Blatt «Kurse»
+| Spalte | Hinweis |
+|---|---|
+| Modul | `B1` oder `B1 Persönliche Kompetenzen`; leer bei Kursen ausserhalb der Module |
+| Fachgebiet | ID aus dem Blatt «Fachgebiete» (z. B. `gis`); nur Kurse **mit Fachgebiet** erscheinen im Kursangebot (Weiterbildung) |
+| Kurstitel | Pflicht. Kurse mit Modul erscheinen auf der Modulseite in der Reihenfolge der Zeilen; das Kursangebot wird alphabetisch sortiert |
+| Beschreibung, Voraussetzungen, Ziel, Inhalt | Kursdetails (werden übernommen, auf der Website noch nicht angezeigt) |
+| Unterrichtszeit (Lektionen), Kurskosten | Zahl wird übernommen (`24 (3 Tage)` → 24, `CHF 950.-` → 950) |
+| Kursseite (Quelle), Bemerkung | nur zur Information |
 
-`fachgebiete.csv`: `id` (kurzer Schlüssel, z. B. `gis`), `titel`, `beschreibung`.
-`kursangebot.csv`: `fachgebiet` (= `id` aus fachgebiete.csv) und `kurs`.
+### Blatt «Fachgebiete»
+`ID` (kurzer Schlüssel, z. B. `gis`), `Titel`, `Beschreibung`.
 
-## veranstaltungen.csv
-
+### Blatt «Termine»
 | Spalte | Beispiel | Hinweis |
 |---|---|---|
-| `datum` | `22.10.2026` | Pflicht |
-| `bis` | `24.10.2026` | nur bei mehrtägigen Anlässen |
-| `zeit` | `08:30 – 16:30` oder `ganztägig` | ohne «Uhr»; wird je Sprache formatiert (FR `08h30`) |
-| `ort` | `PH Zürich` | in der Sprache der Region eintragen |
-| `typ` | DE `Unterricht`, `Kurs`, `Prüfung`, `Anlass`, `Frist`, `Highlight` · FR `Enseignement`, `Cours`, `Examen`, `Événement`, `Délai`, `Temps fort` · IT `Lezione`, `Corso`, `Esame`, `Evento`, `Scadenza`, `Highlight` | |
-| `klasse` | `S8-26` | optional; bei Kursen als «Kurs S8-26» angezeigt |
-| `modul` | `S8` | optional; Eyecatcher-Bild bei «Aktuelle Kurse» |
-| `partner` | `FHNW` | optional; zeigt «Partner · FHNW» auf der Highlight-Kachel |
-| `startseite` | `ja` | Termin erscheint auf der Startseite (max. 5; Highlights mit `ja` haben dort Vorrang) |
-| `highlight` | `ja` | erscheint als Kachel unter «Highlights»; gleiche Titel werden zu einer Kachel mit allen Daten zusammengefasst |
-| `titel` | | |
-| `text` | | Beschreibung auf der Highlight-Kachel (optional) |
+| Datum | `22.10.2026` | Pflicht; als Datum eingeben |
+| Bis | `24.10.2026` | nur bei mehrtägigen Anlässen |
+| Zeit | `08:30 – 16:30` oder `ganztägig` | ohne «Uhr»; wird je Sprache formatiert (FR `08h30`) |
+| Ort | `PH Zürich` | in der Sprache der Region |
+| Typ | Auswahlliste: DE `Unterricht`, `Kurs`, `Prüfung`, `Anlass`, `Frist`, `Highlight` · FR `Enseignement`, `Cours`, `Examen`, `Événement`, `Délai`, `Temps fort` · IT `Lezione`, `Corso`, `Esame`, `Evento`, `Scadenza`, `Highlight` | Pflicht |
+| Klasse | `S8-26` | optional; bei Kursen als «Kurs S8-26» angezeigt |
+| Modul | `S8` | optional; Eyecatcher-Bild bei «Aktuelle Kurse» |
+| Partner | `FHNW` | optional; «Partner · FHNW» auf der Highlight-Kachel |
+| Startseite | `ja` | Termin erscheint auf der Startseite (max. 5; Highlights mit `ja` haben dort Vorrang) |
+| Highlight | `ja` | Kachel unter «Highlights»; gleiche Titel werden zu einer Kachel mit allen Daten zusammengefasst |
+| Titel | | Pflicht |
+| Text | | Beschreibung auf der Highlight-Kachel (optional) |
 
-**Vergangene Termine** werden beim Bauen automatisch ausgeblendet. Die Website wird jede Nacht
-und nach jedem Push auf `_source/` von einer GitHub Action neu gebaut – eine CSV-Änderung, die
-direkt auf GitHub bearbeitet und committet wird, ist nach wenigen Minuten live.
-«Aktuelle Kurse» (Weiterbildung) zeigt die nächsten drei Termine vom Typ `Kurs`.
-Ist eine Region-Datei ohne kommende Termine, zeigt die Website einen Hinweis
+Vergangene Termine werden nicht angezeigt und dürfen stehen bleiben. «Aktuelle Kurse» (Weiterbildung)
+zeigt die nächsten drei Termine vom Typ Kurs. Ohne kommende Termine erscheint ein Hinweis
 («Aktuell sind keine Termine eingetragen.»).
+
+## Die CSV-Dateien
+
+`module.csv`, `fachgebiete.csv`, `kursangebot.csv`, `veranstaltungen.csv` und `kurse.csv` in jedem
+Region-Ordner werden **automatisch aus `inhalte.xlsx` erzeugt** und vom Website-Build gelesen.
+**Nicht von Hand ändern** – sie werden beim nächsten Import überschrieben. Sie dienen dazu, Änderungen
+im Pull Request nachvollziehbar zu machen.
+
+Lokal (mit Python und `openpyxl`, Installation: `python3 -m pip install openpyxl`):
+
+```bash
+python3 _source/_build/xlsx_import.py            # alle Regionen: prüfen + CSV schreiben
+python3 _source/_build/xlsx_import.py --pruefen  # nur prüfen
+cd _source && ./build.sh                         # Vorschau nach _source/_site/
+```

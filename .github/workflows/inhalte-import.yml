@@ -1,0 +1,89 @@
+name: Inhalte aus Excel übernehmen
+
+# Wird eine inhalte.xlsx (je Region unter _source/daten/<region>/) in einem Pull Request
+# geändert, prüft dieser Workflow die Datei, erzeugt daraus die CSV-Dateien, committet sie
+# in denselben PR und schreibt einen Prüfbericht als Kommentar. Bei Fehlern schlägt er fehl.
+on:
+  pull_request:
+    paths:
+      - "_source/daten/**/inhalte.xlsx"
+      - "_source/_build/xlsx_import.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: inhalte-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  import:
+    # nur für Branches dieses Repos (bei Forks fehlen die Schreibrechte)
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    env:
+      TZ: Europe/Zurich
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - run: pip install openpyxl==3.1.5
+
+      - name: Excel prüfen und CSV erzeugen
+        id: import
+        continue-on-error: true
+        run: python3 _source/_build/xlsx_import.py --bericht "$RUNNER_TEMP/bericht.md"
+
+      - name: Site testweise bauen
+        id: build
+        if: steps.import.outcome == 'success'
+        continue-on-error: true
+        run: |
+          cd _source
+          ./build.sh > "$RUNNER_TEMP/build.log" 2>&1 || { tail -20 "$RUNNER_TEMP/build.log"; exit 1; }
+          {
+            echo "### Testbuild"
+            grep -E '^  /(de|fr|it)/:' "$RUNNER_TEMP/build.log" | sed 's/^  /- /'
+          } >> "$RUNNER_TEMP/bericht.md"
+
+      - name: CSV in den Pull Request committen
+        if: steps.import.outcome == 'success' && steps.build.outcome == 'success'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _source/daten
+          if git diff --cached --quiet; then
+            echo "" >> "$RUNNER_TEMP/bericht.md"
+            echo "CSV-Dateien waren bereits aktuell." >> "$RUNNER_TEMP/bericht.md"
+          else
+            git commit -m "CSV aus inhalte.xlsx aktualisiert"
+            git push
+            echo "" >> "$RUNNER_TEMP/bericht.md"
+            echo "CSV-Dateien aktualisiert und in diesen PR committet – Änderungen im Tab «Files changed»." >> "$RUNNER_TEMP/bericht.md"
+          fi
+
+      - name: Bericht als Kommentar
+        if: always() && github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          [ -f "$RUNNER_TEMP/bericht.md" ] || echo "Import konnte nicht laufen – siehe Actions-Log." > "$RUNNER_TEMP/bericht.md"
+          if [ "${{ steps.build.outcome }}" = "failure" ]; then
+            { echo ""; echo "❌ **Testbuild fehlgeschlagen:**"; echo '```'; tail -20 "$RUNNER_TEMP/build.log"; echo '```'; } >> "$RUNNER_TEMP/bericht.md"
+          fi
+          gh pr comment "$PR" --edit-last --body-file "$RUNNER_TEMP/bericht.md" 2>/dev/null \
+            || gh pr comment "$PR" --body-file "$RUNNER_TEMP/bericht.md"
+
+      - name: Bei Fehlern abbrechen
+        if: steps.import.outcome == 'failure' || steps.build.outcome == 'failure'
+        run: |
+          echo "Die Excel-Datei enthält Fehler – Details im PR-Kommentar bzw. oben im Log."
+          exit 1

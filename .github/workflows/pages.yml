@@ -1,6 +1,7 @@
 name: Website bauen und veröffentlichen
 
-# Baut die Site frisch aus _source/ (inkl. CSV-Daten) nach _source/_site/ und veröffentlicht
+# Übernimmt die Inhalte aus den Excel-Dateien (daten/<region>/inhalte.xlsx → CSV), baut die Site
+# frisch aus _source/ nach _source/_site/ und veröffentlicht
 # diesen Ordner auf GitHub Pages – im Repo liegt kein Build-Output.
 # Täglich neu, damit vergangene Termine verschwinden; ausserdem bei Änderungen an _source/.
 # Voraussetzung: Settings → Pages → Source = "GitHub Actions".
@@ -34,6 +35,11 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+
+      - run: pip install openpyxl==3.1.5
+
+      - name: Inhalte aus Excel übernehmen
+        run: python3 _source/_build/xlsx_import.py   # bricht bei Fehlern ab – live bleibt dann der alte Stand
 
       - name: Site bauen
         run: |
