@@ -1,20 +1,34 @@
 ﻿datum;bis;zeit;ort;typ;klasse;modul;partner;startseite;highlight;titel;text
-22.10.2026;;12:45 – 20:30;;Unterricht;S7-26;S7;;ja;;Fixpunktnetze (S7-26);
-22.10.2026;;;FHNW · Muttenz;Anlass;;;FHNW;;ja;Infoanlass Bachelor Geomatik;Infoanlässe und „Student for a day“ zum Bachelorstudium Geomatik an der FHNW.
-23.10.2026;24.10.2026;;PH Zürich;Unterricht;S8-26;S8;;;;Wasserbau / Hydrologie (S8-26);
-27.10.2026;;08:30 – 16:30;PH Zürich;Unterricht;B2-2026;B2;;;;Kommunizieren (B2-2026);
-28.10.2026;30.10.2026;;Davos;Kurs;S8-26;S8;;ja;ja;Alpine Fernerkundung;Dreitägiger Praxiskurs in hochalpiner Umgebung.
-28.10.2026;;;FHNW · Muttenz;Anlass;;;FHNW;;ja;Infoanlass Bachelor Geomatik;Infoanlässe und „Student for a day“ zum Bachelorstudium Geomatik an der FHNW.
-30.10.2026;;18:00 – 21:00;PH Zürich;Anlass;;;;;;Dozentinnen- und Dozentenkonferenz Zürich;
-31.10.2026;;08:30 – 16:30;PH Zürich;Unterricht;B4-2026;B4;;;;Datenmodelle (B4-2026);
-03.11.2026;;08:30 – 16:30;;Kurs;B1-2026;B1;;;;Berufsbildnerkurs;
-05.11.2026;;;FHNW · Muttenz;Anlass;;;FHNW;;ja;Infoanlass Bachelor Geomatik;Infoanlässe und „Student for a day“ zum Bachelorstudium Geomatik an der FHNW.
-13.11.2026;;08:30 – 16:30;PH Zürich;Unterricht;S1-26;S1;;;;ÖREB & DMAV (S1-26);
-20.11.2026;;08:30 – 16:30;Inforama Rütti;Kurs;;S2;;ja;ja;Mobile Mapping mit SLAM-Technologie;
-24.11.2026;;;FHNW · Muttenz;Anlass;;;FHNW;;ja;Infoanlass Bachelor Geomatik;Infoanlässe und „Student for a day“ zum Bachelorstudium Geomatik an der FHNW.
-26.11.2026;28.11.2026;;;Unterricht;S2-27;S2;;;;3D-Geodatenerfassung und -verwaltung (S2-27);
-27.11.2026;;18:00 – 21:00;Bern, Hotel Kreuz;Highlight;;;;ja;ja;Abschlussfeier Fachausweis Geomatiktechnik 2026;Feierliche Übergabe der eidg. Fachausweise Geomatiktechnik.
-03.12.2026;;17:00 – 19:00;PH Zürich;Prüfung;S8-26;S8;;ja;;Modulabschluss Bautechnik (S8-26);
-03.12.2026;;;FHNW · Muttenz;Anlass;;;FHNW;;ja;Infoanlass Bachelor Geomatik;Infoanlässe und „Student for a day“ zum Bachelorstudium Geomatik an der FHNW.
-08.12.2026;;08:30 – 16:30;Inforama Rütti;Kurs;;S2;;;ja;3D-Objekte aus Bilddaten digital rekonstruieren;
-10.12.2026;;17:00 – 19:00;PH Zürich;Prüfung;B1-2026;B1;;;;Modulabschluss Persönliche Kompetenzen (B1-2026);
+30.11.2026;;08:30 – 16:30;PH ZH;Unterricht;B4-2026;B4;;;;Datenbank (B4-2026);
+01.12.2026;;08:30 – 16:30;PH ZH;Unterricht;B2-2026;B2;;;;Präsentieren (B2-2026);
+03.12.2026;;;;Anlass;;;FHNW;;ja;Infoanlässe und “Student for a day”-Termine im Bachelor in Geomatik Herbstsemester 2026;
+03.12.2026;;17:00 – 19:00;PH ZH;Prüfung;S8-26;S8;;;;Modulabschluss Bautechnik (S8-26);
+04.12.2026;;08:30 – 12:00;PH ZH;Unterricht;S2-27;S2;;;;3D-Geodatenerfassung (S2-27);
+04.12.2026;;08:30 – 16:30;;Unterricht;S2-27;S2;;;;3D-Geodatenerfassung (S2-27);
+04.12.2026;;08:30 – 16:30;PH ZH;Unterricht;B4-2026;B4;;;;Datenbank (B4-2026);
+04.12.2026;;13:00 – 16:30;;Unterricht;S2-27;S2;;;;3D-Geodatenverwaltung (S2-27);
+05.12.2026;;08:30 – 16:30;;Unterricht;S2-27;S2;;;;3D-Geodatenerfassung (S2-27);
+10.12.2026;;;;Anlass;;;FHNW;;ja;Infoanlässe und “Student for a day”-Termine im Bachelor in Geomatik Herbstsemester 2026;
+10.12.2026;;17:00 – 19:00;PH ZH;Prüfung;B1-2026;B1;;;;Modulabschluss Pers. Kompetenz (B1-2026);
+14.12.2026;;08:30 – 16:30;PH ZH;Prüfung;B2-2026;B2;;;;"Modulabschluss Kommunikation; Präsentieren (B2-2026)";
+05.01.2027;;08:30 – 16:30;PH ZH;Unterricht;S2-27;S2;;;;Additive Fertigung (S2-27);
+06.01.2027;;08:30 – 16:30;PH ZH;Unterricht;S2-27;S2;;;;Additive Fertigung (S2-27);
+07.01.2027;;08:30 – 16:30;PH ZH;Unterricht;B4-2026;B4;;;;Interlis (B4-2026);
+08.01.2027;;08:30 – 16:30;PH ZH;Unterricht;B4-2026;B4;;;;Interlis (B4-2026);
+13.01.2027;;08:30 – 16:30;PH ZH;Unterricht;B4-2026;B4;;;;Interlis (B4-2026);
+14.01.2027;;17:00 – 19:00;PH ZH;Prüfung;B4-2026;B4;;;;Modulabschluss Geomatik + IT, Teil1 (B4-2026);
+15.01.2027;;09:00 – 16:00;PH ZH;Unterricht;S2-27;S2;;;;BIM-Datenmanagement (S2-27);
+20.01.2027;;08:30 – 16:30;FHNW in Olten, Gebäude OVR an der Von Roll-Strasse 10;Unterricht;S3-27;S3;;;;Mobilität & Infrastruktur (S3-27);
+21.01.2027;;17:00 – 19:00;PH ZH;Prüfung;S7-26;S7;;;;Modulabschluss Fixpunkte (S7-26);
+22.01.2027;;08:30 – 16:30;PH ZH;Unterricht;S2-27;S2;;;;BIM-Datenmanagement (S2-27);
+27.01.2027;;08:30 – 16:30;FHNW in Olten, Gebäude OVR an der Von Roll-Strasse 10;Unterricht;S3-27;S3;;;;Mobilität & Infrastruktur (S3-27);
+28.01.2027;;17:00 – 19:00;PH ZH;Prüfung;S1-26;S1;;;;Modulabschluss Amtliche Vermessung (S1-26);
+29.01.2027;;08:00 – 16:30;PH ZH;Unterricht;S2-27;S2;;;;BIM-Datenmanagement (S2-27);
+01.02.2027;;08:30 – 16:30;OST Ostschweizer Fachhochschule;Unterricht;S3-27;S3;;;;Umwelttechnik (S3-27);
+05.02.2027;;08:30 – 16:30;PH ZH;Unterricht;S2-27;S2;;;;BIM-Datenmanagement (S2-27);
+08.02.2027;;08:30 – 16:30;OST Ostschweizer Fachhochschule;Unterricht;S3-27;S3;;;;Umwelttechnik (S3-27);
+11.02.2027;;17:00 – 19:00;PH ZH;Prüfung;B4-2026;B4;;;;Modulabschluss Geomatik + IT, Teil2 (B4-2026);
+12.02.2027;;08:30 – 16:30;Online;Unterricht;S3-27;S3;;;;Raumplanung (S3-27);
+01.03.2027;;08:30 – 16:30;Online;Unterricht;S3-27;S3;;;;Raumplanung (S3-27);
+04.03.2027;;17:00 – 19:00;PH ZH;Prüfung;S2-26;S2;;;;Modulabschluss 3D Geodaten (S2-26);
+05.03.2027;;;;Frist;;;;;ja;Anmeldeschluss Abschlussarbeit eidg. Fachausweis für Session 2027-2;

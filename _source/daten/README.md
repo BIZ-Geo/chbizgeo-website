@@ -38,14 +38,15 @@ die Spaltentitel bleiben in allen Regionen deutsch. Dunkle Spaltentitel = Pflich
 ### Blatt «Module»
 | Spalte | Beispiel | Hinweis |
 |---|---|---|
-| Code | `B1` | B1–B5, S1–S8; bestimmt Seite `modul-b1.html` und Eyecatcher-Bild |
+| Code | `B1` | z. B. B1–B5/S1–S8 (DE), B1–B5/S1–S10 (FR), O1–O5/F1–F9 (IT); bestimmt die Seite `modul-b1.html` |
 | Titel | `Persönliche Kompetenzen` | |
-| Modultyp | `Basismodul` / `Wahlmodul` (FR `Module de base` / `Module à option`, IT `Modulo di base` / `Modulo a scelta`) | |
-| Lektionen | `68` | Zahl |
+| Modultyp | `Basismodul` / `Wahlmodul` (FR `Module de base` / `Module à choix`, IT `Modulo obbligatorio` / `Modulo facoltativo`) | |
+| Lektionen | `68` | Zahl; leer = wird auf der Modulseite weggelassen |
 | Kosten CHF | `1600` | Zahl (auch «CHF 1'600.-» wird erkannt) |
 | Kurzbeschreibung | | ein Satz unter dem Modultitel |
 | Kompetenzen | | **eine Angabe pro Zeile** (Zeilenumbruch in der Zelle: Alt+Enter, Mac: ctrl+option+Enter) |
 | Voraussetzungen | | eine Angabe pro Zeile |
+| Bild | `S3` | Eyecatcher-Motiv aus `assets/eyecatcher/` (B1–B5 greige für Basis-, S1–S8 navy für Wahlmodule); leer = gleich wie der Code. Nötig, wenn Code und Thema nicht zum Motiv passen (z. B. FR S1 Gestion du territoire → `S3`) |
 | Modulseite (Quelle) | | nur zur Information |
 
 ### Blatt «Kurse»

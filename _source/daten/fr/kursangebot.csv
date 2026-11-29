@@ -1,59 +1,49 @@
 ﻿fachgebiet;kurs
 geomatik;Aménagement du territoire
-geomatik;Cadastre des conduites
+geomatik;Bases MO
 geomatik;Calcul technique
-geomatik;Droits du registre foncier / droits
-geomatik;Génie topographique
-geomatik;IoT et capteurs avec Raspberry Pi
+geomatik;Cartographie mobile avec la technologie SLAM
+geomatik;Géologie et technique du sol
+geomatik;Hydrologie et hydraulique
+geomatik;Installations techniques
+geomatik;Mensuration de chantier
 geomatik;Mensuration officielle
-geomatik;Mobilité & infrastructures
-geomatik;Modèle de géodonnées de la mensuration officielle MD.MO
-geomatik;Ouvrages hydrauliques / hydrologie
-geomatik;Photogrammétrie numérique
-geomatik;RDPPF & MD.MO
-geomatik;Rendre visible le changement climatique
-geomatik;Réseaux de points fixes
-geomatik;Réseaux de points fixes avec rmDATA
-geomatik;Sol de fondation / géologie
-geomatik;Technique environnementale
-geomatik;Techniques de mesure
-geomatik;Télédétection alpine
+geomatik;Mensuration technique et industrielle
+geomatik;Mobilité infrastructures
+geomatik;Photogrammétrie
+geomatik;Reconstruction numérique 3D d’objets à partir d’images
+geomatik;Registre foncier / droit
+geomatik;Réseaux points fixes & GNSS
+geomatik;Statistique de construction
+geomatik;Technique de génie-rural et environnement
+geomatik;Technique des instruments
 geomatik;Théorie des erreurs
-gis;Atelier SIG
+gis;Additive Fertigung (en allemand)
+gis;Analyse et publications 3D
 gis;Base de données
-gis;Compétences SIG
-gis;Interlis I + II
-gis;Organisation de l'exploitation SIG
-gis;Python – traitement de géodonnées
-gis;QGIS approfondissement et OGD
-gis;Systèmes d'information de réseaux
-gis;Traitement de bases de données FME
-3d;Acquisition de géodonnées 3D
-3d;BIM : introduction à la méthode BIM et laboratoire
-3d;BIM et COBie : bases et technologies
-3d;Fabrication additive
-3d;Gestion de géodonnées 3D
-3d;Gestion des données BIM
-3d;Mensuration de chantier et BIM
-3d;Mobile mapping avec la technologie SLAM
-3d;Reconstruire numériquement des objets 3D à partir d'images
-3d;rmDATA 3DWorx to BIM
-projekt;Atelier-séminaire pour formateurs et formatrices
-projekt;Clients
-projekt;Communiquer
-projekt;Compétence personnelle
-projekt;Cours de formateur en entreprise
-projekt;Diriger une équipe – pour responsables d'équipe en géomatique et ingénierie
-projekt;État et économie
-projekt;Gestion de la qualité
-projekt;Gestion de projet
-projekt;L'IA au quotidien professionnel – atelier
-projekt;Normes
-projekt;Présenter
-projekt;Techniques de travail
-informatik;Droit informatique
-informatik;Formats de données, interfaces, XML
-informatik;Gestion des données informatiques
+gis;Bases SIT
+gis;BD pratique
+gis;Gestion de données 3D
+gis;Gestion SIT
+gis;Interlis I et II
+gis;Projet SIT
+gis;Python – Geodatenverarbeitung (en allemand)
+gis;Saisie de données 3D
+gis;SIG Mobile
+gis;Systèmes d’information réseaux
+gis;Traitement de données
+gis;Web SIG
+informatik;Formats, interfaces, XML
 informatik;Modèles de données
-informatik;Projet informatique
-informatik;Sécurité informatique
+informatik;TI Droit et sécurité
+informatik;TI Gestion de données
+projekt;Client, offre et devis
+projekt;Communication
+projekt;Compétence personnelle
+projekt;Economie de marché
+projekt;Formation des apprentis
+projekt;Gestion de projet
+projekt;Management de la qualité
+projekt;Normes
+projekt;Présentation
+projekt;Technique de travail

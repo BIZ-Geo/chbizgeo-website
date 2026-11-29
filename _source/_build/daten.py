@@ -42,6 +42,7 @@ TEXT = {
     "kurs": {"de": "Kurs", "fr": "Cours", "it": "Corso"},
     "einzelkurs": {"de": "Einzelkurs", "fr": "Cours individuel", "it": "Corso singolo"},
     "partner": {"de": "Partner", "fr": "Partenaire", "it": "Partner"},
+    "bereit": {"de": "Bereit für Modul {code}?", "fr": "Prêt·e pour le module {code} ?", "it": "Pronto per il modulo {code}?"},
     "naechste": {"de": "Nächste Termine:", "fr": "Prochaines dates :", "it": "Prossime date:"},
     "und": {"de": "und", "fr": "et", "it": "e"},
     "ganztaegig": {"de": "Ganztägig", "fr": "Toute la journée", "it": "Intera giornata"},
@@ -61,6 +62,36 @@ TEXT = {
                      "fr": "module à option du cursus en technique de la géomatique chez BIZ Geo.",
                      "it": "modulo a scelta del ciclo di formazione in tecnica della geomatica presso BIZ Geo."},
 }
+
+ZAHLWORT = {
+    "de": ["null", "ein", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn",
+           "elf", "zwölf", "dreizehn", "vierzehn", "fünfzehn"],
+    "fr": ["zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix",
+           "onze", "douze", "treize", "quatorze", "quinze"],
+    "it": ["zero", "uno", "due", "tre", "quattro", "cinque", "sei", "sette", "otto", "nove", "dieci",
+           "undici", "dodici", "tredici", "quattordici", "quindici"],
+}
+SAETZE = {   # Sätze mit Anzahlen (Module/Fachgebiete je Region)
+    "modulzahl": {"de": "{b} Basismodule, {w} Wahlmodule", "fr": "{b} modules de base, {w} modules à option",
+                  "it": "{b} moduli di base, {w} moduli a scelta"},
+    "fachgebiete_lead": {"de": "{n} Fachgebiete bündeln das gesamte Kursangebot.",
+                         "fr": "{n} domaines regroupent l'ensemble de l'offre de cours.",
+                         "it": "{n} ambiti raggruppano l'intera offerta di corsi."},
+    "weiterbildung_desc": {"de": "Einzelkurse und Module von BIZ Geo in {n} Fachgebieten – berufsbegleitend und anerkannt.",
+                           "fr": "Cours individuels et modules de BIZ Geo dans {n} domaines – en emploi et reconnus.",
+                           "it": "Corsi singoli e moduli di BIZ Geo in {n} ambiti – in servizio e riconosciuti."},
+}
+
+
+def zahlwort(n):
+    return ZAHLWORT[REGION][n] if n < len(ZAHLWORT[REGION]) else str(n)
+
+
+def satz(schluessel, **zahlen):
+    """Satz mit ausgeschriebenen Zahlen in der Sprache der Region, erster Buchstabe gross."""
+    s = SAETZE[schluessel][REGION].format(**{k: zahlwort(v) for k, v in zahlen.items()})
+    return s[0].upper() + s[1:]
+
 
 # Typ-Spalte: die Begriffe dürfen in der Sprache der Region stehen; intern gilt der deutsche Name
 # (das Etikett auf der Website übersetzt translate_data.py)
@@ -173,7 +204,7 @@ def module():
     for z in lesen("module.csv"):
         code = z["code"].upper()
         art = z["art"].lower()
-        kind = "basis" if ("basis" in art or "base" in art) else "wahl"
+        kind = "basis" if any(w in art for w in ("basis", "base", "obbligator")) else "wahl"
         out[code.lower()] = {
             "code": code, "kind": kind,
             "title": z["titel"],
@@ -183,6 +214,7 @@ def module():
             "kurse": liste(z.get("kurse", "")),
             "lektionen": f"{z['lektionen']} {t('lektionen')}" if z.get("lektionen") else "",
             "kosten": chf(z["kosten_chf"]) if z.get("kosten_chf") else "",
+            "bild": (z.get("bild") or code).upper(),    # Eyecatcher-Motiv (assets/eyecatcher/<bild>.png)
         }
     return out
 

@@ -1,60 +1,556 @@
 ﻿modul;fachgebiet;kurs;beschreibung;voraussetzungen;ziel;inhalt;lektionen;kosten_chf;quelle;bemerkung
-B1;;Atelier initial GMT;;;;;4;100;;
-B1;projekt;Compétence personnelle;;;;;8;350;;
-B1;projekt;Cours de formateur en entreprise;;;;;40;750;;
-B1;projekt;Techniques de travail;;;;;16;500;;
-B2;projekt;Présenter;;;;;24;950;;
-B2;projekt;Communiquer;;;;;16;700;;
-B3;projekt;Normes;;;;;8;300;;
-B3;projekt;État et économie;;;;;16;600;;
-B3;projekt;Gestion de la qualité;;;;;16;400;;
-B3;projekt;Clients;;;;;16;400;;
-B3;projekt;Gestion de projet;;;;;24;600;;
-B4;gis;Base de données;;;;;16;850;;
-B4;gis;Traitement de bases de données FME;;;;;16;700;;
-B4;gis;Interlis I + II;;;;;24;800;;
-B4;informatik;Modèles de données;;;;;;;;
-B4;informatik;Formats de données, interfaces, XML;;;;;32;800;;
-B5;informatik;Gestion des données informatiques;;;;;16;500;;
-B5;informatik;Projet informatique;;;;;16;500;;
-B5;informatik;Droit informatique;;;;;16;500;;
-B5;informatik;Sécurité informatique;;;;;16;500;;
-S1;geomatik;Droits du registre foncier / droits;;;;;36;1100;;
-S1;geomatik;Mensuration officielle;;;;;32;900;;
-S1;geomatik;RDPPF & MD.MO;;;;;8;350;;
-S2;3d;Acquisition de géodonnées 3D;;;;;24;800;;
-S2;3d;Gestion de géodonnées 3D;;;;;16;700;;
-S2;3d;Gestion des données BIM;;;;;32;1050;;
-S2;3d;Fabrication additive;;;;;16;550;;
-S3;geomatik;Mobilité & infrastructures;;;;;16;700;;
-S3;geomatik;Aménagement du territoire;;;;;16;600;;
-S3;geomatik;Technique environnementale;;;;;16;800;;
-S4;geomatik;Calcul technique;;;;;24;600;;
-S4;3d;Mensuration de chantier et BIM;;;;;16;600;;
-S4;geomatik;Génie topographique;;;;;16;600;;
-S4;geomatik;Cadastre des conduites;;;;;16;700;;
-S5;gis;Systèmes d'information de réseaux;;;;;16;550;;
-S5;gis;Organisation de l'exploitation SIG;;;;;16;550;;
-S5;gis;Compétences SIG;;;;;32;1000;;
-S5;gis;Atelier SIG;;;;;16;450;;
-S6;geomatik;Photogrammétrie numérique;;;;;24;900;;
-S6;geomatik;Techniques de mesure;;;;;32;1200;;
-S7;geomatik;Réseaux de points fixes;;;;;48;1200;;
-S7;geomatik;Théorie des erreurs;;;;;24;900;;
-S8;geomatik;Ouvrages hydrauliques / hydrologie;;;;;16;600;;
-S8;geomatik;Sol de fondation / géologie;;;;;16;750;;
-S8;geomatik;Rendre visible le changement climatique;;;;;16;750;;
-S8;geomatik;Télédétection alpine;;;;;24;1000;;
-;geomatik;Réseaux de points fixes avec rmDATA;;;;;;;;
-;geomatik;Modèle de géodonnées de la mensuration officielle MD.MO;;;;;;;;
-;geomatik;IoT et capteurs avec Raspberry Pi;;;;;;;;
-;gis;QGIS approfondissement et OGD;;;;;;;;
-;gis;Python – traitement de géodonnées;;;;;;;;
-;3d;BIM : introduction à la méthode BIM et laboratoire;;;;;;;;
-;3d;BIM et COBie : bases et technologies;;;;;;;;
-;3d;rmDATA 3DWorx to BIM;;;;;;;;
-;3d;Mobile mapping avec la technologie SLAM;;;;;;;;
-;3d;Reconstruire numériquement des objets 3D à partir d'images;;;;;;;;
-;projekt;L'IA au quotidien professionnel – atelier;;;;;;;;
-;projekt;Atelier-séminaire pour formateurs et formatrices;;;;;;;;
-;projekt;Diriger une équipe – pour responsables d'équipe en géomatique et ingénierie;;;;;;;;
+B1;projekt;Compétence personnelle;Outre les compétences professionnelles, réfléchir à ses compétences personnelles élargies et les rassembler afin de les utiliser de manière ciblée dans l’environnement professionnel mais aussi dans la vie privée.;Aucun;"En référence aux supports de formation, les participants peuvent :
+- Reconnaître, évaluer et documenter systématiquement et de manière compréhensible leurs aptitudes, compétences et qualifications.
+- A partir des divers pas d’étude, déduire les forces personnelles essentielles et les compétences principales (trouver le fil rouge).
+- Élaborer de manière ciblée le dossier pour preuve de leur compétence et faire correspondre en même temps leur profil personnel avec le profil des exigences imposé.
+- Planifier et exécuter un acte de candidature / une proposition.
+- Appliquer durablement et indépendamment la gestion de leurs compétences avec le soutien du bilan-portfolio.";"- Bases pour la reconnaissance formelle de certaines compétences et prestations dans la formation / profession.
+- Présentation du développement en vue d’une candidature / d’un procédé de qualification choisi.
+- Saisie des performances (éducatives) antérieures (analyse de potentiel).
+- Établissement d’un profil de compétences et justification des compétences principales en conformité avec le(s) profil(s) d’exigence requis.";8;200;https://geo-education.ch/?page_id=621&lang=fr;
+B1;projekt;Formation des apprentis;Transmettre aux apprentis, des compétences professionnelles et sociales au sein de l’entreprise.;Vous utilisez MS Office (Excel).;"Appliquer dans la pratique des techniques de conduite et de formation du domaine de l’apprentissage.
+Vous êtes capable de :
+- Planifier la formation en relation avec les ressources de l’entreprise.
+- Evaluer les capacités atteintes par les apprentis (en théorie, calculs prof et mathématique).
+- Définir des buts individuels basés sur l’aptitude de l’apprenti.
+- Transmettre des connaissances et du savoir professionnel.";"- Bases de la formation professionnelle.
+- Bases légales du rapport d’apprentissage.
+- Développement de la jeunesse (psychologie).
+- Conduite de jeunes personnes.
+- Encouragement de la santé / prévention de la toxicomanie.
+- Planification de la formation.
+- Enseigner et apprendre dans l’entreprise.
+- Qualification des apprentis.
+- Rappel de notions de mathématique et Excel au niveau CFC.";45;950;https://geo-education.ch/?page_id=760&lang=fr;
+B1;projekt;Technique de travail;Connaître son style de travail personnel est la base d’un apprentissage et d’un travail efficaces.;Aucun;"- Citer des méthodes et les appliquer de manière ciblée.
+- Structurer des procédures.
+- Reconnaître et accroître son propre style d’étude et de travail.";"Technique de travail :
+- Analyser ses propres techniques de travail.
+- Gestion du temps ( journées, planification de semaines, priorités, etc…)
+- Méthodes de travail.
+- Reconnaître les facteurs de perturbation, perte de temps.
+Technique d’apprentissage :
+- Cheminements et modèles d’apprentissage.
+- Auto-motivations.
+- Diverses stratégies d’apprentissage traditionnelles et nouvelles.";16;350;https://geo-education.ch/?page_id=776&lang=fr;
+B2;projekt;Présentation;Que ce soit dans le cadre de l’entreprise, d’un comité, d’une association ou d’un autre événement, une présentation efficace et l’utilisation de moyens de présentation adéquats sont les garants d’une perception correcte.;Aucun.;"- Présenter de manière efficace et appliquer diverses techniques de conférence adaptées à une situation.
+- Utiliser PowerPoint pour la réalisation de présentations.
+- Acquérir et appliquer la compréhension rhétorique de base.
+- Diriger et réaliser de manière compétente des négociations et des séances.";"- Étendre et améliorer ses propres aptitudes de communication et ses techniques d’argumentation (savoir convaincre).
+- Exercer la mise en scène de sa propre personne.
+- Rhétorique et techniques d’élocution.
+- Techniques d’argumentation et d’interrogation.
+- Techniques de négociation.
+- Moyens de présentation auxiliaires.
+- Techniques de visualisation.
+- Présenter de manière efficace.
+- Préparer, organiser et analyser des séances.
+- Visualiser avec PowerPoint des présentations.
+- Concepts et techniques
+- Dessins
+- Objets
+- Mises en page (layouts)
+- Préparer des présentations
+- Réalisation de présentations";24;600;https://geo-education.ch/?page_id=797&lang=fr;
+B2;projekt;Communication;Le contact écrit et oral est une condition importante pour agir avec succès au quotidien dans l’entreprise et dans la vie privée.;Aucun;"- Appliquer les principes rhétoriques.
+- Apprendre à connaître différentes sortes de textes et savoir les appliquer.
+- Analyser des textes.
+- Rédiger correctement des lettres et des rapports dans les domaines privé et commercial, ainsi que des procès-verbaux.
+- Se perfectionner en orthographe et en grammaire.";"- Bases de la communication (verbale, écrite).
+- Consolider et approfondir les connaissances de base linguistiques (orales et par écrit).
+- Différentes sortes de textes (lettres, rapport, PV, etc).
+- Analyser des textes et favoriser leur compréhension.
+- Révisions des bases orthographiques et grammaticales.";16;400;https://geo-education.ch/?page_id=800&lang=fr;
+B3;projekt;Normes;L’établissement de standards et de normes est la base de l’échange de connaissance.;Aucun;"- Tour d’horizon sur l’ouvrage des normes.
+- Nommer les plus importantes normes SIA pour notre branche.";"- Registre des normes SIA.
+- Aides mémoires.
+- Littérature spécialisée.";8;200;https://geo-education.ch/?page_id=792&lang=fr;
+B3;projekt;Economie de marché;Apprendre à connaître le fonctionnement de l’État Suisse et son économie à l’aide de ce cours.;Aucun;"- Décrire les rapports politiques essentiels de la Suisse.
+- Expliquer des relations économiques simples.";"Civisme :
+- Approfondir et élargir les connaissances de base civiques
+Économie :
+- Approfondir et élargir les bases et notions de base (produit social, PIB, libre économie de marché, inflation, déflation…).
+- Énoncer les notions de base de la théorie de la conjoncture et de la politique.
+- Décrire des événements politiques et économiques suisses et mondiaux.
+Documentation d’étude : livre spécialisé sur l’Etat et l’économie (compris dans le prix du cours)";16;350;https://geo-education.ch/?page_id=819&lang=fr;
+B3;projekt;Management de la qualité;La qualité et la sécurité du travail sont des facteurs de succès qui doivent être planifiés.;Aucun;"Décrire la marche à suivre pour la création d’un système de management de la qualité. Les points suivants du domaine de la sécurité au travail doivent être appliqués et réalisés selon les nécessités :
+- Reconnaître les dangers d’accident.
+- Comportement juste lors d’accidents.
+- Sensibilisation sur les dangers potentiels dans le domaine du travail.
+- Élargissement des connaissances générales en relation avec le courant électrique.
+- Utiliser correctement les instruments de travail et outils et prévenir les dangers.
+- Signalisation dans la circulation routière.";"Management de qualité
+- Outils (TQM)
+- Définition de processus, relevé et présentation de processus (manière / procédés)
+- Marche à suivre pour la création d’un système de management de qualité
+- Planification et exécution
+- Plans d‘action pour l‘amélioration
+- Avantages et inconvénients d‘une certification selon ISO 9001
+Sécurité au travail
+- Prévention des accidents.
+- Littérature SUVA (CNA).
+- Equipements de protection.
+- Signalisation.
+- Reconnaître des dangers d‘accident (machines sur le chantier, courant électrique, interrupteur de sécurité FI, produits toxiques).
+- Annonces d‘accident et procédures.
+- Voies de fuite, utilisation d‘extincteurs, éteindre de petits feux.
+- Drogues.";16;350;https://geo-education.ch/?page_id=827&lang=fr;
+B3;projekt;Client, offre et devis;De bonnes relations vis-à-vis des clients sont la base pour la conclusion d’une affaire réussie. Savoir faire une offre ou un devis est important.;Aucun;"- Avantage concurrentiel par une orientation client « vécue ».
+- Mettre en question et optimiser sa propre orientation client.
+- Savoir rédiger une offre et établir un devis.";"- Vue de la clientèle (Attentes, souhaits et intérêts).
+- Que veut dire « orientation client » ?
+- Facteurs de succès pour une relation client « vécue ».
+- Signification de notre attitude intérieure.
+- Comment puis-je aborder des conflits ?
+- Constructions durables de relations client, couronnées de succès.
+- Exercices pratiques.
+- Offres et devis, exercices pratiques.";16;350;https://geo-education.ch/?page_id=830&lang=fr;
+B3;projekt;Gestion de projet;Connaître et pouvoir appliquer les procédures et les techniques qui aident à mettre un projet en œuvre avec succès.;Aucun;"Décrire et différencier les méthodes, instruments et modalités de la gestion de projet.
+Vous pourrez :
+- Différencier les projets des contrats.
+- Analyser les types de projets.
+- Structurer et planifier des projets.
+- Implémenter des méthodologies de décisions et des résolutions de problèmes.
+- Déterminer des tâches de l’organisation de projets.
+- Analyser des groupes d’exigences.
+- Evaluer les risques.
+- Mettre en pratique informations et communications.
+- Intégration dans la pratique.";"- Principes de réalisation pour favoriser le travail de projet.
+- Planification et organisation de projets.
+- Ressources (humaines, financières, temporelles).
+- Fonctions de projets (direction, contrôle, marketing / mercatique, etc.).
+- Instruments pour trouver des idées et pour l’évaluation d’ébauches de solutions.
+- Principes concernant le travail avec des auxiliaires de présentation.
+- Direction et gestion des conflits dans le projet.
+- Planification de transferts.";24;600;https://geo-education.ch/?page_id=833&lang=fr;
+B4;gis;Interlis I et II;Interlis I et II forment une interface importante dans le monde des SIT et de la MO.;Vous avez des notions élémentaires sur la mensuration officielle. Vous travaillez avec MS Office et des données à références spatiales.;"- Analyser des messages d’erreurs lors d’importations ou d’exportations via Interlis.
+- Décrire de simples modèles de données à l’aide d’Interlis.
+- Décrire la manière de fonctionner de l’interface de la mensuration officielle (IMO).";"- Interlis I & II.
+- Modélisation de données avec Interlis.
+- IMO.
+- Possibilités de contrôle des données.";24;650;https://geo-education.ch/?page_id=844&lang=fr;
+B4;informatik;Modèles de données;Les connaissances en modèles de données sont la base pour comprendre le fonctionnement des bases de données, des SIG et de la mensuration officielle.;Vous connaissez Windows, utilisez MS Office et êtes actifs dans la géomatique;"- Énumérer les bases des bases de données relationnelles dans la géomatique.
+- Décrire le modèle des données de la mensuration officielle.";"- Modèle relationnel, rapports/relations, valeurs des données, …
+- Modèle des données de la mensuration officielle.
+- Établir un modèle de données simple.";16;400;https://geo-education.ch/?page_id=848&lang=fr;
+B4;informatik;Formats, interfaces, XML;;Vous utilisez Windows et travaillez avec MS Office et êtes familiarisés avec les traitements de texte ainsi que les navigateurs web.;"- Appliquer les formats des données dans la géomatique.
+- Nommer le format optimal pour certaines applications.
+- Comprendre les interfaces principales ainsi que les formats d’échange utilisés dans la géomatique.
+- Expliquer les critères de choix d’une interface adéquate.
+- Énoncer les bases du changement de formats.
+- Avoir des notions de base du langage à balise extensible (XML « eXtensible Markup Language »).
+- Décrire les possibilités d’utilisation de XML dans les applications pratiques.";"- Formats raster (modèles, compressions, géoréférencements).
+- Formats vecteurs (modèles, description des éléments).
+- Formats d’échange (DXF).
+- Formats d’échange avec des outils de saisie (GSI, …).
+- Signification et but de l’échange des données.
+- Type d’interfaces.
+- Interfaces dans les architectures OGC (Open Geospatial Consortium).
+- Programmes de transfert et d’édition.
+- Bases XML (ordres, jeux de caractères, attributs et valeurs).
+- Structure hiérarchique de documents XML et autres relations avec différents formats.
+- Exemples d’utilisation.";32;950;https://geo-education.ch/?page_id=852&lang=fr;
+B5;informatik;TI Gestion de données;La planification systématique du classement et de l’administration des données est la base de chaque environnement informatique privé ou professionnel.;Aucun;"- Réaliser l’échange de données dans les règles de l’art.
+- Traitement critique et exempt d’erreurs des données fournies.
+- Énoncer des aspects de sécurité importants.
+- Gestion des données – réaliser des concepts.
+- Planification et réalisation de la gestion des données lors de renouvellements des procédures dans l’entreprise.";"- Bases théoriques et pratiques pour la création d’un gestionnaire des données.
+- Systèmes de classement.
+- Traitement de données.
+- Aspects de sécurité.
+- Concepts d’archivage, de sauvetage, de restauration et de réparation.
+- Planification et réalisation répondant aux nécessités de nouveaux critères d’entreprise.";16;450;https://geo-education.ch/?page_id=871&lang=fr;
+B5;informatik;TI Droit et sécurité;"Souvent, l’insécurité règne dans les domaines TI et Internet. En particulier sur les rapports juridiques et les dispositions existantes sur la protection des données personnelles.
+Afin de pouvoir assurer une bonne sécurité TI, il est nécessaire d’instaurer des mesures de protection.";Connaissance de base de notre système juridique.;"- Énoncer des rapports juridiques existants dans le domaine TI.
+- Démontrer responsabilité et droit pénal dans le domaine d’Internet.
+- Comprendre les aspects de la protection des données.
+- Identifier des données à protéger et déterminer leur degré de protection.
+- Décrire les mesures adéquates d’organisation, personnelles, d’infrastructure et techniques.
+- Définir des concepts de sécurité pour une protection de base TI (e.a. scénario d’urgence Virus).
+- Démontrer la protection des données et mesures de sécurité pour des données de personnes et d’affaires.
+- Expliquer les standards de sécurité actuels.";"- Situation juridique dans le E-Banking et les E-Payments.
+- Droits d’auteur.
+- Responsabilité civile.
+- Développements dans la législation Suisse des noms des marques et domaines.
+- Protection des données.
+- Prévisions dans des développements futurs de la législation TI et Internet.
+- Nouveaux développements dans la législation et l’imposition du E-Commerce.
+- Classer les données de l’entreprise.
+- Protection de base TI (éléments constitutifs relevant de la sécurité, Firewalls).
+- Communication sécurisée via Internet.
+- Sécurité et disponibilité de données et applications contre des manipulations erronées.
+- Envoi et réception sécurisés d’e-mails.";16;450;https://geo-education.ch/?page_id=976&lang=fr;
+B5;geomatik;Bases MO;Quelques notions sur les bases de la mensuration officielle (MO) sont indispensables dans le cursus de technicien(ne) en géomatique.;Vous disposez de connaissances de base de la MO (niveau CFC).;- Rafraîchir et approfondir les connaissances de base de la MO.;"- MO fédérale et cantonales.
+- Connaissances de base sur la MO.
+- Législations dans ce domaine.";16;450;https://geo-education.ch/?page_id=980&lang=fr;
+B5;gis;Bases SIT;De bonnes bases de connaissance sur les différents SIT sont indispensables. Les SIT deviennent, dans beaucoup de domaines de travail, un nouveau système qui permet l’optimisation des processus.;Vous avez des notions élémentaires sur les systèmes d’information du territoire.;- Démontrer ses connaissances de base sur des systèmes d’information du territoire via l’exécution d’un projet SIT proche de la pratique.;"- Connaissances de base SIT
+- Déroulement et structure d’un projet SIT
+- Administration de données
+- Topologie et analyses
+- Exécution d’un projet SIT
+- Perspectives des technologies.";16;450;https://geo-education.ch/?page_id=984&lang=fr;
+S1;geomatik;Mobilité infrastructures;Les clients des données cadastrales demandent de plus en plus souvent des données spatiales qui couvrent tous les droits légaux publics ainsi que les objets construits. Les restrictions de droit privé à la propriété sont fixées dans le registre foncier ainsi que dans les mensurations officielles. Pour les restrictions de droit public à la propriété (aménagement du territoire, environnement, etc.) un nouveau cadastre doit être créé.;Des connaissances sur les données de la mensuration officielle, des connaissances de base SIG et d’Interlis sont recommandées.;"- Décrire les restrictions à la propriété.
+- Expliquer les buts du cadastre et du cadastre des restrictions de droit public et privé à la propriété.
+- Comprendre le concept du projet cadastre RDPPF.";"- Vision du cadastre RDPPF.
+- Concept technique du cadastre RDPPF.
+- Qu’y a-t-il de neuf avec le cadastre RDPPF ?
+- Différence entre cadastre RDPPF et les modèles de données conventionnels.
+- Restrictions à la propriété (de droit public / de droit privé).
+- Cadastre du territoire, cadastre des restrictions à la propriété de droit public et privé.
+- Prescriptions de la loi sur la géoinformation, étude en cours.
+- Modèles, interfaces, composants.
+- Architecture. Modéliser les lois types. Modéliser la géométrie type.
+- Trucs et astuces lors de la saisie.
+- Exemples. Perspectives.
+- Travaux nécessaires au niveau fédéral et cantonal. Besoins des clients.";16;500;https://geo-education.ch/?page_id=882&lang=fr;
+S1;geomatik;Aménagement du territoire;"L’aménagement du territoire est une tâche publique qui se base sur un mandat ancré dans la constitution fédérale. Ce n’est pas une discipline fermée en elle-même, mais elle concerne de nombreux domaines professionnels et domaines d’application, qui doivent être reliés et coordonnés entre eux.
+Lors de l’évaluation des différents intérêts et prétentions, l’aménagement du territoire a une large fonction de médiateur. Il le garantit dans le cadre de règles démocratiques et en utilisant les moyens légaux mis à sa disposition.";"- Compréhension de plans et cartes.
+- Connaissances générales de notre système juridique.";"- Connaissances de base des instruments de planification et procédures communaux
+- Connaissances générales des plus importantes bases de planification
+- Comprendre et juger la problématique territoriale
+- Perception de la nécessité de planifier et ses marges de manœuvre.";"- Développement territorial de la Suisse ; bases de l’observation territoriale
+- Initiation dans la législation et l’organisation suisse de l’aménagement du territoire
+- Instruments de planification à différents niveaux
+- Déroulement de la planification et collaboration, évaluation des intérêts
+- Détermination de zones d’affectation communales
+- Prescriptions de construction : réglementation de la police des constructions
+- Réserves d’affectation et calcul des capacités de zones constructibles
+- Application et exécution dans l’aménagement du territoire.";16;600;https://geo-education.ch/?page_id=988&lang=fr;
+S1;geomatik;Technique de génie-rural et environnement;Dans ce bloc de cours, les étudiants apprennent dans une première partie comment l’infrastructure de transport influence le développement du territoire et notre comportement de mobilité, quel rôle joue la planification des transports et comment le comportement de transport peut être mesuré. Dans la deuxième partie, les étudiants se familiarisent avec les potentiels de la mobilité durable et développent en particulier une compréhension des exigences en matière d’infrastructure pour le trafic cycliste et piéton.;Connaissances de base d’outils SIG.;"- Connaître les termes de base dans le domaine du transport et de la mobilité.
+- Comprendre l’interaction entre le développement spatial et les infrastructures de transport.
+- Comprendre l’accessibilité comme une mesure de la mobilité.
+- Comprendre les différences entre les différents systèmes de transport en termes de vitesses, de modes d’exploitation et de consommation d’espace et d’énergie.
+- Connaître les paramètres et leur évolution des transports et de la mobilité en Suisse.
+- Développer une compréhension de la manière dont le comportement en matière de transport peut être mesuré sur la base des données de mobilité.
+- Acquérir une compréhension de base des termes tels que “retournement du trafic”, “mobilité douce” et “mobilité active”.
+- Acquérir une connaissance de base des besoins en infrastructures pour la circulation des piétons et des cyclistes.
+- Découvrez les offres d’Open Data dans le domaine des transports et faites les premiers pas pour les utiliser sur la base des réseaux de transport.
+- Calculer des isochrones simples avec QGis. Comprendre les algorithmes de calcul des itinéraires les plus courts et leur application avec un logiciel SIG, en tenant compte de diverses fonctions de coût.
+- Être capable de relier les isochrones aux données structurelles et de calculer des mesures d’accessibilité simples.
+- Être capable de décrire le potentiel des différentes technologies pour la mobilité future.
+- Être capable de développer une compréhension de base de la technologie de la conduite autonome et de décrire les effets possibles sur le système de mobilité.";;22;700;https://geo-education.ch/?page_id=992&lang=fr;
+S2;gis;Web SIG;Les applications SIG modernes dépendent de plus en plus des technologies web.;- Connaissances de base SIG. Cours B5d bases SIT. Liaison avec le module S3 SIT.;"- Savoir identifier et utiliser des technologies et des produits SIG.
+- Nommer et comprendre les services de cartes et les formats de données du domaine du Web SIG.
+- Connaître les API et les Frameworks et savoir les utiliser.
+- Potentiels et limitations des Web SIG.";"- Vue d’ensemble des composants (serveur,browser, formats et plugings)
+- Domaines d’utilisation et limitation des SIG Web
+- Comparaison des SIG Web grand public (Google Maps/Earth, Microsoft Bing maps, MapSearch) et des SIG Web Professionels (généralement dans l’intranet d’une société ou d’une administration)
+- Formats:
+- Vector (SVG, XAML (Silverlight), Flash, Flex )
+- Raster (JPEG, PNG)
+- Services: WMS, WFS, WFS-T, WCS, WMTS
+- Standards : OGC
+- Produits:
+- Commerciaux (Intergraph, ESRI …)
+- Open Source (UMN, CartoWeb, MapFish)
+- Exemples de villes, communes, cantons, confédération et privés
+- Performance : Tile-Caching
+- SIG comme SaaS dans le Cloud
+- Tendances et développements futurs.";24;900;https://geo-education.ch/?page_id=997&lang=fr;
+S2;gis;Systèmes d’information réseaux;La conception d’une architecture de système correcte constitue une base déterminante pour la mise en place et l’utilisation en réseaux de systèmes d’information géographiques.;- Connaissances de base SIG. Cours B5d bases SIT. Liaison avec le module S3 SIT.;"- Connaître et comprendre les besoins d’un SIG envers l’architecture TI.
+- Comprendre et nommer les bases des transferts de données et des technologies de réseaux.
+- Savoir répondre aux exigences des systèmes SIG dans les domaines du stockage et de la communication des données.
+- Pouvoir décrire les caractéristiques et les propriétés d’un Geoserver.
+- Décrire les tendances dans le domaine de la 3D pour les informations de réseau.";"- Définition et composants d’un SIG.
+- Architectures de différents systèmes SIG (clients, serveurs, middleware).
+- Définition et différentiation de réseaux TI.
+- Interfaces de communication et protocoles réseaux.
+- Stockage, préparation, accès et sécurité des données en réseau.
+- Geoserver (mise en place, fonctions et utilisation).
+- Infrastructures de données géographiques.
+- SIG et Cloud computing.";16;750;https://geo-education.ch/?page_id=1001&lang=fr;
+S2;gis;SIG Mobile;"Les nouvelles technologies ont rendu les géodonnées facilement accessible à de très nombreux utilisateurs. Les systèmes SIG mobiles ont pris récemment une place très importante dans la société de l’information. Quels sont les effets pour les producteurs de données ? et pour les consommateurs ?
+Le cours va permettre des discutions techniques, mais également sociologiques. Nous aurons l’occasion de tester des appareils et d’avoir un aperçu de la programmation des terminaux mobiles.";- Connaissances de base SIG. Cours B5d bases SIT. Liaison avec le module S3 SIT.;"- Connaitre le terme SIG mobile et expliquer les composants qui y sont liés.
+- Pouvoir expliquer l’architecture, les interfaces et les systèmes.
+- Etre capable de planifier la mise en place d’un SIG mobile optimal et de décrire les exigences d’un tel système.
+- Connaitre l’état actuel des technologies.";"- Gestion des géodonnées mobiles.
+- Aperçu de la technologie.
+- Utilisation de SIG mobile dans la pratique.
+- Développement d’une application SIG mobile sur Androïd ou autre.";16;700;https://geo-education.ch/?page_id=1007&lang=fr;
+S3;gis;Gestion SIT;La gestion des systèmes d’information sur le territoire est un domaine complexe qu’il s’agit de maîtriser au mieux.;Module de base B5, cours B5d Bases SIT.;"- Décrire les éléments et les structures d’une organisation d’exploitation SIG.
+- Reconnaître les éléments d’une infrastructure de données géographiques et les conditions cadres juridiques.";"- Infrastructure de géodonnées.
+- Infrastructure technique.
+- Bases juridiques.
+- Gestion des géodonnées.
+- Distribution et utilisation des géodonnées.
+- Prise en main de quelques outils SIT.";16;500;https://geo-education.ch/?page_id=1013&lang=fr;
+S3;gis;Projet SIT;Les systèmes d’information géographique deviennent toujours plus importants et il est de plus en plus impensable pour bon nombre d’entreprises de ne pas les utiliser. Le cours B5d «bases SIT » vous a donné les notions sur les SIT. Dans ce cours vous approfondirez vos connaissances en matière de SIT et les mettrez en pratique dans un projet (en principe workshop).;Connaissance de base en géoinformation et bases de données. Module de base B5, cours B5d Bases SIT.;"- Décrire la conception et les fonctionnalités de systèmes d’informations géographiques.
+- Appliquer les techniques de la modélisation de données.
+- Décrire des méthodes pour la saisie, la gestion, l’analyse et l’échange de données.
+- Visualiser des géodonnées.
+- Énoncer les principes des langages de description des données.
+- Réalisation d’un SIT sur un cas d’étude concret.
+- Etude sommaire de la 3D.";"- Conception et fonctionnalités des systèmes d’informations géographiques.
+- Bases du matériel (hardware/software) pour un SIT.
+- Modélisation de géodonnées complexes.
+- Méthodes pour la saisie, la gestion, l’analyse et l’échange de données.
+- Visualisation de géodonnées.
+- Langages de description des données.
+- Structures de stockage des géodonnées.
+- Modèles de données.
+- Transfert de données.
+- Mise à jour et extension.
+- Géodonnées sur Internet.
+- Projet pratique d’un SIT.
+- Développements futurs et liaison avec le module S2 SIT systèmes.";48;1500;https://geo-education.ch/?page_id=1017&lang=fr;
+S4;gis;Traitement de données;Les traitements, la manipulation et les échanges de données sont des opérations parfois complexes, nécessitant de bonnes connaissances techniques. Des logiciels ETL (extract-transform-load) sont à la disposition du professionnel pour faciliter ces opérations. Lors de ce cours, les participants utiliseront le logiciel FME, le ETL leader dans le domaine de la géomatique, afin de créer et d’utiliser des scripts permettant d’interagir avec des données de formats différents.;Connaissances du contenu des cours « modèles de données » et « base SIT ».;"- Décrire les fonctionnalités principales de traitements de données et l’échange de formats.
+- Comprendre la logique d’utilisation d’un logiciel ETL.
+- Gagner en autonomie lors du développement de script FME (workbench).";"- Principaux composants de FME.
+- Terminologie, vocabulaire FME.
+- Lecture et écriture de différentes sources de données (fichier DAO, fichier SIG, Base de données, cloud, raster, etc).
+- Utilisation des différents outils de transformation (transformers).
+- Modification des données (structure (schéma), contenu, géométrie, système de coordonnées).
+- Utilisation de filtres et de jointures (spatiales et attributaires).
+- Création de scripts (workspace) selon les best practices.
+Le contenu théorique de ce cours sera complété par des exercices pratiques.";20;600;https://geo-education.ch/?page_id=1023&lang=fr;
+S4;gis;Base de données;Les systèmes d’informations géographiques utilisent des systèmes de base de données (DBMS).;Connaissances du contenu des cours B4b modèles de données et B5d bases SIT.;- Décrire les fonctionnalités principales d’une base de données.;"- Divers modèles de bases de données (relationnelle, réseau, hiérarchique).
+- Architecture de bases de données relationnelles.
+- Principes et fonctionnalités d’une base de données.
+- Langage de base de données SQL.
+- Echange entre bases de données.
+- Tendances.
+- Transfert de bases de données existantes vers de nouvelles bases (migration).";20;650;https://geo-education.ch/?page_id=1029&lang=fr;
+S4;gis;BD pratique;Utilisation d’applications de base de données. Utilisation par divers systèmes d’informations géographiques comme base de données en arrière-plan. Offrir la possibilité de créer ses propres applications en y incluant formulaires et rapports.;Cours lié avec le cours B4b modèles de données.;"- Comprendre les fonctionnalités d’une base de données.
+- Réaliser une application fonctionnelle et conviviale.";"- Mettre en pratique les applications de base.
+- Principes de base théoriques et pratiques pour la création d’une base de données.
+- Saisir, exploiter et présenter des données.
+- Définir des tableaux.
+- Établir des formulaires.
+- Interrogation de la base de données.
+- Etablir des rapports.
+- Macros.";24;750;https://geo-education.ch/?page_id=1034&lang=fr;
+S5;gis;Saisie de données 3D;Pour des saisies idéales en 3D sur de grandes et de petites surfaces, des connaissances fondamentales des différentes méthodes sont nécessaires.;Avoir suivi le module B4 Géomatique + TI, B5 TI Administration et/ou S6 Méthodes de saisie, ou expérience professionnelle dans le domaine de la géoinformatique, géomatique, planification.;"A l’issu du cours, les participant(e)s sont capables de :
+- décrire des géodonnées 3D.
+- caractériser des géodonnées 3D existantes.
+- expliquer des méthodes de saisie 3D.
+- mettre en évidence les avantages et les inconvénients des méthodes de saisie 3D.";"- base – 3D – « pas seulement une coordonnée Z ».
+- possibilités d’utilisation de géodonnées en 3D.
+- vue d’ensemble de jeux de données 3D existants en Suisse.
+- saisie terrestre de géodonnées 3D (GNSS, tachymètre, scanneur laser et photogrammétrie) pour de petits périmètres.
+- saisie aérienne de géodonnées 3D laser aéroporté (Airborne Laserscanning), photogrammétrie (image aérienne/drones) et télédétection) pour de grands périmètres.
+- saisie mobile de géodonnées 3D (par image stéréo, par laser et par radar).
+- avantages et inconvénients des différentes méthodes.
+- tendances et perspectives.";24;750;https://geo-education.ch/?page_id=1044&lang=fr;
+S5;gis;Gestion de données 3D;Quelle technique utiliser pour gérer, analyser, et transmettre correctement des données 3D à des tiers ?;Avoir suivi le module B4 Géomatique + TI, B5 TI Administration, S4 Bases de données et/ou S6 Méthodes de saisie, ou expérience professionnelle dans le domaine de la géoinformatique, géomatique, planification.;"A l’issu du cours, les participant(e)s sont capables de :
+- connaître les possibilités de modélisation de données 3D.
+- décrire des solutions de bases de données (gestion de données).
+- nommer et différencier des interfaces 3D et des formats de données 3D (diffusion de données 3D).
+- énumérer des méthodes d’analyse et d’utilisation.";"- vue d’ensemble des possibilités de gestion.
+- variantes de modélisation de données 3D (représentations vectorielles, fragmentées et analytiques).
+- solutions de bases de données (commerciales et OpenSource).
+- gestion de données 3D (LOD, indexation spatiale).
+- interfaces 3D et format de données 3D (MO-3D, CityGML, KML, etc.).
+- utilisation de données 3D (analyses de SIG 3D, géoservices).
+- solutions de mises à jour pour des géodonnées 3D.";16;500;https://geo-education.ch/?page_id=1050&lang=fr;
+S5;gis;Analyse et publications 3D;Selon quels principes et méthodes les géodonnées 3D doivent être représentées et visualisées ?;Avoir suivi le module B4 Géomatique + TI, B5 TI Administration et/ou S6 Méthodes de saisie, ou expérience professionnelle dans le domaine de la géoinformatique, géomatique, planification.;"A l’issu du cours, les participant(e)s sont capables de :
+- décrire et d’appliquer des principes de visualisation.
+- monter une séquence vidéo virtuelle.
+- décrire la reprise de données.
+- expliquer le principe du PDF 3D.
+- présenter des solutions Internet.
+- expliquer le fonctionnement de solutions d’impression 3D.
+- Mise en pratique au travers d’atelier de type “workshop”.";"- philosophies et bases de la visualisation et perception de son évolution.
+- utilisation de visualisations 3D, nouvelles tendances et évolutions.
+- comment un film 3D est produit (scénario, positions des caméras, techniques).
+- créer sa propre petite séquence vidéo.
+- PDF 3D et représentations 3D dans la technologie Internet et outils.
+- élaboration de fichiers print pour une impression 3D.
+- utilisation d’impression 3D, élaboration de fichier print, impression 3D (méthodes, matériel, coûts, surfaces complexes).
+- Atelier de travail par goupe.";32;950;https://geo-education.ch/?page_id=1053&lang=fr;
+S6;geomatik;Photogrammétrie;La photogrammétrie numérique est une technique de saisie importante, efficace et utile dans une entreprise moderne du secteur de la géomatique et de la géoinformatique. En outre, les produits typiques de la photogrammétrie numérique comme les orthophotos, les modèles numériques de terrain, le LiDAR ou les modèles 3D de villes jouent un rôle toujours plus importants dans les applications d’informations géographiques actuelles.;Connaissance de base de SIT.;"- Énoncer les domaines d’utilisation de la photogrammétrie numérique (digitale).
+- Réaliser des projets photogrammétriques en collaboration avec un spécialiste en photogrammétrie.
+- Comprendre la technique de la photogrammétrie numérique et l’appliquer de manière rudimentaire.";"- Bases de la photogrammétrie.
+- Stations de travail pour la photogrammétrie numérique.
+- Utilisation de la photogrammétrie numérique.
+- Orientation de l’image.
+- Restitution stéréo / enregistrement de données SIT.
+- Génération de MNT.
+- Traitement d’images numériques et de données LIDAR.
+- Orthophoto.
+- Gestion de la qualité en photogrammétrie numérique.
+- Tendances dans la photogrammétrie numérique (laserscanning, modèles 3D, …).
+Divers contenus sont étudiés et appliqués si possible au moyen d’exercices pratiques.";24;750;https://geo-education.ch/?page_id=1061&lang=fr;
+S6;geomatik;Technique des instruments;La technique des appareils de saisie de terrain s’est fortement développée au cours des dernières années. Les appareils purement techniques sont devenus des systèmes assistés par ordinateur. Savoir les utiliser correctement et les contrôler est important. Comprendre leur fonctionnement est également essentiel.;Pratique régulière de mesures avec différents instruments géodésiques.;"- Appliquer l’examen et l’ajustage des instruments de saisie aujourd’hui en service sur le terrain.
+- Décrire les fonctionnalités et les précisions des instruments habituellement utilisés pour la saisie de géodonnées.
+- Différencier les domaines d’application des différents instruments de saisie.
+- Décrire des instruments de mesure spécifiques pour la mensuration technique.";"- Décrire les précisions, valeurs par défaut et domaines d’application des instruments de mesure aujourd’hui usuels (tachymètre, instruments de mesure à laser, instruments scanners à laser, niveaux, GNSS, …).
+- Construction technique d’instruments de mesure.
+- Contrôler et ajuster des instruments.
+- Tendances.";40;1250;https://geo-education.ch/?page_id=1066&lang=fr;
+S7;geomatik;Réseaux points fixes & GNSS;Les réseaux de points fixes forment la référence spatiale de la mensuration officielle et d’autres travaux.;Connaissance de base en géomatique et MO. Liaison avec le module S8 Mensuration Officielle.;"- Création et mise à jour de réseaux de PFP3.
+- Appliquer diverses techniques de mesures GNSS et terrestres actuelles.
+- Comprendre les principes d’un calcul de compensation avec le logiciel LTOP (GeoSuite).
+- Comprendre les précisions et les fiabilités de réseau de points de base calculés avec LTOP.";"- Conception d’un réseau.
+- Préparation et matérialisation (projet de canevas).
+- Mesures. Compensation et rapports techniques.
+- Transferts de données de / vers des logiciels extérieurs.
+- Géodésie.
+- Systèmes de coordonnées, systèmes de projection.
+- Coordonnées et d’altitudes (WGS84, Bessel, coordonnées nationales, géoïde, …).
+- Cadres de référence géodésiques, géoïde.
+- Calcul de compensation (à suivre lors d’une compensation de réseau par LTOP).
+- Précision, fiabilité.
+- Transformations.
+- Règles générales pour l’optimisation de réseaux.
+- Calculs simples de réseau avec le programme de compensation LTOP.";40;1250;https://geo-education.ch/?page_id=1070&lang=fr;
+S7;geomatik;Théorie des erreurs;Les grandes campagnes de mesures et les calculs de compensations nécessitent des connaissances de base sur la théorie des erreurs.;Connaissance de base en géomatique et de mathématique.;"- Comprendre les principes de la théorie des erreurs.
+- Comprendre les lois des erreurs et la propagation des erreurs comme base pour l’évaluation de précisions.
+- Différencier les précisions des divers outils de saisie de données géographiques et décrire leurs domaines d’utilisation.";"- Appliquer la loi de propagation des erreurs à des exemples simples.
+- Évaluer à l’aide d’exemples pratiques les sources et grandeurs d’erreurs et évaluer les précisions.
+- Précisions d’instruments de saisie de terrain.
+- Mise en pratique de réseaux de points fixes de type PFP3.";24;750;https://geo-education.ch/?page_id=1079&lang=fr;
+S8;geomatik;Registre foncier / droit;En Suisse les relations de propriété foncière sont réglées par le droit foncier.;Connaissances de base sur la MO.;"- Décrire les articles importants pour la pratique, issus du droit foncier, règlements de construction et de la loi sur l’aménagement du territoire.
+- Transposer dans les règles de l’art le conseil à la clientèle.
+- Appliquer certains rapports contractuels issus du code des obligations.
+- Décrire les principes du droit commercial et des sociétés.
+- Appliquer les principes du droit des personnes et des choses.
+- Décrire les principes du droit de construction.";"Nommer et décrire les points principaux des prescriptions légales suivantes :
+- Registre foncier.
+- Propriété, copropriété, propriété par étages.
+- Restrictions à la propriété foncière.
+- Droits réels restreints.
+- Droit foncier rural.
+- Analyser des exemples tirés de cas réels.
+- Principes dans la loi sur les constructions et les zones.
+Décrire le déroulement des affaires suivantes :
+- Transfert de propriété.
+- Modifications de limites.
+- Suppression et modification de droits.
+Droit général :
+- Réglementation juridique en Suisse
+- Principes du droit contractuel (droit des contrats)
+- Fondements du droit commercial et des sociétés
+- Droit des personnes et des choses";30;950;https://geo-education.ch/?page_id=1084&lang=fr;
+S8;geomatik;Mensuration officielle;En Suisse les bases techniques de la mensuration officielle sont strictement réglementées. Mieux connaître ces bases est essentiel. Connaissance du cadastre RDPPF.;Connaissance de base de la géomatique. Cours B5c Bases MO.;"- Décrire les bases légales et de la technique de mensuration aux niveaux Confédération et Cantons.
+- Différencier les liens dans la mensuration officielle.
+- Appliquer la marche à suivre de la mensuration officielle conformément à la situation.
+- Appliquer les faits professionnels les plus divers.
+- Conseiller la clientèle dans les règles de l’art.
+- Comprendre le concept du projet cadastre RDPPF.";"- Premier relevé.
+- Marche à suivre lors de renouvellements du cadastre.
+- Combinaison de différentes méthodes.
+- Interpréter des réseaux de points fixes mis à jour durant plusieurs générations.
+- Méthodes de transformation.
+- Précisions et fiabilité.
+- Travaux de conservation / mise à jour.
+- Organisation du domaine de la mensuration.
+- Prescriptions, normes et méthodes de décompte actuelles de la mensuration officielle.
+- Concept technique du cadastre RDPPF.
+- Restrictions à la propriété (de droit public / de droit privé).
+- Exemples, perspectives.
+- Travaux nécessaires au niveau fédéral et cantonal. Besoins des clients.";34;1050;https://geo-education.ch/?page_id=1089&lang=fr;
+S9;geomatik;Installations techniques;Les relevés et implantations dans la construction de canalisations font de plus en plus partie du quotidien du géomaticien(ne). La complexité des différentes installations techniques, comme le cadastre souterrain nécessite de plus en plus de connaissances dans ces domaines.;Aucun.;"- Décrire les termes de base du cadastre des conduites.
+- Expliquer la norme SIA traitant le cadastre des conduites.
+- Décrire la configuration d’un réseau.
+- Différencier les matériaux et énoncer la dénomination d’armatures.
+- Décrire les modèles de données et symboles dans le cadastre des conduites.";"- Termes de base du cadastre des conduites.
+- Connaissance des matériaux.
+- Désignations d’armatures.
+- Symboles du cadastre des conduites.
+- Norme SIA pour le cadastre souterrain.
+- Techniques de la mesure lors du levé de conduites.
+- Adduction d’eau, cadastre des conduites, projet général d’adduction d’eau PGA.";16;500;https://geo-education.ch/?page_id=1095&lang=fr;
+S9;geomatik;Calcul technique;Dans la géomatique les connaissances en mathématique sont la base de divers travaux.;Une bonne compréhension des mathématiques. Cours de mise à niveau du module B1 mathématique théorie.;- Connaître et appliquer les connaissances mathématiques de base.;"Algèbre :
+- Équations et équations de texte.
+- Équations linéaires avec deux inconnues.
+- Équations quadratiques.
+Géométrie :
+- Répétition trigonométrie.
+- Cercle.
+- Cône.
+- Sphère.
+- Cylindre.
+Calcul général :
+- Intérêts, intérêts composés.
+Bases du calcul de la probabilité et de la statistique :
+- Termes et définitions.
+- Méthodes statistiques et de probabilités.";16;500;https://geo-education.ch/?page_id=1099&lang=fr;
+S9;geomatik;Mensuration technique et industrielle;Dans le cadre de différents contrats de mensurations techniques et industrielles coûteuses, par exemple, dans les secteurs de la construction, de ponts et de tunnels ou de mesures de déformations, les personnes spécialisées expérimentées connaissent différents trucs et tuyaux pour le déroulement efficace de projets.;Compréhension mathématiques et expérience en géomatique.;- Comparer et démontrer les possibilités et domaines de compétence dans la mensuration technique supérieure à l’aide de projets actuels.;"- Démontrer et expliquer des projets actuels du domaine de la mensuration technique.
+- Analyser des concepts sur place.
+- Présenter graphiquement les résultats de mensurations industrielles importantes.";24;700;https://geo-education.ch/?page_id=1104&lang=fr;
+S9;geomatik;Mensuration de chantier;Les rapports empiriques, les indications, les trucs et astuces des spécialistes expérimentés aident au traitement efficace des projets de mesure dans le bâtiment.;Connaissance de base en géomatique.;- Résoudre au bureau et sur le terrain des problèmes issus des différents domaines de la mensuration de chantier et de la mensuration technique simple.;"- Calculer des géométries routières.
+- Exécuter et exploiter des levés de profils et des levés topographiques.
+- Calculer et implanter des bâtiments et des fils sur banquetages (gabarits).
+- Établir des concepts pour des mesures de déformation sur des chantiers moyens.
+- Représenter graphiquement des résultats de mesures de déformation dans la mensuration de chantier.
+- Exécuter des déterminations altimétriques.
+- Exécuter des moyennes de quantités.
+- Nommer les principes de la technique laser.
+- Principes de l’offre, établir des devis (pour ce genre de travaux).";16;500;https://geo-education.ch/?page_id=1108&lang=fr;
+S10;geomatik;Statistique de construction;"La connaissance de la statique dans la construction est un avantage pour des personnes actives dans les domaines de la construction. On étudie dans ce cours la conception et la compréhension des réactions des matériaux.
+Exigences de qualité élevées, processus de planification toujours plus courts et pressions sur les coûts dans le domaine de la construction ont conduit à une forte normalisation du savoir professionnel de la technique de la construction. La présentation conforme aux normes des documentations apporte des avantages à tous les concernés par la planification.";Activité autour de la construction (mensuration de chantier, géoinformatique, aménagement du territoire, …).;"- Comprendre les bases les plus importantes de la statique dans la construction. Calculs et relations de la statique de construction de base – déduire et appliquer les thèmes.
+- Enumérer et appliquer les plus importantes documentations telles que normes, catalogues des positions de normes, ouvrages de référence, etc. Expliquer et justifier les niveaux de traitement lors de l’élaboration de projets. Différencier les plus importants matériaux de construction.";"- Introduction (définition et tâche de la statique dans la construction, systèmes statiques et ouvrages autoportants, charges, structures d’appui d’ouvrages).
+- Forces (définition, couple, assembler et démonter).
+- Equilibrage (définition, conditions d’équilibrage graphiques et mathématiques).
+- La barre simple (détermination des forces d’appui, applications).
+- Taille de coupe (définition, convention des signes, représentation des tailles de coupe dans des tâches appliquées).
+- Théorie de la résistance (définition tension, preuve de tensions, dimensionnement simple).
+- Niveaux de traitement lors de l’élaboration de projets (études de planification, projet général, projet de construction simple, documentation de soumission, projet de détail, plans d’exécution).
+- Documentations et normes. Technologie des matériaux, matériaux de construction les plus importants (acier, béton, bois, matières plastiques, matériaux pour les routes).";32;1000;https://geo-education.ch/?page_id=1116&lang=fr;
+S10;geomatik;Hydrologie et hydraulique;Lors de constructions, les connaissances de l’hydrologie sont une composante élémentaire. Des connaissances supplémentaires en hydrologie et hydraulique sont un avantage pour des personnes actives dans le domaine de la construction, car elles peuvent combiner leur savoir professionnel avec ces connaissances complémentaires.;Activité autour de la construction (mensuration de chantier, géoinformatique, aménagement du territoire, …).;"- Comprendre les plus importantes bases de l’hydrologie et relations avec l’hydraulique.
+- Décrire des thèmes de l’hydraulique et systèmes les plus importants de l’hydraulique.";"Hydrologie :
+- Précipitations (mesurer et présenter, réseau de mesure des pluies, pluies intenses/trombes).
+- Ecoulements (mesurer et présenter, réseau de mesure des écoulements, crues, modélisation de l’écoulement des précipitations).
+- Nappes phréatiques (mesurer et présenter, hydrogéologie, modélisation des nappes, construire dans des nappes phréatiques).
+- Qualité de l’eau (mesurer la qualité de l’eau, réseaux de mesure et sortes de tests).
+- Régimes hydriques (cycle de l’eau, bilan hydrique de la Suisse).
+Hydraulique :
+- Adduction d’eau (besoin en eau, ressources/captage d’eau, traitement, extraction).
+- Production d’énergie (utilisation de l’énergie hydraulique, aménagements, stations de mise sous pression, stations de pompage).
+- Assainissement (protection des eaux, assainissement de quartiers, hydraulique, ouvrages de canalisation, épuration).
+- Drainage (systèmes de drainage, drainage par fossés, drainage).
+- Protection des crues (carte des risques, concepts, retenues de crue, correction de torrents , modèles, revitalisation).";16;500;https://geo-education.ch/?page_id=1120&lang=fr;
+S10;geomatik;Géologie et technique du sol;La Suisse possède une géologie très contrastée. Ce sous-sol constitue d’importantes ressources (eaux souterraines, géothermie, carrières, gravières, etc.) et pour de nombreux projets de construction, la nature des terrains (matériaux meubles vs rocher) représente des conditions cadre à maîtriser du point de vue technique. Afin de reconnaître et surveiller ces conditions, diverses méthodes de reconnaissance, de mesure et d’assainissement s’offrent à nous. Dans l’utilisation de ces outils et méthodes de mesure se trouvent les interfaces avec la géomatique et la géologie.;Aucun.;"A l’issue du cours, les participants/es devraient pouvoir répondre aux questions suivantes :
+- Sur quoi vivons / construisons-nous ? Aperçu de la géologie suisse.
+- Quels sont les différents domaines d’activités des spécialistes du sous-sol (géologues, géotechniciens, hydrogéologues, géothermiciens, spécialistes en sites pollués, etc.) ?
+- Quels sont les différents types des dangers naturels liés à la géologie ?
+- Comment procède-t-on pour effectuer une fouille de chantier ? Compréhension des mécanismes géotechniques de base.
+- Quelles sont les différentes méthodes géotechniques existantes et quand les utilise-t-on ? Quelles sont les informations à disposition concernant le sous-sol et où aller les chercher ?";"- Introduction à la géologie de la Suisse. Dangers naturels liés aux phénomènes géologiques (chute de pierres et de rochers, éboulements, glissements, coulées de boue et de terre, tremblements de terre).
+- Explication des procédures de surveillance d’un éboulement par des exemples – chute de rochers, glissements de terrain (visite s/place); présentation de méthodes de mesure appropriées.
+- Types de fouilles, étayages, blindages de fouilles, fondations, étanchements (aperçu de différentes mesures “d’assainissement” possibles).
+- Aperçu de la surveillance d’une fouille se trouvant dans la zone d’influence d’une nappe phréatique (visite du terrain). Présentation des méthodes de mesures géotechniques appropriées.
+- Démonstration des tâches des géomaticien/nes dans ce domaine. Attentes du/de la géologue.";16;500;https://geo-education.ch/?page_id=1127&lang=fr;
+;geomatik;Cartographie mobile avec la technologie SLAM;Localisation simultanée et capture de l’environnement spatial – comment cela fonctionne-t-il ? Nous explorons cette question et montrons comment fonctionne le processus de mesure ainsi que de reconstruction numérique. Le cours comprend notamment une application pratique avec démonstration des étapes de mesure et d’évaluation d’un scanner terrestre portable.;Les participants apportent de bonnes connaissances de base en géomatique. Le cours s’adresse aux professionnels de la géomatique ou aux profanes expérimentés en géomatique, pour qui la technologie SLAM représente un « territoire inexploré ».;Après le cours, les participants comprennent le mode de fonctionnement d’un scanner SLAM. Ils savent ce qui compte pour que la capture 3D soit un succès. Ils connaissent les étapes de travail de la cartographie 3D jusqu’au nuage de points coloré et sont informés sur le grand potentiel, les particularités (systématiques) et les limites de performance de la technologie SLAM.;"- Introduction à la cartographie mobile avec la technologie SLAM
+- Stratégies de mesure, disposition de mesure, géoréférencement
+- Installation et mesure de points de référence
+- Règles de mesure, conditions de mesure et processus de mesure
+- Campagne de mesure (espaces intérieurs et extérieurs)
+- Cinq étapes de la cartographie 3D avec démonstration en direct
+- Export de la scène capturée sous forme de nuage de points coloré
+- Systématiques, influences d’erreur et limites de performance
+- Coupes 2D à partir du nuage de points avec rmDATA 3DWorx";8;350;https://geo-education.ch/?page_id=22666&lang=fr;
+;geomatik;Reconstruction numérique 3D d’objets à partir d’images;"À l’aide de caméras miniaturisées, nous réalisons des mesures aériennes ou terrestres d’un ouvrage ou d’un site.
+Nous montrons le potentiel des mini‑caméras et des drones des classes C0 et C1.
+Sur un exemple pratique, nous appliquons les règles de base de la photogrammétrie et du pilotage.
+À partir des prises de vue, nous reconstruisons le monde réel sous forme numérique et produisons des géodonnées classiques ainsi que de nouveaux types de produits.";;;"- Rappel des bases de la photogrammétrie.
+- Introduction au pilotage de drones en catégorie « Open ».
+- Acquisition d’images aériennes à proximité d’objets.
+- Acquisition d’images avec caméras portatives (smartphones).
+- Mesures pratiques dans le périmètre du cours.
+- Étapes de traitement et résultats typiques en photogrammétrie.
+- Calcul sur infrastructure propre et via service de calcul en ligne.
+- Gaussian Splat, une nouvelle méthode de génération de nuages de points.
+- Géoréférencement des jeux de données (points fixes ou méthode ICP).
+- Travail sur nuages de points et vectorisation intelligente.";;350;https://geo-education.ch/?page_id=25915&lang=fr;
+;gis;Additive Fertigung (en allemand);;Berufserfahrung im Bereich Geoinformatik und Planung (Bauvermessung, Ingenieurwesen, Raumplanung, …);"Nach Abschluss des Kurses können die KursteilnehmerInnen:
+Funktionsweise von 3D-Drucklösungen erläutern";"- Erstellung von Printfiles für 3D-Druck
+- Einsatz von 3D-Druck, Printfileerstellung, 3D Drucker (Methoden, Materialien, Kosten, Komplexe Oberflächen)";16;550;https://geo-education.ch/?page_id=4824;
+;gis;Python – Geodatenverarbeitung (en allemand);"Python ist heute eine der weit verbreitetsten Skript- und Programmiersprache. Sie wird eingesetzt für einfache Skripte und für komplexe Client-Server Lösungen. Sie kann Objekt-orientiert oder funktional verwendet werden und ist verhältnismässig einfach zu lernen.
+Gerade auch im Bereich der Geoinformationsverarbeitung wird Python mehr und mehr eingesetzt. Auch grosse GIS-Anbieter wie bspw. Esri bieten eine Python-Anbindung an (ArcPy). Im Bereich von Opensource-Komponenten werden Bibliotheken wie GDAL/OGR und Shapely u.a. erfolgreich in der Praxis eingesetzt.";Kursteilnehmende sollten vertraut sein im Umgang mit einem Computer (Windows oder Mac Betriebssystem) und Grundprinzipien von GIS und Geodaten verstehen. Programmierkenntnisse sind von Vorteil, aber nicht zwingend. Jedoch sollte Interesse vorhanden sein, eine Programmier- bzw. Skriptsprache zu erlernen. Die Kursteilnehmenden bringen ihren eigenen Computer mit.;Der Kurs vermittelt die Grundlagen sowohl von Python als auch der Geodatenverarbeitung mittels Python und entsprechenden Komponenten, in diesem Fall Open Source Bibliotheken. Nach dem Besuch des Kurses sind die Kursteilnehmenden in der Lage eigene Skripte zu erstellen, Python-Skripte lesen und je nach Komplexität selbständig anpassen zu können und die Grundprinzipien der Geodatenverarbeitung von Python verstanden zu haben. Sie kennen die wichtigsten Geodatenformate und können diese mit Python ansprechen und verarbeiten. Der Kurs vermittelt sowohl das Lesen als auch das Erzeugen bzw. Verändern von Geodaten.;"Teil 1: Grundlagen Python
+- Datentypen
+- Listen, Dictionaries, Collections
+- Variablen
+- Logische Ausdrücke
+- Kontrollstrukturen (Fallunterscheidungen, Schleifen)
+- Funktionen und Methoden
+- Umgang mit Dateien (lesen/schreiben)
+- Umgang mit Modulen
+- Kommandozeilenparameter
+Teil 2: Geodatenverarbeitung mit Python und Opensource-Bibliotheken
+- Module GDAL/OGR und Shapely
+- Geodaten lesen und verarbeiten (Vektordaten und Rasterdaten)
+- Geodaten verarbeiten, weiter prozessieren
+- Geodaten schreiben
+- Anbinden einer Geodatenbank
+- umgang mit Geo-Webdiensten
+- Ausblick / Vorstellung Esri ArcPy";48;1900;https://geo-education.ch/?page_id=4156;

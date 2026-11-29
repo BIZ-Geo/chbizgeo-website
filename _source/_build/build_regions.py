@@ -88,6 +88,8 @@ def process(html, region, fname):
 def build_flat(region):
     """Erzeugt die Quellseiten in _source/ mit den Inhalten aus daten/<region>/."""
     env = {**_os.environ, "BIZGEO_REGION": region}
+    for alt in ROOT.glob("modul-*.html"):      # Modulseiten der vorher gebauten Region entfernen
+        alt.unlink()
     for s in ["build.py", "build_modules.py", "build_index.py"]:
         subprocess.run([sys.executable, str(ROOT / "_build" / s)], check=True, cwd=str(ROOT), env=env)
 
@@ -153,6 +155,23 @@ ROOT_INDEX = """<!DOCTYPE html>
 """.replace("__BASE__", BASE)
 
 
+def sprachwechsel_reparieren():
+    """Die Regionen haben unterschiedliche Modulseiten (z. B. modul-s10 nur in /fr/, modul-o1 nur
+    in /it/). Sprachumschalter und hreflang, die auf eine dort fehlende Seite zeigen, führen
+    stattdessen zur Modulübersicht (fachausweis.html) der anderen Region bzw. entfallen."""
+    vorhanden = {c: {p.name for p in (SITE / c).glob("*.html")} for c, _, _ in REGIONS}
+    for region, _, _ in REGIONS:
+        for seite in (SITE / region).glob("*.html"):
+            html = seite.read_text(encoding="utf-8")
+            neu = re.sub(r'href="\.\./(de|fr|it)/([\w.-]+\.html)"',
+                         lambda m: m.group(0) if m.group(2) in vorhanden[m.group(1)]
+                         else f'href="../{m.group(1)}/fachausweis.html"', html)
+            neu = re.sub(r'\n?<link rel="alternate" hreflang="(de|fr|it|x-default)" href="[^"]*/(de|fr|it)/([\w.-]+\.html)">',
+                         lambda m: m.group(0) if m.group(3) in vorhanden[m.group(2)] else "", neu)
+            if neu != html:
+                seite.write_text(neu, encoding="utf-8")
+
+
 def main():
     if SITE.exists():
         shutil.rmtree(SITE)
@@ -169,18 +188,20 @@ def main():
             html = (ROOT / fname).read_text(encoding="utf-8")
             (rdir / fname).write_text(process(html, region, fname), encoding="utf-8")
     (SITE / "index.html").write_text(ROOT_INDEX, encoding="utf-8")
+    sprachwechsel_reparieren()
     print("Struktur gebaut in", SITE.name)
     print("  Root: index.html (Einstieg)")
     for region, _, _ in REGIONS:
         inhalt = subprocess.run([sys.executable, "-c", "import daten; print(daten.zusammenfassung())"],
                                 cwd=str(ROOT / "_build"), env={**_os.environ, "BIZGEO_REGION": region},
                                 capture_output=True, text=True, check=True).stdout.strip()
-        print(f"  /{region}/: {len(plist)} Seiten + assets · {inhalt}")
+        anzahl = len(list((SITE / region).glob("*.html")))
+        print(f"  /{region}/: {anzahl} Seiten + assets · {inhalt}")
 
     # Rest-Kontrolle: unübersetzte deutsche Text-Knoten in FR/IT?
     for region in ("fr", "it"):
         residual = set()
-        for fname in plist:
+        for fname in sorted(p.name for p in (SITE / region).glob("*.html")):
             html = (SITE / region / fname).read_text(encoding="utf-8")
             for de in DICT[region]:
                 core = r'\s+'.join(re.escape(p) for p in de.split())

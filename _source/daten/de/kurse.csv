@@ -345,16 +345,86 @@ S8;geomatik;Alpine Fernerkundung;Der Kurs behandelt Erdbewegungen, Starkniedersc
 - Anwendungen von Fernerkundung, GIS und Sensorik in Berggebieten
 - Datenerfassung und -auswertung vor Ort
 - Vorstellung von Pilotprojekten";24;1000;https://geo-education.ch/?page_id=17163;
-;geomatik;Fixpunktnetze mit rmDATA;;;;;;;;
-;geomatik;Geodatenmodell der amtlichen Vermessung DMAV;;;;;;;;
-;geomatik;IoT und Sensorik mit RaspberryPi;;;;;;;;
-;gis;QGIS Vertiefung und OGD;;;;;;;;
-;gis;Python – Geodatenverarbeitung;;;;;;;;
-;3d;BIM Einführung in die BIM-Methode und Labor;;;;;;;;
-;3d;BIM und COBie Grundlagen und Technologien;;;;;;;;
-;3d;rmDATA 3DWorx to BIM;;;;;;;;
-;3d;Mobile Mapping mit SLAM-Technologie;;;;;;;;
+;geomatik;Fixpunktnetze mit rmDATA;;;;;;;https://geo-education.ch/?page_id=15546;Details von geo-education.ch (nicht im Kurs-Excel)
+;geomatik;Geodatenmodell der amtlichen Vermessung DMAV;;;;;;;https://geo-education.ch/?page_id=15511;Details von geo-education.ch (nicht im Kurs-Excel)
+;geomatik;IoT und Sensorik mit RaspberryPi;Moderne, verteilte Sensorik, die zunehmende Digitalisierung und konstante online Verbindung ermöglichen es heute, laufend Daten abzurufen in Echtzeit. Dieses Thema – Internet of Things (IoT) gewinnt daher zunehmend an Bedeutung – auch im Geoinformationsbereich.;minimale Programmierkenntnisse von Vorteil, aber kein Muss.;Der Kurs gibt eine kurze theoretische Einführung in die Thematik und setzt dann ganz praktisch eine Lösung um: mittels eines Kleincomputers (RaspberryPi) und einem Sensor wird eine Lösung zusammengebaut, welche schliesslich als Client-Server-Lösung Echtzeitdaten in einem Browser von überall her (Internetverbindung vorausgesetzt) abrufbar macht.;;8;450;https://geo-education.ch/?page_id=12881;Details von geo-education.ch (nicht im Kurs-Excel)
+;gis;QGIS Vertiefung und OGD;Geoinformationssysteme werden immer wichtiger in der Visualisierung von verschiedenen Daten. Mit ihrer Arbeit mit Geoinformationssystemen haben sie Eindrücke und Vorgaben erhalten. Anhand von komplexeren GIS-Projekten werden diese Grundkenntnisse vertieft und erweitert.;Nachgewiesene Berufskenntnisse im Bereich Geoinformation und Datenbanken.;"- Aufbau und Funktionalität von GIS-Systemen umsetzen
+- Daten- und Modellierungstechniken anwenden
+- Methoden für Erfassung, Verwaltung, Analyse und Datenaustausch erläutern
+- Visualisierungen von Geodaten
+- Grundzüge der Datenbeschreibungssprachen erläutern";"- Aufbau und Funktionalität von GIS-Systemen
+- Hardware-Grundlagen für ein GIS
+- Komplexe Daten-Modellierung von Geodaten
+- Methoden bei Erfassung, Verwaltung, Analyse und Datenaustausch mit QGIS
+- Visualisierungen von Geodaten
+- Datenbeschreibungssprachen
+- Geometrische Speicherstrukturen
+- Datenmodelle
+- Überführung von bestehenden OpenSource-Daten
+- Nachführung und Erweiterung
+- Geodaten im Internet";32;1100;https://geo-education.ch/?page_id=16889;Details von geo-education.ch (nicht im Kurs-Excel)
+;gis;Python – Geodatenverarbeitung;"Python ist heute eine der weit verbreitetsten Skript- und Programmiersprache. Sie wird eingesetzt für einfache Skripte und für komplexe Client-Server Lösungen. Sie kann Objekt-orientiert oder funktional verwendet werden und ist verhältnismässig einfach zu lernen.
+Gerade auch im Bereich der Geoinformationsverarbeitung wird Python mehr und mehr eingesetzt. Auch grosse GIS-Anbieter wie bspw. Esri bieten eine Python-Anbindung an (ArcPy). Im Bereich von Opensource-Komponenten werden Bibliotheken wie GDAL/OGR und Shapely u.a. erfolgreich in der Praxis eingesetzt.";Kursteilnehmende sollten vertraut sein im Umgang mit einem Computer (Windows oder Mac Betriebssystem) und Grundprinzipien von GIS und Geodaten verstehen. Programmierkenntnisse sind von Vorteil, aber nicht zwingend. Jedoch sollte Interesse vorhanden sein, eine Programmier- bzw. Skriptsprache zu erlernen. Die Kursteilnehmenden bringen ihren eigenen Computer mit.;Der Kurs vermittelt die Grundlagen sowohl von Python als auch der Geodatenverarbeitung mittels Python und entsprechenden Komponenten, in diesem Fall Open Source Bibliotheken. Nach dem Besuch des Kurses sind die Kursteilnehmenden in der Lage eigene Skripte zu erstellen, Python-Skripte lesen und je nach Komplexität selbständig anpassen zu können und die Grundprinzipien der Geodatenverarbeitung von Python verstanden zu haben. Sie kennen die wichtigsten Geodatenformate und können diese mit Python ansprechen und verarbeiten. Der Kurs vermittelt sowohl das Lesen als auch das Erzeugen bzw. Verändern von Geodaten.;"Teil 1: Grundlagen Python
+- Datentypen
+- Listen, Dictionaries, Collections
+- Variablen
+- Logische Ausdrücke
+- Kontrollstrukturen (Fallunterscheidungen, Schleifen)
+- Funktionen und Methoden
+- Umgang mit Dateien (lesen/schreiben)
+- Umgang mit Modulen
+- Kommandozeilenparameter
+Teil 2: Geodatenverarbeitung mit Python und Opensource-Bibliotheken
+- Module GDAL/OGR und Shapely
+- Geodaten lesen und verarbeiten (Vektordaten und Rasterdaten)
+- Geodaten verarbeiten, weiter prozessieren
+- Geodaten schreiben
+- Anbinden einer Geodatenbank
+- umgang mit Geo-Webdiensten
+- Ausblick / Vorstellung Esri ArcPy";48;1900;https://geo-education.ch/?page_id=4156;Details von geo-education.ch (nicht im Kurs-Excel)
+;3d;BIM Einführung in die BIM-Methode und Labor;Bauprojekte werden immer mehr mit der BIM-Methode abgewickelt. Der Kurs vermittelt eine Übersicht zum Thema BIM (Building Information Modeling), zu den internationalen Standards, Rollen und Anwendungen. Im Labor können verschiedene Use Cases zur Umsetzung BIM2Field ausprobiert werden.;Interesse am digitalen Bauen;Einführung in die BIM-Methode und Austesten von Anwendungen für die Umsetzung BIM2Field. Erweiterung der Kenntnisse der Methoden und Standards beim digitalen Bauen.;"- Einführung in die BIM-Methode und spezifische Terminologien
+- Internationale und nationale Standards
+- bulidungSMART Standards
+- Use-Cases
+- Beispiel-Projekte, die mit der BIM-Methode ausgeführt werden
+- BIM2Field Anwendungen austesten, Projekt-Visualisierung mit AR (augmented reality)";6;450;https://geo-education.ch/?page_id=19655;Details von geo-education.ch (nicht im Kurs-Excel)
+;3d;BIM und COBie Grundlagen und Technologien;"Bauprojekte werden immer mehr mit digitalen Werkzeugen mit der BIM-Methodik abgewickelt. Digitale Zwillinge werden künftig das Facility Management beeinflussen.
+Der Tag vermittelt Basics zu BIM und COBie.";Interesse am digitalen Bauen;Grundsätzliches Verständnis und Kenntnisse der Methoden und Standards beim digitalen Bauen und der Datenübergabe an das Facility Management.;"- BIM-Methodik und spezifische Terminologien
+- Internationale und nationale Standards
+- bulidungSMART Standards
+- Use-Cases
+- Beispiel-Projekte, die mit der BIM-Methodik ausgeführt werden
+- COBie Standards und Terminologien
+- Dateiformate für die Lieferung von COBie Datensätzen
+- Vorteile und Nutzen von COBie für Eigentümer, Facility Manager, Planer und Unternehmer";8;600;https://geo-education.ch/?page_id=15534;Details von geo-education.ch (nicht im Kurs-Excel)
+;3d;rmDATA 3DWorx to BIM;"Dieser Kurs zeigt den einfachen Weg vom Bestand zum Modell zur Software rmDATA 3DWorx.
+Die im Kurs verwendeten Beispiele zeigen den Arbeitsablauf zur Erstellung eines Modells mit rmDATA 3DWorx.";"- Persönlicher Laptop für die praktischen Übungen mit rmDATA 3DWorx.
+- Entsprechende Hardware";Die aktuellen Auswertemöglichkeiten anhand rmDATA 3DWorx verstehen und selbstständig durchführen.;"Kennenlernen der Workflows Bauwerk und Gelände
+- Grundkenntnisse in der Software (Eigenschaften, Darstellungen, Arbeitsbereiche, Umgang mit CAD Typen, usw.)
+- Umgang mit Punktwolken, vom Import über das legen von Schnitten und die Ableitung von Geometrien
+- Registrieren mehrerer Punktwolken zueinander
+- Gebäudeschnitte, Ableiten von Grundrissen und Ansichten
+- BIM/3D-Elemente
+- DGM: Klassifizierung von Gelände-Bodenpunkten, Berechnung von digitalen Geländemodellen
+- Punktwolkenanalyse (Ebenheitsanalyse)";8;600;https://geo-education.ch/?page_id=12089;Details von geo-education.ch (nicht im Kurs-Excel)
+;3d;Mobile Mapping mit SLAM-Technologie;Gleichzeitiges Lokalisieren und Erfassen der räumlichen Umgebung – wie geht das? Wir gehen dieser Frage nach und zeigen auf wie die Vermessung sowie der digitale Rekonstruktionsprozess funktioniert. Im Kurs erfolgt u.a. eine praktische Anwendung mit vorgeführten Mess- und Auswerteschritten eines terrestrischen Handscanners.;Teilnehmende bringen ein gutes Grundwissen in Geomatik mit. Der Kurs richtet sich an Geomatikprofis oder erfahrene Geomatik-Laien, für welche die SLAM-Technologie «Neuland» bedeutet.;Nach dem Kurs verstehen die Teilnehmenden die Arbeitsweise eines SLAM-Scanners. Wissen worauf es ankommt, damit die 3D-Erfassung zum Erfolg wird. Kennen die Arbeitsschritte der 3D-Kartierung bis zur eingefärbten Punktwolke und sind orientiert über das grosse Potenzial, die Eigenheiten (Systematiken) und die Leistungsgrenzen der SLAM-Technologie.;"- Einführung in mobile Mapping mit SLAM-Technologie
+- Messstrategien, Messdisposition, Georeferenzierung
+- Referenzpunkte einrichten und einmessen
+- Messregeln, Messbedingungen und Messvorgang
+- Messkampagne (Innen- und Aussenräume)
+- Fünf Schritte der 3D-Kartierung mit Live-Vorführung
+- Export der erfassten Szenerie als eingefärbte Punktwolke
+- Systematiken, Fehlereinflüsse und Leistungsgrenzen
+- 2D-Schnitte ab Punktwolke mit rmDATA 3DWorx";8;350;https://geo-education.ch/?page_id=22639;Details von geo-education.ch (nicht im Kurs-Excel)
 ;3d;3D-Objekte aus Bilddaten digital rekonstruieren;;;;;;;;
 ;projekt;KI im Arbeitsalltag – Workshop;;;;;;;;
-;projekt;Workshop-Seminar für Berufsbildner;;;;;;;;
+;projekt;Workshop-Seminar für Berufsbildner;Der Seminartag unterstützt Sie bei der Planung und Kontrolle im letzten Ausbildungsjahr.;Sie sind als BerufsbildnerIn, PraxisbildnerIn oder Fachvorgesetzte/r verantwortlich für die Durchführung des Qualifikationsverfahrens mit Lernenden.;Optimale Bedingungen für das letzte Ausbildungsjahr und das neue Qualifikationsverfahren für den Betrieb und die lernende Person initiieren.;"- Ausbildungsplanung
+- Hilfsmittel in der Planung des letzten Ausbildungsjahres
+- Überprüfung und Kontrolle der Lernfortschritte
+- Controlling der Leitziele, Richtziele und Leistungsziele
+- Planung des Qualifikationsverfahren (QV)
+- Vorstellung der letztjährigen Prüfungen
+- Dokumente des QV
+- Mögliche Prüfungsarbeiten
+- Informationen der Prüfungskommission zum QV";8;450;https://geo-education.ch/?page_id=5735;Details von geo-education.ch (nicht im Kurs-Excel)
 ;projekt;Teams führen für Teamleitende Geomatik und Engineering;;;;;;;;

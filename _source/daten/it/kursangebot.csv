@@ -1,59 +1,36 @@
 ﻿fachgebiet;kurs
 geomatik;Calcolo tecnico
 geomatik;Catasto delle condotte
-geomatik;Diritti del registro fondiario / diritti
-geomatik;Fotogrammetria digitale
-geomatik;IoT e sensoristica con Raspberry Pi
+geomatik;Catasto RDPP
+geomatik;Digitale Photogrammetrie (in tedesco)
+geomatik;Diritto del Registro Fondiario/Diritti
+geomatik;Misurazione edile
+geomatik;Misurazione tecnica di precisione
 geomatik;Misurazione ufficiale
-geomatik;Mobilità & infrastrutture
-geomatik;Modello di geodati della misurazione ufficiale MD.MU
-geomatik;Opere idrauliche / idrologia
+geomatik;Mobilità e infrastrutture
 geomatik;Pianificazione del territorio
-geomatik;RDPP & MD.MU
-geomatik;Rendere visibile il cambiamento climatico
-geomatik;Reti di punti fissi
-geomatik;Reti di punti fissi con rmDATA
-geomatik;Sottosuolo / geologia
+geomatik;Punti fissi / GNSS
 geomatik;Tecnica ambientale
-geomatik;Tecniche di misura
-geomatik;Telerilevamento alpino
 geomatik;Teoria degli errori
-geomatik;Topografia ingegneristica
 gis;Banca dati
-gis;Competenze GIS
-gis;Elaborazione di banche dati FME
-gis;Interlis I + II
-gis;Laboratorio GIS
-gis;Organizzazione operativa GIS
-gis;Python – elaborazione di geodati
-gis;QGIS approfondimento e OGD
-gis;Sistemi informativi di rete
-3d;Acquisizione di geodati 3D
-3d;BIM e COBie: basi e tecnologie
-3d;BIM: introduzione al metodo BIM e laboratorio
-3d;Fabbricazione additiva
-3d;Gestione dei dati BIM
-3d;Gestione di geodati 3D
-3d;Misurazione di cantiere e BIM
-3d;Mobile mapping con tecnologia SLAM
-3d;Ricostruire digitalmente oggetti 3D da immagini
-3d;rmDATA 3DWorx to BIM
-projekt;Clienti
-projekt;Competenza personale
+gis;BD pratico
+gis;Elaborazione di database con FME
+gis;Implementazione di un GIS in azienda
+gis;Interlis I+II
+gis;Mobile GIS
+gis;Progetti GIS
+gis;Web-GIS
+informatik;Diritti IT
+informatik;Formati dei dati / interfacce / XML
+informatik;Management dei dati
+informatik;Modello dati
+informatik;Progetto IT
+informatik;Sicurezza IT
+projekt;Competenze personali e tecniche di lavoro
 projekt;Comunicare
-projekt;Corso per formatori in azienda
-projekt;Gestione della qualità
-projekt;Gestione di progetti
-projekt;Guidare un team – per responsabili di team in geomatica e ingegneria
-projekt;L'IA nel lavoro quotidiano – workshop
+projekt;Corso base per formatori di apprendisti organizzato dal DECS/DFP
+projekt;Management del progetti
+projekt;Management della qualità
 projekt;Norme
 projekt;Presentare
-projekt;Seminario-workshop per formatori e formatrici
 projekt;Stato ed economia
-projekt;Tecniche di lavoro
-informatik;Diritto informatico
-informatik;Formati di dati, interfacce, XML
-informatik;Gestione dei dati informatici
-informatik;Modelli di dati
-informatik;Progetto informatico
-informatik;Sicurezza informatica

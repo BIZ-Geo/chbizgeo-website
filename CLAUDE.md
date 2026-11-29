@@ -69,6 +69,12 @@ Jede Datei ist **einsprachig** (Sprache der Region); Blattnamen und Spaltentitel
   `kurse.csv`) sind **generiert** (`xlsx_import.py`) und der Input für den Build – **nie von Hand
   ändern**, sondern immer die `inhalte.xlsx` und dann importieren. Format: Semikolon, UTF-8 mit BOM,
   Listen mit ` | `, Datum `TT.MM.JJJJ`.
+- **Jede Region hat ihre eigene Modulstruktur** (Quelle: DE `Kurse_geo-education.xlsx`; FR/IT die alte
+  Website): DE B1–B5 + S1–S8, FR B1–B5 + S1–S10 (andere Themen als DE!), IT O1–O5 + F1/F3/F4/F7/F8/F9.
+  Modulseiten, Anzahlen («Fünf Basismodule, zehn Wahlmodule», Faktenleiste) und Sprachumschalter richten sich
+  danach; fehlt eine Seite in einer anderen Region, führt der Umschalter zu deren `fachausweis.html`.
+- **Eyecatcher** gibt es nur als B1–B5 (greige) und S1–S8 (navy). Die Spalte «Bild» im Blatt «Module» ordnet
+  jedem Modul das thematisch passende Motiv zu (Basismodule ein B-, Wahlmodule ein S-Motiv – CD-Farbe!).
 - `kurse.csv` enthält alle Kursdetails (Beschreibung, Ziel, Inhalt, Lektionen, Kosten); die Website
   zeigt sie noch nicht an.
 
@@ -136,8 +142,9 @@ dann arbeitet Claude in GitHub Actions am Repo und öffnet PRs.
 ## Offene To-dos
 
 - Teamseite: Kernteam mit Fotos, Dozierende als Text.
-- Romandie/Ticino: eigene Termine in `daten/fr|it/inhalte.xlsx` eintragen; Module und Kursangebot
-  sind Übersetzungen der Deutschschweiz und von den Schulen zu prüfen/anzupassen; Kursdetails fehlen dort noch.
+- Ticino: eigenes Sekretariat (Ladina Rauch, Bellinzona) – Footer/Kontakt zeigen überall Tschingel;
+  Lektionen der IT-Module fehlen auf der alten Seite.
+- Eyecatcher-Zuordnung FR/IT (Spalte «Bild») fachlich prüfen; ggf. eigene Motive für FR S9/S10, IT F-Module.
 - Kursdetails aus `kurse.csv` auf der Website zeigen (eigene Kursseiten oder aufklappbare Kurs-Chips).
 - Frage-Bot (`search-index.json`) wird je Region aus den noch nicht übersetzten Seiten gebaut
   (feste Texte deutsch) – ggf. auf die übersetzten Seiten umstellen.

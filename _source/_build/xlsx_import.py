@@ -19,7 +19,9 @@ import openpyxl
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REGIONEN = ("de", "fr", "it")
-CODES = [f"B{i}" for i in range(1, 6)] + [f"S{i}" for i in range(1, 9)]
+# Modulcodes: B/S (Deutschschweiz, Romandie), O/F (Ticino), z. B. B1, S10, O3, F9
+CODE_MUSTER = re.compile(r"\s*([BSOF]\d{1,2})\b", re.I)
+BILDER = {p.stem for p in (ROOT / "assets" / "eyecatcher").glob("*.png")}
 TYPEN = {
     "Unterricht": ("unterricht", "enseignement", "lezione", "lezioni"),
     "Kurs": ("kurs", "cours", "corso"),
@@ -33,7 +35,7 @@ TYPEN = {
 SPALTEN = {
     "Module": {
         "code": ("Code", True), "titel": ("Titel", True), "art": ("Modultyp", True),
-        "lektionen": ("Lektionen", True), "kosten": ("Kosten CHF", True),
+        "lektionen": ("Lektionen", False), "kosten": ("Kosten CHF", True), "bild": ("Bild", False),
         "kurzbeschreibung": ("Kurzbeschreibung", False), "kompetenzen": ("Kompetenzen", False),
         "voraussetzungen": ("Voraussetzungen", False), "quelle": ("Modulseite (Quelle)", False),
     },
@@ -127,8 +129,8 @@ def ja(wert):
 
 
 def modulcode(wert):
-    """«B1», «b1» oder «B1 Persönliche Kompetenzen» -> «B1»."""
-    m = re.match(r"\s*([BbSs][1-8])\b", text(wert))
+    """«B1», «s10» oder «B1 Persönliche Kompetenzen» -> «B1»."""
+    m = CODE_MUSTER.match(text(wert))
     return m.group(1).upper() if m else ""
 
 
@@ -192,7 +194,7 @@ def importieren(region):
             continue
         code = modulcode(z.get("modul"))
         if text(z.get("modul")) and not code:
-            p.fehler_(z["_wo"], f"Modul «{text(z.get('modul'))}» unbekannt (erwartet B1–B5, S1–S8)")
+            p.fehler_(z["_wo"], f"Modul «{text(z.get('modul'))}» unbekannt (erwartet Code wie B1, S10, O3, F9)")
         fg_wert = text(z.get("fachgebiet"))
         fid = ""
         if fg_wert:
@@ -211,11 +213,11 @@ def importieren(region):
                       zahl(z.get("kosten")) or "", text(z.get("quelle")), text(z.get("bemerkung"))])
 
     # Module
-    module, gesehen = [], set()
+    module, gesehen, ohne_lektionen = [], set(), []
     for z in blatt(wb, "Module", p):
         code = modulcode(z.get("code"))
         if not code:
-            p.fehler_(z["_wo"], f"Code «{text(z.get('code'))}» ungültig (erwartet B1–B5, S1–S8)")
+            p.fehler_(z["_wo"], f"Code «{text(z.get('code'))}» ungültig (erwartet z. B. B1, S10, O3, F9)")
             continue
         if code in gesehen:
             p.fehler_(z["_wo"], f"Modul {code} doppelt")
@@ -227,7 +229,10 @@ def importieren(region):
             p.fehler_(z["_wo"], f"Modultyp von {code} fehlt")
         lek, kosten = zahl(z.get("lektionen")), zahl(z.get("kosten"))
         if lek is None:
-            p.fehler_(z["_wo"], f"Lektionen von {code} fehlen oder sind keine Zahl")
+            ohne_lektionen.append(code)
+        bild = text(z.get("bild")).upper() or code
+        if bild not in BILDER:
+            p.fehler_(z["_wo"], f"Bild «{bild}» gibt es nicht (vorhanden: {', '.join(sorted(BILDER))})")
         if kosten is None:
             p.fehler_(z["_wo"], f"Kosten von {code} fehlen oder sind keine Zahl")
         if not kurse_je_modul.get(code):
@@ -235,10 +240,9 @@ def importieren(region):
         module.append([code, art, lek or "", kosten or "", titel, text(z.get("kurzbeschreibung")),
                        " | ".join(zeilen_liste(z.get("kompetenzen"))),
                        " | ".join(zeilen_liste(z.get("voraussetzungen"))),
-                       " | ".join(kurse_je_modul.get(code, []))])
-    for code in CODES:
-        if code not in gesehen:
-            p.hinweis("Blatt «Module»", f"Modul {code} fehlt – seine Seite entfällt")
+                       " | ".join(kurse_je_modul.get(code, [])), bild])
+    if ohne_lektionen:
+        p.hinweis("Blatt «Module»", f"ohne Lektionen (auf der Modulseite weggelassen): {', '.join(ohne_lektionen)}")
     for code in kurse_je_modul:
         if code not in gesehen:
             p.fehler_("Blatt «Kurse»", f"Kurse verweisen auf Modul {code}, das im Blatt «Module» fehlt")
@@ -273,7 +277,7 @@ def importieren(region):
 
     dateien = {
         "module.csv": (["code", "art", "lektionen", "kosten_chf", "titel", "kurzbeschreibung",
-                        "kompetenzen", "voraussetzungen", "kurse"], module),
+                        "kompetenzen", "voraussetzungen", "kurse", "bild"], module),
         "fachgebiete.csv": (["id", "titel", "beschreibung"], fachgebiete),
         "kursangebot.csv": (["fachgebiet", "kurs"],
                             [[fid, k] for fid, _, _ in fachgebiete
