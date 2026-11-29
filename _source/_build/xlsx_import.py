@@ -200,7 +200,7 @@ def importieren(region):
                 else fg_titel.get(norm(fg_wert), "")
             if not fid:
                 p.fehler_(z["_wo"], f"Fachgebiet «{fg_wert}» steht nicht im Blatt «Fachgebiete»")
-        if not code and not fg_wert:
+        if not text(z.get("modul")) and not fg_wert:
             p.hinweis(z["_wo"], f"«{kurs}» hat weder Modul noch Fachgebiet und erscheint nirgends")
         if code:
             kurse_je_modul.setdefault(code, []).append(kurs)
