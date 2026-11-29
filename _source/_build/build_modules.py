@@ -90,22 +90,21 @@ def kurse_html(m):
 def page(key, m):
     code = m["code"]
     kind = m["kind"]
-    ey = code if kind == "basis" else code   # B*.png greige, S*.png navy (Originalfarbe)
+    ey = m["bild"]                           # B*.png greige, S*.png navy (Originalfarbe)
     cat = "Basismodul" if kind == "basis" else "Wahlmodul"
-    lead = m.get("lead") or ("Die Detailangaben zu diesem Modul werden aus der Kursdatenbank "
-                             "ergänzt.")
+    lead = m.get("lead", "")
     bp = "btn--solid" if kind == "basis" else "btn--primary"
     bs = "btn--outline" if kind == "basis" else "btn--ghost"
     body = f"""
 <section class="section modul-banner modul-banner--{kind}">
   <div class="wrap">
     <p class="breadcrumb"><a href="index.html">Start</a> &nbsp;/&nbsp;
-      <a href="fachausweis.html">Eidg. Fachausweis</a> &nbsp;/&nbsp; Modul {code}</p>
+      <a href="fachausweis.html">Eidg. Fachausweis</a> &nbsp;/&nbsp; {t('modul')} {code}</p>
     <div class="modul-banner__inner">
       <div>
         <p class="eyebrow">{cat}</p>
         <h1>{t('modul')} {code} – {esc(m['title'])}</h1>
-        <p class="lead">{esc(lead)}</p>
+        {f'<p class="lead">{esc(lead)}</p>' if lead else ''}
         <div class="hero__actions">
           <a class="btn {bp}" href="anmeldung.html">Kursdaten &amp; Anmeldung</a>
           <a class="btn {bs}" href="fachausweis.html">Zur Übersicht</a>
@@ -131,13 +130,13 @@ def page(key, m):
     <p class="note">Diese Angaben stammen aus dem bisherigen Kursverzeichnis und werden im
     Livebetrieb automatisch aus der Kursdatenbank gezogen (Termine, Kosten, Lernziele).</p>
     <div class="cta mt-2">
-      <div><h2>Bereit für Modul {code}?</h2>
+      <div><h2>{bereit}</h2>
       <p style="margin:.4rem 0 0;opacity:.85">Nächste Kursdaten und Online-Anmeldung im Anmeldebereich.</p></div>
       <a class="btn btn--primary" href="anmeldung.html">Zur Anmeldung</a>
     </div>
   </div>
 </section>
-""".replace("{code}", code)
+""".replace("{bereit}", esc(t("bereit").format(code=code))).replace("{code}", code)
 
     im = t("basismodul_im") if kind == "basis" else t("wahlmodul_im")
     doc = (HEAD.format(title=esc(f"{t('modul')} {code} – {m['title']}"),

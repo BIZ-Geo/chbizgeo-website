@@ -13,13 +13,18 @@ EVENTS = daten.veranstaltungen()
 HIGHLIGHTS = daten.highlights(EVENTS)
 KURSE = [e for e in EVENTS if e["typ"] == "Kurs"][:3]      # «Aktuelle Kurse» (Weiterbildung)
 
+
+def kursbild(e):
+    """Eyecatcher eines Termins: Bild des zugehörigen Moduls, sonst das 3D-Motiv."""
+    return MODULE.get(e["modul"].lower(), {}).get("bild") or "S2"
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 index = (ROOT / "index.html").read_text(encoding="utf-8")
 
 
 def home_module(kind):
     return "".join(f"""      <a class="module module--{kind}" href="modul-{k}.html">
-        <img class="module__icon" src="assets/eyecatcher/{m['code']}.png" alt="{daten.t('eyecatcher_modul')} {m['code']} – {esc(m['title'])}" loading="lazy">
+        <img class="module__icon" src="assets/eyecatcher/{m['bild']}.png" alt="{daten.t('eyecatcher_modul')} {m['code']} – {esc(m['title'])}" loading="lazy">
         <span class="module__body">
           <span class="module__code">{daten.t('modul')} {m['code']}</span>
           <span class="module__title">{esc(m['title'])}</span>
@@ -30,7 +35,10 @@ def home_module(kind):
 
 def home_termine():
     mon = daten.MONATE_KURZ[daten.REGION]
+    # markierte Termine (startseite=ja) zuerst; fehlen welche, mit den nächsten Terminen auffüllen
     termine = [e for e in EVENTS if e["startseite"]][:5]
+    termine += [e for e in EVENTS if not e["startseite"]][:5 - len(termine)]
+    termine.sort(key=lambda e: (e["von"], e["titel"]))
     if not termine:
         return f'      <li class="events__leer">{esc(daten.t("keine_termine"))}</li>\n'
     return "".join(f"""      <li>
@@ -59,9 +67,20 @@ def home_highlights():
     return out or f'      <p class="grid__leer">{esc(daten.t("keine_highlights"))}</p>\n'
 
 
+def home_zahlen():
+    n_fg = len(daten.fachgebiete())
+    return (f'      <div class="fact"><b>{len(MODULE)}</b><span>Module im Lehrgang</span></div>\n'
+            '      <div class="fact"><b>3</b><span>Sprachregionen</span></div>\n'
+            f'      <div class="fact"><b>{n_fg}</b><span>Fachgebiete im Kursangebot</span></div>\n'
+            '      <div class="fact"><b>1</b><span>eidg. Fachausweis</span></div>\n')
+
+
+_n_basis = sum(1 for m in MODULE.values() if m["kind"] == "basis")
 # Datengetriebene Bereiche der Startseite (zwischen <!-- DATEN:x --> und <!-- /DATEN:x -->) füllen
 for _name, _inhalt in (("basismodule", home_module("basis")), ("wahlmodule", home_module("wahl")),
-                       ("termine", home_termine()), ("highlights", home_highlights())):
+                       ("termine", home_termine()), ("highlights", home_highlights()),
+                       ("modulzahl", "    <h2>" + esc(daten.satz("modulzahl", b=_n_basis, w=len(MODULE) - _n_basis)) + "</h2>\n"),
+                       ("zahlen", home_zahlen())):
     index = re.sub(rf"(<!-- DATEN:{_name} -->\n).*?(<!-- /DATEN:{_name} -->)",
                    lambda mt, i=_inhalt: mt.group(1) + i + mt.group(2), index, flags=re.S)
 (ROOT / "index.html").write_text(index, encoding="utf-8")
@@ -112,7 +131,7 @@ def hero(eyebrow, h1, lead, actions=""):
 """
 
 
-def module_card(kind, code, title, meta, anchor):
+def module_card(kind, code, title, meta, anchor, bild):
     """Modulkachel mit dem Original-Eyecatcher, verlinkt auf die Detailseite.
 
     Die Eyecatcher-Grafik bringt die Flächenfarbe nach CD-Regel bereits mit
@@ -122,7 +141,7 @@ def module_card(kind, code, title, meta, anchor):
     key, code = code, f"{daten.t('modul')} {code}"
     meta_html = f'\n          <span class="module__meta">{meta}</span>' if meta else ""
     return f"""      <a class="module module--{kind}" id="{anchor}" href="modul-{key.lower()}.html">
-        <img class="module__icon" src="assets/eyecatcher/{key}.png" alt="{daten.t('eyecatcher_modul')} {key} – {title}" loading="lazy">
+        <img class="module__icon" src="assets/eyecatcher/{bild}.png" alt="{daten.t('eyecatcher_modul')} {key} – {title}" loading="lazy">
         <span class="module__body">
           <span class="module__code">{code}</span>
           <span class="module__title">{title}</span>{meta_html}
@@ -172,7 +191,7 @@ fa_body = hero(
     <h2 style="font-size:var(--step-2)">Basismodule</h2>
     <p class="lead mb-3">Die gemeinsame Grundlage für alle Teilnehmenden.</p>
     <div class="grid grid--4">
-""" + "".join(module_card("basis", c, t, "", a) for c, t, a in basis) + """
+""" + "".join(module_card("basis", c, t, "", a, MODULE[a]["bild"]) for c, t, a in basis) + """
     </div>
   </div>
 </section>
@@ -186,7 +205,7 @@ fa_body = hero(
       auch einzeln als Weiterbildung buchbar.
     </p>
     <div class="grid grid--4">
-""" + "".join(module_card("wahl", c, t, "", a) for c, t, a in wahl) + """
+""" + "".join(module_card("wahl", c, t, "", a, MODULE[a]["bild"]) for c, t, a in wahl) + """
     </div>
     <p class="note mt-2">
       Wahlmodule ohne garantierte Durchführung finden vorbehaltlich einer ausreichenden Zahl
@@ -307,7 +326,7 @@ wb_body = hero(
   <div class="wrap">
     <p class="eyebrow">Fachgebiete</p>
     <h2 style="font-size:var(--step-2)">Fachgebiete</h2>
-    <p class="lead mb-3">Fünf Fachgebiete bündeln das gesamte Kursangebot.</p>
+    <p class="lead mb-3">""" + esc(daten.satz("fachgebiete_lead", n=len(fields))) + """</p>
     <div class="grid grid--3">
 """ + "".join(f"""      <div class="card">
         <h3>{t}</h3><p>{d}</p>
@@ -333,7 +352,7 @@ wb_body = hero(
         </span>
       </a>
 """ for key, kind, code, t, meta in [
-    (e["modul"] or "S2", "basis" if (e["modul"] or "S").startswith("B") else "wahl",
+    (kursbild(e), "basis" if kursbild(e).startswith("B") else "wahl",
      f"{daten.t('kurs')} {e['klasse']}" if e["klasse"] else daten.t("einzelkurs"), esc(e["titel"]),
      esc(" · ".join(x for x in (e["datum_lang"], e["ort"]) if x)))
     for e in KURSE
@@ -371,7 +390,7 @@ wb_body = hero(
 """
 
 page("weiterbildung.html", "Weiterbildung und Einzelkurse",
-     "Einzelkurse und Module von BIZ Geo in fünf Fachgebieten – berufsbegleitend und anerkannt.",
+     esc(daten.satz("weiterbildung_desc", n=len(fields))),
      wb_body)
 
 # ------------------------------------------------------------ VERANSTALTUNGEN

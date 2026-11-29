@@ -8,23 +8,29 @@ Remote: `BIZ-Geo/chbizgeo-website`.
 ## WICHTIG: Quelle vs. Ausgabe
 
 - **`_source/`** – die **einzige Quelle**: deutsche Quellseiten, Build-Pipeline (`_build/`),
-  Übersetzungstabelle und die gepflegten Inhalte je Sprachregion (`daten/<region>/*.csv`). Hier wird entwickelt.
+  Übersetzungstabelle und die gepflegten Inhalte je Sprachregion (`daten/<region>/inhalte.xlsx`,
+  daraus erzeugt `daten/<region>/*.csv`). Hier wird entwickelt.
 - **`_source/_site/`** – die **generierte Ausgabe** (`index.html` + `de/ fr/ it/`). Nicht im Repo
   (`.gitignore`), wird bei jedem Build geleert und neu geschrieben. **Niemals von Hand bearbeiten.**
 - Im Repo liegt **kein Build-Output** mehr; es gibt keine `de/ fr/ it/` und keine `index.html` an der Wurzel.
 
-> Faustregel: **Immer in `_source/` ändern** (Inhalte in `_source/daten/<region>/*.csv`), committen, pushen –
-> die Action baut und veröffentlicht.
+> Faustregel: **Immer in `_source/` ändern** (Inhalte in `_source/daten/<region>/inhalte.xlsx`), per PR
+> einreichen – die Actions erzeugen die CSV, bauen und veröffentlichen.
 
 ## Bauen & Veröffentlichen
 
-**Live geht, was die Action baut.** `.github/workflows/pages.yml` baut in CI frisch aus `_source/`
-(`./build.sh`) und lädt `_source/_site/` als Pages-Artefakt hoch. Auslöser:
+**Live geht, was die Action baut.** `.github/workflows/pages.yml` übernimmt zuerst die Excel-Inhalte
+(`xlsx_import.py`, bricht bei Fehlern ab), baut dann in CI frisch aus `_source/` (`./build.sh`) und lädt
+`_source/_site/` als Pages-Artefakt hoch. Auslöser:
 - täglich 01:15 UTC – damit **vergangene Termine** aus dem Kalender verschwinden,
 - jeder Push auf `main`, der `_source/**` ändert (auch CSV-Änderungen direkt im Browser auf GitHub),
 - manuell: Actions → «Website bauen und veröffentlichen» → Run workflow.
 
 Die Action committet nichts; der Branch-Schutz auf `main` (Änderungen per PR) bleibt unberührt.
+
+**Excel-Import im PR:** `.github/workflows/inhalte-import.yml` läuft bei jedem PR, der eine
+`inhalte.xlsx` (oder `xlsx_import.py`) ändert: prüft die Datei, erzeugt die CSV, macht einen Testbuild,
+committet die CSV in den PR-Branch und schreibt einen Prüfbericht als PR-Kommentar; bei Fehlern schlägt er fehl.
 
 **Lokale Vorschau** (optional, z. B. vor einem PR):
 
@@ -45,18 +51,32 @@ deshalb `BIZGEO_SITE` nie auf einen anderen Ordner (schon gar nicht die Repo-Wur
 | `build.py` | Hauptseiten aus Inline-DE-HTML (fachausweis, weiterbildung, veranstaltungen, ueber-uns, anmeldung, kontakt, datenschutz); füllt ausserdem die `<!-- DATEN:… -->`-Bereiche der Quell-`index.html` (Module, Termine, Highlights) mit den Inhalten der Region. |
 | `build_modules.py` | 13 Modul-Detailseiten `modul-b1…s8.html` aus `daten/<region>/module.csv`. |
 | `build_index.py` | `assets/search-index.json` für den Frage-Bot. |
+| `xlsx_import.py` | Prüft `daten/<region>/inhalte.xlsx` (Blätter Module, Kurse, Fachgebiete, Termine) und schreibt daraus `module.csv`, `fachgebiete.csv`, `kursangebot.csv`, `veranstaltungen.csv`, `kurse.csv` (alle Kursdetails). Exit 1 bei Fehlern; `--pruefen`, `--region`, `--bericht`. Braucht `openpyxl`. |
 | `daten.py` | Liest `_source/daten/<region>/*.csv` (Region aus `BIZGEO_REGION`), formatiert Daten/Zeiten in der Sprache der Region, blendet vergangene Termine aus; enthält die Textbausteine (`TEXT`), die mit CSV-Inhalten kombiniert werden. |
 | `translate_data.py` | **Übersetzungstabelle** `TRIPLES = [(DE, FR, IT), …]` für die festen Seitentexte. |
 | `assemble_single.py` u. a. | Hilfsskripte (eingebettete Präsentationsdatei, Höhenlinien, Varianten). |
 
-## Inhalte aus CSV (`_source/daten/<region>/`)
+## Inhalte aus Excel → CSV (`_source/daten/<region>/`)
 
-Module (Beschreibungen, Kompetenzen, Voraussetzungen, Kurse, Lektionen, Preise), Fachgebiete,
-Kursangebot und Veranstaltungskalender werden **manuell in CSV-Dateien gepflegt – je Sprachregion
-getrennt**: `daten/de/` (Deutschschweiz), `daten/fr/` (Romandie), `daten/it/` (Ticino), jeweils
-`module.csv`, `fachgebiete.csv`, `kursangebot.csv`, `veranstaltungen.csv`. Jede Datei ist **einsprachig**
-(Sprache der Region); die Spaltennamen sind überall gleich (deutsch). Spalten und Format in
-**`_source/daten/README.md`**. Kurz: Semikolon, UTF-8, Listen mit ` | `, Datum `TT.MM.JJJJ`.
+Module (Beschreibungen, Kompetenzen, Voraussetzungen, Kurse, Lektionen, Preise), Kursdetails,
+Fachgebiete und Veranstaltungskalender werden **in einer Excel-Datei je Sprachregion gepflegt**:
+`daten/de/inhalte.xlsx` (Deutschschweiz), `daten/fr/inhalte.xlsx` (Romandie), `daten/it/inhalte.xlsx`
+(Ticino), jeweils mit den Blättern «Module», «Kurse», «Fachgebiete», «Termine» (+ «Anleitung»).
+Jede Datei ist **einsprachig** (Sprache der Region); Blattnamen und Spaltentitel sind überall gleich
+(deutsch). Ablauf und Spalten in **`_source/daten/README.md`**.
+
+- **Die CSV-Dateien** (`module.csv`, `fachgebiete.csv`, `kursangebot.csv`, `veranstaltungen.csv`,
+  `kurse.csv`) sind **generiert** (`xlsx_import.py`) und der Input für den Build – **nie von Hand
+  ändern**, sondern immer die `inhalte.xlsx` und dann importieren. Format: Semikolon, UTF-8 mit BOM,
+  Listen mit ` | `, Datum `TT.MM.JJJJ`.
+- **Jede Region hat ihre eigene Modulstruktur** (Quelle: DE `Kurse_geo-education.xlsx`; FR/IT die alte
+  Website): DE B1–B5 + S1–S8, FR B1–B5 + S1–S10 (andere Themen als DE!), IT O1–O5 + F1/F3/F4/F7/F8/F9.
+  Modulseiten, Anzahlen («Fünf Basismodule, zehn Wahlmodule», Faktenleiste) und Sprachumschalter richten sich
+  danach; fehlt eine Seite in einer anderen Region, führt der Umschalter zu deren `fachausweis.html`.
+- **Eyecatcher** gibt es nur als B1–B5 (greige) und S1–S8 (navy). Die Spalte «Bild» im Blatt «Module» ordnet
+  jedem Modul das thematisch passende Motiv zu (Basismodule ein B-, Wahlmodule ein S-Motiv – CD-Farbe!).
+- `kurse.csv` enthält alle Kursdetails (Beschreibung, Ziel, Inhalt, Lektionen, Kosten); die Website
+  zeigt sie noch nicht an.
 
 - Die Regionen sind vollständig getrennt: Inhalte aus `daten/fr/` erscheinen nur unter `/fr/` usw.
   Es gibt keine Übersetzung der CSV-Inhalte zwischen den Regionen.
@@ -122,8 +142,10 @@ dann arbeitet Claude in GitHub Actions am Repo und öffnet PRs.
 ## Offene To-dos
 
 - Teamseite: Kernteam mit Fotos, Dozierende als Text.
-- Romandie/Ticino: eigene Termine in `daten/fr|it/veranstaltungen.csv` eintragen; Module und
-  Kursangebot sind Übersetzungen der Deutschschweiz und von den Schulen zu prüfen/anzupassen.
+- Ticino: eigenes Sekretariat (Ladina Rauch, Bellinzona) – Footer/Kontakt zeigen überall Tschingel;
+  Lektionen der IT-Module fehlen auf der alten Seite.
+- Eyecatcher-Zuordnung FR/IT (Spalte «Bild») fachlich prüfen; ggf. eigene Motive für FR S9/S10, IT F-Module.
+- Kursdetails aus `kurse.csv` auf der Website zeigen (eigene Kursseiten oder aufklappbare Kurs-Chips).
 - Frage-Bot (`search-index.json`) wird je Region aus den noch nicht übersetzten Seiten gebaut
   (feste Texte deutsch) – ggf. auf die übersetzten Seiten umstellen.
 - Downloads (Schulplanung, Teilnahmebedingungen) liegen noch auf geo-education.ch → vor dem
@@ -133,7 +155,8 @@ dann arbeitet Claude in GitHub Actions am Repo und öffnet PRs.
 ## Konventionen für Claude Code
 
 1. Nur in `_source/` arbeiten – `_source/_site/` ist Build-Ausgabe und nicht im Repo.
-2. Inhalte (Module, Kurse, Termine, Preise) in `_source/daten/<region>/*.csv` ändern, nicht im Code –
+2. Inhalte (Module, Kurse, Termine, Preise) in `_source/daten/<region>/inhalte.xlsx` ändern und mit
+   `python3 _build/xlsx_import.py` die CSV erzeugen – nicht im Code und nicht direkt in den CSV;
    immer in der richtigen Region (de/fr/it) und in deren Sprache. Neue feste
    Seitentexte immer mit FR/IT in `translate_data.py` nachziehen.
 3. Vor dem PR `./build.sh` ausführen und Übersetzungscheck ansehen; veröffentlicht wird nach dem
