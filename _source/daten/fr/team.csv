@@ -1,10 +1,10 @@
 ﻿gruppe;name;funktion;email;telefon
-Direction;Andy Reimers;Direction;;
-Direction;Oli Grimm;Direction, direction de l’école Suisse alémanique / Tessin;;
+Direction;Andy Reimers;Direction;andy.reimers@biz-geo.ch;
+Direction;Oli Grimm;Direction, direction de l’école Suisse alémanique / Tessin;oli.grimm@biz-geo.ch;
 Direction;Milena Scrignari;Direction, direction de l’école en Suisse romande;milena.scrignari@biz-geo.ch;
-Administration et secrétariats;Nadia Spörri;Administration de l’école;;
-Administration et secrétariats;Franziska André;Secrétariat de l’école;andre@biz-geo.ch;+41 78 674 13 77
-Administration et secrétariats;Ladina Rauch;Secrétariat Tessin;ticino@biz-geo.ch;
-Administration et secrétariats;Paula Nacht;Finances;;
-Communication et IT;Laurent Berset;Communication et projets;;
-Communication et IT;Pio Reimers;IT-Systèmes;;
+Administration et secrétariats;Nadia Spörri;Administration de l’école;nadia.spoerri@biz-geo.ch;
+Administration et secrétariats;Franziska André;Secrétariat de l’école;franziska.andre@biz-geo.ch;+41 78 674 13 77
+Administration et secrétariats;Ladina Rauch;Secrétariat Tessin;ladina.rauch@biz-geo.ch;
+Administration et secrétariats;Paula Nacht;Finances;paula.nacht@biz-geo.ch;
+Communication et IT;Laurent Berset;Communication et projets;laurent.berset@biz-geo.ch;
+Communication et IT;Pio Reimers;IT-Systèmes;pio.reimers@biz-geo.ch;
