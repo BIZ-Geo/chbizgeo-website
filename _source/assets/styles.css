@@ -361,6 +361,24 @@ a.card { text-decoration: none; color: inherit; }
 .events li:last-child { border-bottom: 1px solid var(--line-on-dark); }
 .events li.events__leer { display: block; }          /* Hinweis, wenn keine Termine eingetragen sind */
 .grid > .grid__leer { grid-column: 1 / -1; margin: 0; }
+
+/* Team (Über uns): Gruppen mit Personenkacheln; Initialen statt Fotos, weiss auf Navy */
+.team__gruppe { margin: 2.5rem 0 1rem; font-size: var(--step-0, 1.05rem); }
+.team__gruppe:first-of-type { margin-top: 1.5rem; }
+.team { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.person {
+  display: flex; gap: 1rem; align-items: flex-start;
+  background: var(--paper); border-radius: var(--radius); padding: 1.25rem;
+}
+.person__initialen {
+  flex: none; width: 52px; height: 52px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--geo-navy); color: var(--on-dark); font-weight: 600; letter-spacing: .03em;
+}
+.person__name { margin: .1rem 0 .2rem; font-size: 1.05rem; }
+.person__funktion { margin: 0; color: var(--ink-muted); font-size: .93rem; }
+.person__kontakt { margin: .6rem 0 0; font-size: .9rem; line-height: 1.6; }
+.person__kontakt a { color: var(--geo-navy-2); text-underline-offset: 2px; word-break: break-word; }
 .event__date {
   text-align: center; background: var(--geo-navy-2); border-radius: var(--radius);
   padding: .5rem .25rem; line-height: 1.1;

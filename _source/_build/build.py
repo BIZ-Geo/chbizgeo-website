@@ -456,6 +456,32 @@ page("veranstaltungen.html", "Veranstaltungskalender",
      va_body)
 
 # ----------------------------------------------------------------- ÜBER UNS
+def initialen(name):
+    teile = [t for t in re.split(r"[\s-]+", name) if t]
+    return (teile[0][0] + (teile[-1][0] if len(teile) > 1 else "")).upper()
+
+
+def team_html():
+    """Team je Gruppe als Kacheln: Initialen (weiss auf Navy), Name, Funktion, Kontakt."""
+    out = ""
+    for gruppe, personen in daten.team():
+        out += f'    <h3 class="team__gruppe">{esc(gruppe)}</h3>\n    <div class="team">\n'
+        for p in personen:
+            kontakt = []
+            if p["email"]:
+                kontakt.append(f'<a href="mailto:{esc(p["email"])}">{esc(p["email"])}</a>')
+            if p["telefon"]:
+                kontakt.append(f'<a href="tel:{re.sub(r"[^+0-9]", "", p["telefon"])}">{esc(p["telefon"])}</a>')
+            kontakt_html = (f'\n          <p class="person__kontakt">{"<br>".join(kontakt)}</p>' if kontakt else "")
+            out += (f'      <div class="person">\n'
+                    f'        <span class="person__initialen" aria-hidden="true">{esc(initialen(p["name"]))}</span>\n'
+                    f'        <div>\n          <h4 class="person__name">{esc(p["name"])}</h4>\n'
+                    f'          <p class="person__funktion">{esc(p["funktion"])}</p>{kontakt_html}\n'
+                    f'        </div>\n      </div>\n')
+        out += '    </div>\n'
+    return out
+
+
 ub_body = hero(
     "Über uns",
     "BIZ Geo – Bildungszentrum Geomatik Schweiz",
@@ -486,14 +512,7 @@ ub_body = hero(
   <div class="wrap">
     <p class="eyebrow">Organisation</p>
     <h2 style="font-size:var(--step-2)">Team</h2>
-    <div class="grid grid--3 mt-2">
-      <div class="card"><h3>Schulleitung</h3><p>Strategische und operative Führung des Bildungszentrums.</p></div>
-      <div class="card"><h3>Sekretariat</h3><p>Franziska André – Anmeldungen, Auskünfte, Administration.</p>
-        <a class="card__link" href="kontakt.html">Kontakt →</a></div>
-      <div class="card"><h3>Dozierende</h3><p>Fachleute aus der Praxis in allen drei Sprachregionen.</p>
-        <a class="card__link" href="#stellen">Mitmachen →</a></div>
-    </div>
-  </div>
+""" + team_html() + """  </div>
 </section>
 
 <section class="section" id="qsk">
@@ -536,21 +555,6 @@ ub_body = hero(
     </div>
   </div>
 </section>
-
-<section class="section" id="stellen">
-  <div class="wrap">
-    <div class="cta">
-      <div>
-        <h2>Offene Stellen</h2>
-        <p style="margin:.5rem 0 0">
-          Als Dozentin oder Dozent mitwirken: Wir suchen laufend Fachleute, die ihr Wissen
-          weitergeben – in allen Sprachregionen.
-        </p>
-      </div>
-      <a class="btn btn--primary" href="kontakt.html">Offene Stellen und Kontakt</a>
-    </div>
-  </div>
-</section>
 """
 
 page("ueber-uns.html", "Über uns", "BIZ Geo – Vision, Team, Qualitätssicherungskommission und Partnerschaften.", ub_body)
@@ -566,7 +570,6 @@ an_body = hero(
       <div class="card">
         <h3>Lehrgang Geomatiktechnik</h3>
         <p>Anmeldung für den gesamten Lehrgang inkl. Basismodule.</p>
-        <p class="note" style="font-size:.9rem">Anmeldungen für die Basismodule 2027 sind ab sofort möglich – die Studienplätze sind beschränkt.</p>
         <a class="card__link" href="#formular">Zum Formular →</a>
       </div>
       <div class="card">
