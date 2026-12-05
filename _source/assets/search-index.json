@@ -21,7 +21,7 @@
   "page": "Startseite",
   "url": "index.html",
   "title": "Nächste Veranstaltungen",
-  "text": "Aus dem Kalender Die Terminliste wird direkt aus der Veranstaltungsdatenbank gespeist. 05 Dez 3D-Geodatenerfassung (S2-27) 08:30 – 16:30 Uhr Unterricht 10 Dez Infoanlässe und “Student for a day”-Termine im Bachelor in Geomatik Herbstsemester 2026 Anlass 10 Dez Modulabschluss Pers. Kompetenz (B1-2026) 17:00 – 19:00 Uhr · PH ZH Prüfung 14 Dez Modulabschluss Kommunikation; Präsentieren (B2-2026) 08:30 – 16:30 Uhr · PH ZH Prüfung 05 Jan Additive Fertigung (S2-27) 08:30 – 16:30 Uhr · PH ZH Unterricht Ausgewählte Höhepunkte im Jahr – auch Hinweise unserer Partnerschulen. 10. Dezember 2026 Partner · FHNW 5. März 2027"
+  "text": "Aus dem Kalender 05 Dez 3D-Geodatenerfassung (S2-27) 08:30 – 16:30 Uhr Unterricht 10 Dez Infoanlässe und “Student for a day”-Termine im Bachelor in Geomatik Herbstsemester 2026 Anlass 10 Dez Modulabschluss Pers. Kompetenz (B1-2026) 17:00 – 19:00 Uhr · PH ZH Prüfung 14 Dez Modulabschluss Kommunikation; Präsentieren (B2-2026) 08:30 – 16:30 Uhr · PH ZH Prüfung 05 Jan Additive Fertigung (S2-27) 08:30 – 16:30 Uhr · PH ZH Unterricht Ausgewählte Höhepunkte im Jahr – auch Hinweise unserer Partnerschulen. 10. Dezember 2026 Partner · FHNW 5. März 2027"
  },
  {
   "page": "Startseite",
@@ -45,7 +45,7 @@
   "page": "Eidg. Fachausweis",
   "url": "fachausweis.html#ueberblick",
   "title": "Aufbau, Dauer, Kosten",
-  "text": "Auf einen Blick Alle Eckdaten, die vor der Anmeldung zählen – ohne Suchen. Aufbau 5 Basismodule + mind. 5 Wahlmodule + Abschlussarbeit Dauer Rund 2 Jahre berufsbegleitend Unterricht Präsenzkurse primär in Zürich oder Zug, viele Kurstage online Kosten Modulpreise gemäss Preisliste; Bundesbeiträge möglich Voraussetzungen EFZ Geomatiker/in oder gleichwertige Qualifikation mit Berufspraxis Abschluss Eidg. Fachausweis nach bestandener Berufsprüfung"
+  "text": "Auf einen Blick Alle Eckdaten, die vor der Anmeldung zählen – ohne Suchen. Aufbau 5 Basismodule + mind. 5 Wahlmodule + Abschlussarbeit Dauer Rund 2 Jahre berufsbegleitend Unterricht Präsenzkurse primär in Zürich oder Zug, viele Kurstage online Kosten Modulpreise auf den Modulseiten; Bundesbeiträge möglich Voraussetzungen EFZ Geomatiker/in oder gleichwertige Qualifikation mit Berufspraxis Abschluss Eidg. Fachausweis nach bestandener Berufsprüfung"
  },
  {
   "page": "Eidg. Fachausweis",
@@ -57,25 +57,19 @@
   "page": "Eidg. Fachausweis",
   "url": "fachausweis.html#wahlmodule",
   "title": "Wahlmodule",
-  "text": "Vertiefung Mindestens fünf Wahlmodule werden für den Fachausweis angerechnet. Jedes Wahlmodul ist auch einzeln als Weiterbildung buchbar. Modul S1 Amtliche Vermessung Modul S2 3D-Geodaten Modul S3 Landmanagement Modul S4 Geomatik im Bauwesen Modul S5 GIS Modul S6 Erfassungstechnik Modul S7 Fixpunkte Modul S8 Bautechnik Wahlmodule ohne garantierte Durchführung finden vorbehaltlich einer ausreichenden Zahl von Anmeldungen statt. Die aktuelle Modulplanung liegt im Downloadbereich."
+  "text": "Vertiefung Mindestens fünf Wahlmodule werden für den Fachausweis angerechnet. Jedes Wahlmodul ist auch einzeln als Weiterbildung buchbar. Modul S1 Amtliche Vermessung Modul S2 3D-Geodaten Modul S3 Landmanagement Modul S4 Geomatik im Bauwesen Modul S5 GIS Modul S6 Erfassungstechnik Modul S7 Fixpunkte Modul S8 Bautechnik Wahlmodule ohne garantierte Durchführung finden vorbehaltlich einer ausreichenden Zahl von Anmeldungen statt."
  },
  {
   "page": "Eidg. Fachausweis",
   "url": "fachausweis.html#regeln",
   "title": "Regeln im Lehrgang",
-  "text": "Gut zu wissen Was für Planung, Anmeldung und Modulprüfungen gilt. Modulprüfungen Jedes Modul schliesst mit einer Modulprüfung ab; bestanden ab Note 4, gültig während sechs Jahren. Lehrgangsstart Die Basismodule starten jeweils im August und dauern bis Juli des Folgejahres. Die Studienplätze sind beschränkt. Wahlmodule Am besten nach den Basismodulen besuchen. Bei der Anmeldung den Klassencode angeben, z. B. S1-27 (siehe Modulplanung). Planung Mindestens zwei Jahre einplanen. Für die Ferienplanung gilt der Ferienplan des Kantons Zürich . Technik Persönlicher Laptop erforderlich; die GIS-Module benötigen Windows. Berufsprüfung Anmeldung jeweils sechs Monate vor Prüfungsbeginn; bis dahin müssen alle gültigen Modulabschlüsse vorliegen."
+  "text": "Gut zu wissen Was für Planung, Anmeldung und Modulprüfungen gilt. Modulprüfungen Jedes Modul schliesst mit einer Modulprüfung ab; bestanden ab Note 4, gültig während sechs Jahren. Lehrgangsstart Die Basismodule starten jeweils im August und dauern bis Juli des Folgejahres. Die Studienplätze sind beschränkt. Wahlmodule Am besten nach den Basismodulen besuchen. Bei der Anmeldung den Klassencode angeben, z. B. S1-27. Planung Mindestens zwei Jahre einplanen. Für die Ferienplanung gilt der Ferienplan des Kantons Zürich . Technik Persönlicher Laptop erforderlich; die GIS-Module benötigen Windows. Berufsprüfung Anmeldung jeweils sechs Monate vor Prüfungsbeginn; bis dahin müssen alle gültigen Modulabschlüsse vorliegen."
  },
  {
   "page": "Eidg. Fachausweis",
   "url": "fachausweis.html#ablauf",
   "title": "Weg zum Abschluss",
   "text": "Weg zum Abschluss Beratung und Standortbestimmung Wir klären mit Ihnen Voraussetzungen, Anrechnungen und den passenden Einstiegszeitpunkt. Anmeldung zum Lehrgang Anmeldung online; Aufnahme auf die Warteliste, falls ein Modul ausgebucht ist. Basismodule absolvieren Fünf Module mit je einem Modulabschluss. Wahlmodule vertiefen Mindestens fünf Module nach fachlichem Schwerpunkt. Abschlussarbeit und Berufsprüfung Anmeldung zur eidg. Berufsprüfung über die Qualitätssicherungskommission (QSK)."
- },
- {
-  "page": "Eidg. Fachausweis",
-  "url": "fachausweis.html#downloads",
-  "title": "Schul- und Moduldaten",
-  "text": "Downloads Aktuelle Planungsdokumente zum Herunterladen. Schulplanung BIZ Geo – Gesamtübersicht XLSX · Stand 20.08.2026 Schuldatenliste PDF · Stand 20.08.2026 Schulplanung Basismodule B1–B5 PDF Schulplanung Wahlmodule S1–S8 PDF Modulprüfungen – Termine PDF Modulplanung 2025–2027 PDF · Stand 19.07.2026 Hinweis aus dem Workshop: Der bisherige Studierendenbereich (Dokumente, interne Unterlagen) wird künftig über Microsoft Teams abgewickelt und entfällt auf der Website. Öffentlich bleiben nur die hier gezeigten Planungsdokumente."
  },
  {
   "page": "Eidg. Fachausweis",
@@ -105,7 +99,7 @@
   "page": "Weiterbildung",
   "url": "weiterbildung.html#kurse",
   "title": "Aktuelle Kurse",
-  "text": "Nächste Durchführungen Aktuell sind keine Kurse ausgeschrieben. Jeder Kurs trägt das Eyecatcher-Motiv seines Moduls – die Kachelfläche entspricht der Motivfarbe (Basismodule Greige, Wahlmodule Secondary Navy). Im Livebetrieb wird diese Liste aus der Veranstaltungsdatenbank gefüllt und lässt sich nach Fachgebiet, Datum, Ort und Sprache filtern."
+  "text": "Nächste Durchführungen Kurs S2-27 3D-Geodatenerfassung (S2-27) 5. Dezember 2026 Kurs S2-27 Additive Fertigung (S2-27) 5. Januar 2027 · PH ZH Kurs B4-2026 Interlis (B4-2026) 7. Januar 2027 · PH ZH"
  },
  {
   "page": "Weiterbildung",
@@ -189,7 +183,7 @@
   "page": "Kontakt",
   "url": "kontakt.html",
   "title": "Bildungszentrum Geomatik Schweiz",
-  "text": "Sekretariat Franziska André Ringoldswilstrasse 228 3656 Tschingel Tel. +41 78 674 13 77 E-Mail andre@biz-geo.ch Domainwechsel: geo-education.ch wird dauerhaft auf biz-geo.ch weitergeleitet. E-Mail-Adressen laufen bereits auf @biz-geo.ch. Formular-Platzhalter für den Prototyp. Anliegen wählen: Lehrgang · Einzelkurs · Arbeitgeber · Medien Name, E-Mail, Sprachregion Nachricht"
+  "text": "Sekretariat Franziska André Ringoldswilstrasse 228 3656 Tschingel Tel. +41 78 674 13 77 E-Mail andre@biz-geo.ch Romandie Milena Scrignari, Schulleitung Romandie milena.scrignari@biz-geo.ch Ticino Ladina Rauch, Sekretariat Tessin via Brunari 5, 6500 Bellinzona ladina.rauch@biz-geo.ch"
  },
  {
   "page": "Datenschutz",
@@ -201,6 +195,6 @@
   "page": "Datenschutz",
   "url": "datenschutz.html",
   "title": "Platzhalter",
-  "text": "Dieser Text wird vor dem Livegang durch die geprüfte Datenschutzerklärung ersetzt (revidiertes Schweizer DSG). Zu regeln sind mindestens: verantwortliche Stelle, bearbeitete Daten, Anmeldeformulare, Newsletter, Analyse-Tools, Aufbewahrung, Rechte der betroffenen Personen und Kontaktadresse. Aus dem Workshop: Datenschutz wird von einer Unterseite auf eine eigenständige Seite gehoben und zusätzlich prominent im Footer verlinkt."
+  "text": "Dieser Text wird vor dem Livegang durch die geprüfte Datenschutzerklärung ersetzt (revidiertes Schweizer DSG). Zu regeln sind mindestens: verantwortliche Stelle, bearbeitete Daten, Anmeldeformulare, Newsletter, Analyse-Tools, Aufbewahrung, Rechte der betroffenen Personen und Kontaktadresse."
  }
 ]

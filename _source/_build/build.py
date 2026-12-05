@@ -11,7 +11,9 @@ esc = lambda t: html.escape(t, quote=False)
 MODULE = daten.module()
 EVENTS = daten.veranstaltungen()
 HIGHLIGHTS = daten.highlights(EVENTS)
-KURSE = [e for e in EVENTS if e["typ"] == "Kurs"][:3]      # «Aktuelle Kurse» (Weiterbildung)
+# «Aktuelle Kurse» (Weiterbildung): nächste Einzel- und Modulkurse, jeder Kurs nur einmal
+KURSE = list({e["titel"]: e for e in reversed([e for e in EVENTS if e["typ"] in ("Kurs", "Unterricht")])}.values())
+KURSE = sorted(KURSE, key=lambda e: (e["von"], e["titel"]))[:3]
 
 
 def kursbild(e):
@@ -67,6 +69,15 @@ def home_highlights():
     return out or f'      <p class="grid__leer">{esc(daten.t("keine_highlights"))}</p>\n'
 
 
+def nav_module():
+    """Untermenü «Eidg. Fachausweis»: Basis-/Wahlmodule mit dem Code-Bereich der Region (z. B. S1–S10)."""
+    def bereich(kind):
+        codes = [m["code"] for m in MODULE.values() if m["kind"] == kind]
+        return f"{codes[0]}–{codes[-1]}" if codes else ""
+    return (f'            <li><a href="fachausweis.html#basismodule">{daten.t("basismodule")} {bereich("basis")}</a></li>\n'
+            f'            <li><a href="fachausweis.html#wahlmodule">{daten.t("wahlmodule")} {bereich("wahl")}</a></li>\n')
+
+
 def home_zahlen():
     n_fg = len(daten.fachgebiete())
     return (f'      <div class="fact"><b>{len(MODULE)}</b><span>Module im Lehrgang</span></div>\n'
@@ -80,7 +91,7 @@ _n_basis = sum(1 for m in MODULE.values() if m["kind"] == "basis")
 for _name, _inhalt in (("basismodule", home_module("basis")), ("wahlmodule", home_module("wahl")),
                        ("termine", home_termine()), ("highlights", home_highlights()),
                        ("modulzahl", "    <h2>" + esc(daten.satz("modulzahl", b=_n_basis, w=len(MODULE) - _n_basis)) + "</h2>\n"),
-                       ("zahlen", home_zahlen())):
+                       ("zahlen", home_zahlen()), ("nav-module", nav_module())):
     index = re.sub(rf"(<!-- DATEN:{_name} -->\n).*?(<!-- /DATEN:{_name} -->)",
                    lambda mt, i=_inhalt: mt.group(1) + i + mt.group(2), index, flags=re.S)
 (ROOT / "index.html").write_text(index, encoding="utf-8")
@@ -175,7 +186,7 @@ fa_body = hero(
             <li><strong>Aufbau</strong><br><span>5 Basismodule + mind. 5 Wahlmodule + Abschlussarbeit</span></li>
             <li><strong>Dauer</strong><br><span>Rund 2 Jahre berufsbegleitend</span></li>
             <li><strong>Unterricht</strong><br><span>Präsenzkurse primär in Zürich oder Zug, viele Kurstage online</span></li>
-            <li><strong>Kosten</strong><br><span>Modulpreise gemäss Preisliste; <a href="https://www.sbfi.admin.ch/de/bundesbeitraege-fuer-kurse-die-auf-eidgenoessische-pruefungen-vorbereiten" target="_blank" rel="noopener">Bundesbeiträge</a> möglich</span></li>
+            <li><strong>Kosten</strong><br><span>Modulpreise auf den Modulseiten; <a href="https://www.sbfi.admin.ch/de/bundesbeitraege-fuer-kurse-die-auf-eidgenoessische-pruefungen-vorbereiten" target="_blank" rel="noopener">Bundesbeiträge</a> möglich</span></li>
             <li><strong>Voraussetzungen</strong><br><span>EFZ Geomatiker/in oder gleichwertige Qualifikation mit Berufspraxis</span></li>
             <li><strong>Abschluss</strong><br><span>Eidg. Fachausweis nach bestandener Berufsprüfung</span></li>
           </ul>
@@ -209,7 +220,7 @@ fa_body = hero(
     </div>
     <p class="note mt-2">
       Wahlmodule ohne garantierte Durchführung finden vorbehaltlich einer ausreichenden Zahl
-      von Anmeldungen statt. Die aktuelle Modulplanung liegt im Downloadbereich.
+      von Anmeldungen statt.
     </p>
   </div>
 </section>
@@ -225,7 +236,7 @@ fa_body = hero(
       <ul class="filelist">
         <li><strong>Modulprüfungen</strong><br><span>Jedes Modul schliesst mit einer Modulprüfung ab; bestanden ab Note 4, gültig während sechs Jahren.</span></li>
         <li><strong>Lehrgangsstart</strong><br><span>Die Basismodule starten jeweils im August und dauern bis Juli des Folgejahres. Die Studienplätze sind beschränkt.</span></li>
-        <li><strong>Wahlmodule</strong><br><span>Am besten nach den Basismodulen besuchen. Bei der Anmeldung den Klassencode angeben, z. B. S1-27 (siehe Modulplanung).</span></li>
+        <li><strong>Wahlmodule</strong><br><span>Am besten nach den Basismodulen besuchen. Bei der Anmeldung den Klassencode angeben, z. B. S1-27.</span></li>
         <li><strong>Planung</strong><br><span>Mindestens zwei Jahre einplanen. Für die Ferienplanung gilt der <a href="https://www.bbzh.ch/services/unterrichtszeiten-ferienplaene/" target="_blank" rel="noopener">Ferienplan des Kantons Zürich</a>.</span></li>
         <li><strong>Technik</strong><br><span>Persönlicher Laptop erforderlich; die GIS-Module benötigen Windows.</span></li>
         <li><strong>Berufsprüfung</strong><br><span>Anmeldung jeweils sechs Monate vor Prüfungsbeginn; bis dahin müssen alle gültigen Modulabschlüsse vorliegen.</span></li>
@@ -245,27 +256,6 @@ fa_body = hero(
       <li><div><h3>Wahlmodule vertiefen</h3><p>Mindestens fünf Module nach fachlichem Schwerpunkt.</p></div></li>
       <li><div><h3>Abschlussarbeit und Berufsprüfung</h3><p>Anmeldung zur eidg. Berufsprüfung über die Qualitätssicherungskommission (QSK).</p></div></li>
     </ol>
-  </div>
-</section>
-
-<section class="section" id="downloads">
-  <div class="wrap">
-    <p class="eyebrow">Downloads</p>
-    <h2 style="font-size:var(--step-2)">Schul- und Moduldaten</h2>
-    <p class="lead mb-3">Aktuelle Planungsdokumente zum Herunterladen.</p>
-    <ul class="filelist">
-      <li><a href="https://geo-education.ch/wp-content/uploads/2026/08/Schulplanung__BIZGeo_20.08.2026.xlsx">Schulplanung BIZ Geo – Gesamtübersicht</a> <span>XLSX · Stand 20.08.2026</span></li>
-      <li><a href="https://geo-education.ch/wp-content/uploads/2026/08/2026-08-20_Schulplanung_BIZGeo_Schuldatenliste.pdf" target="_blank" rel="noopener">Schuldatenliste</a> <span>PDF · Stand 20.08.2026</span></li>
-      <li><a href="https://geo-education.ch/wp-content/uploads/2026/08/2026-09-21_Schulplanung_BIZGeo_B1-B5-1.pdf" target="_blank" rel="noopener">Schulplanung Basismodule B1–B5</a> <span>PDF</span></li>
-      <li><a href="https://geo-education.ch/wp-content/uploads/2026/08/2026-08-21_Schulplanung_BIZGeo_S1-S8.pdf" target="_blank" rel="noopener">Schulplanung Wahlmodule S1–S8</a> <span>PDF</span></li>
-      <li><a href="https://geo-education.ch/wp-content/uploads/2026/07/2026-07-19_Schulplanung_BIZGeo_Modulpruefungen.pdf" target="_blank" rel="noopener">Modulprüfungen – Termine</a> <span>PDF</span></li>
-      <li><a href="https://geo-education.ch/wp-content/uploads/2026/07/2026-07-19_Schulplanung_BIZGeo_2026.pdf" target="_blank" rel="noopener">Modulplanung 2025–2027</a> <span>PDF · Stand 19.07.2026</span></li>
-    </ul>
-    <p class="note mt-2">
-      <strong>Hinweis aus dem Workshop:</strong> Der bisherige Studierendenbereich (Dokumente,
-      interne Unterlagen) wird künftig über Microsoft Teams abgewickelt und entfällt auf der Website.
-      Öffentlich bleiben nur die hier gezeigten Planungsdokumente.
-    </p>
   </div>
 </section>
 
@@ -331,7 +321,6 @@ wb_body = hero(
 """ + "".join(f"""      <div class="card">
         <h3>{t}</h3><p>{d}</p>
         <div class="chips mt-2 mb-3">{"".join(f'<span class="chip">{k}</span>' for k in kurse)}</div>
-        <a class="card__link" href="#kurse">Kurse ansehen →</a>
       </div>
 """ for t, d, kurse in fields) + """
     </div>
@@ -358,12 +347,6 @@ wb_body = hero(
     for e in KURSE
 ]) + ("" if KURSE else f'      <p class="grid__leer">{esc(daten.t("keine_kurse"))}</p>\n') + """
     </div>
-    <p class="note mt-2">
-      Jeder Kurs trägt das Eyecatcher-Motiv seines Moduls – die Kachelfläche entspricht der
-      Motivfarbe (Basismodule Greige, Wahlmodule Secondary Navy). Im Livebetrieb wird diese Liste
-      aus der Veranstaltungsdatenbank gefüllt und lässt sich nach Fachgebiet, Datum, Ort und
-      Sprache filtern.
-    </p>
   </div>
 </section>
 
@@ -432,10 +415,6 @@ va_body = hero(
     <ul class="events mt-2">
 """ + event_items(EVENTS) + """
     </ul>
-    <p class="lead mt-2" style="font-size:.95rem">
-      Im Livebetrieb: Filter nach Typ (Unterricht, Prüfung, Kurs, Anlass, Frist), Sprachregion
-      und Zeitraum sowie iCal-Abo pro Klasse.
-    </p>
   </div>
 </section>
 
@@ -626,20 +605,13 @@ ko_body = hero(
           Tel. <a href="tel:+41786741377">+41 78 674 13 77</a><br>
           E-Mail <a href="mailto:andre@biz-geo.ch">andre@biz-geo.ch</a>
         </p>
-        <p class="note">
-          Domainwechsel: geo-education.ch wird dauerhaft auf biz-geo.ch weitergeleitet.
-          E-Mail-Adressen laufen bereits auf @biz-geo.ch.
-        </p>
       </div>
       <div class="card">
-        <h3>Nachricht senden</h3>
-        <p>Formular-Platzhalter für den Prototyp.</p>
-        <ul class="filelist">
-          <li>Anliegen wählen: Lehrgang · Einzelkurs · Arbeitgeber · Medien</li>
-          <li>Name, E-Mail, Sprachregion</li>
-          <li>Nachricht</li>
-        </ul>
-        <a class="btn btn--outline" href="#" style="align-self:flex-start">Absenden</a>
+        <h3>Regionale Ansprechpersonen</h3>
+        <p><strong>Romandie</strong><br>Milena Scrignari, Schulleitung Romandie<br>
+          <a href="mailto:milena.scrignari@biz-geo.ch">milena.scrignari@biz-geo.ch</a></p>
+        <p><strong>Ticino</strong><br>Ladina Rauch, Sekretariat Tessin<br>via Brunari 5, 6500 Bellinzona<br>
+          <a href="mailto:ladina.rauch@biz-geo.ch">ladina.rauch@biz-geo.ch</a></p>
       </div>
     </div>
   </div>
@@ -658,10 +630,6 @@ ds_body = hero("Datenschutz", "Datenschutzerklärung",
       (revidiertes Schweizer DSG). Zu regeln sind mindestens: verantwortliche Stelle,
       bearbeitete Daten, Anmeldeformulare, Newsletter, Analyse-Tools, Aufbewahrung,
       Rechte der betroffenen Personen und Kontaktadresse.
-    </p>
-    <p class="note">
-      Aus dem Workshop: Datenschutz wird von einer Unterseite auf eine eigenständige Seite
-      gehoben und zusätzlich prominent im Footer verlinkt.
     </p>
   </div>
 </section>

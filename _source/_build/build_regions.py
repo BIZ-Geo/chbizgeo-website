@@ -24,7 +24,7 @@ def _compile(region):
     rules = []
     for de in sorted(DICT[region], key=len, reverse=True):
         core = r'\s+'.join(re.escape(p) for p in de.split())
-        rules.append((re.compile(r'>\s*' + core + r'\s*<'),
+        rules.append((re.compile(r'>(\s*)' + core + r'(\s*)<'),
                       re.compile(r'(alt|title|aria-label|content)="' + core + r'"'),
                       DICT[region][de]))
     return rules
@@ -36,7 +36,8 @@ def translate(html, region):
     Nur vollständige Knoten (>...<) bzw. Attributwerte werden getroffen –
     so kann 'Basismodul' nie in 'Basismodule' hineinragen."""
     for pat_text, pat_attr, val in _RULES[region]:
-        html = pat_text.sub(lambda m, v=val: '>' + v + '<', html)
+        # Leerraum am Rand des Knotens erhalten (sonst klebt z. B. «Tel.» am folgenden Link)
+        html = pat_text.sub(lambda m, v=val: '>' + m.group(1) + v + m.group(2) + '<', html)
         html = pat_attr.sub(lambda m, v=val: m.group(1) + '="' + v + '"', html)
     return html
 # Ausgabe nach _source/_site/ (von build.sh gesetzt; wird vor jedem Build geleert und von der
