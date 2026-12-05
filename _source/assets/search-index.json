@@ -21,7 +21,7 @@
   "page": "Startseite",
   "url": "index.html",
   "title": "Nächste Veranstaltungen",
-  "text": "Aus dem Kalender Die Terminliste wird direkt aus der Veranstaltungsdatenbank gespeist. 30 Nov Datenbank (B4-2026) 08:30 – 16:30 Uhr · PH ZH Unterricht 01 Dez Präsentieren (B2-2026) 08:30 – 16:30 Uhr · PH ZH Unterricht 03 Dez Infoanlässe und “Student for a day”-Termine im Bachelor in Geomatik Herbstsemester 2026 Anlass 03 Dez Modulabschluss Bautechnik (S8-26) 17:00 – 19:00 Uhr · PH ZH Prüfung 04 Dez 3D-Geodatenerfassung (S2-27) 08:30 – 12:00 Uhr · PH ZH Unterricht Ausgewählte Höhepunkte im Jahr – auch Hinweise unserer Partnerschulen. Nächste Termine: 3.12. und 10.12.2026 Partner · FHNW 5. März 2027"
+  "text": "Aus dem Kalender Die Terminliste wird direkt aus der Veranstaltungsdatenbank gespeist. 05 Dez 3D-Geodatenerfassung (S2-27) 08:30 – 16:30 Uhr Unterricht 10 Dez Infoanlässe und “Student for a day”-Termine im Bachelor in Geomatik Herbstsemester 2026 Anlass 10 Dez Modulabschluss Pers. Kompetenz (B1-2026) 17:00 – 19:00 Uhr · PH ZH Prüfung 14 Dez Modulabschluss Kommunikation; Präsentieren (B2-2026) 08:30 – 16:30 Uhr · PH ZH Prüfung 05 Jan Additive Fertigung (S2-27) 08:30 – 16:30 Uhr · PH ZH Unterricht Ausgewählte Höhepunkte im Jahr – auch Hinweise unserer Partnerschulen. 10. Dezember 2026 Partner · FHNW 5. März 2027"
  },
  {
   "page": "Startseite",
@@ -123,13 +123,13 @@
   "page": "Veranstaltungen",
   "url": "veranstaltungen.html",
   "title": "Kommende Veranstaltungen",
-  "text": "Alle Termine 30 Nov Datenbank (B4-2026) 08:30 – 16:30 Uhr · PH ZH Unterricht 01 Dez Präsentieren (B2-2026) 08:30 – 16:30 Uhr · PH ZH Unterricht 03 Dez Infoanlässe und “Student for a day”-Termine im Bachelor in Geomatik Herbstsemester 2026 Anlass 03 Dez Modulabschluss Bautechnik (S8-26) 17:00 – 19:00 Uhr · PH ZH Prüfung 04 Dez 3D-Geodatenerfassung (S2-27) 08:30 – 12:00 Uhr · PH ZH Unterricht 04 Dez 3D-Geodatenerfassung (S2-27) 08:30 – 16:30 Uhr Unterricht 04 Dez 3D-Geodatenverwaltung (S2-27) 13:00 – 16:30 Uhr Unterricht 04 Dez Datenbank (B4-2026) 08:30 – 16:30 Uhr · PH ZH Unterricht 05 Dez 3D-Geodatenerfassung (S2-27) 08:30 – 16:30 Uhr Unterricht 10 Dez Infoanlässe und “Student for a day”-Termine im Bachelor in Geomatik Herbstsemester 2026 Anlass 10 Dez Modulabschluss Pers. Kompetenz (B1-2026) 17:00 – 19:00 Uhr · PH ZH Prüfung 14 Dez Modulabschluss Kommunikation; Präsentieren (B2-2026) 08"
+  "text": "Alle Termine 05 Dez 3D-Geodatenerfassung (S2-27) 08:30 – 16:30 Uhr Unterricht 10 Dez Infoanlässe und “Student for a day”-Termine im Bachelor in Geomatik Herbstsemester 2026 Anlass 10 Dez Modulabschluss Pers. Kompetenz (B1-2026) 17:00 – 19:00 Uhr · PH ZH Prüfung 14 Dez Modulabschluss Kommunikation; Präsentieren (B2-2026) 08:30 – 16:30 Uhr · PH ZH Prüfung 05 Jan Additive Fertigung (S2-27) 08:30 – 16:30 Uhr · PH ZH Unterricht 06 Jan Additive Fertigung (S2-27) 08:30 – 16:30 Uhr · PH ZH Unterricht 07 Jan Interlis (B4-2026) 08:30 – 16:30 Uhr · PH ZH Unterricht 08 Jan Interlis (B4-2026) 08:30 – 16:30 Uhr · PH ZH Unterricht 13 Jan Interlis (B4-2026) 08:30 – 16:30 Uhr · PH ZH Unterricht 14 Jan Modulabschluss Geomatik + IT, Teil1 (B4-2026) 17:00 – 19:00 Uhr · PH ZH Prüfung 15 Jan BIM-Datenmanagement (S2-27) 09:00 – 16:00 Uhr · PH ZH Unterricht 20 Jan Mobilität & Infrastruktur (S3-27) 08:30 – 16:30"
  },
  {
   "page": "Veranstaltungen",
   "url": "veranstaltungen.html#highlights",
   "title": "Highlights",
-  "text": "Höhepunkte Ausgewählte Höhepunkte im Jahr – über den regulären Unterricht hinaus. Hier zeigen wir auch Hinweise unserer Partnerschulen. Partner · FHNW Nächste Termine: 3.12. und 10.12.2026 5. März 2027"
+  "text": "Höhepunkte Ausgewählte Höhepunkte im Jahr – über den regulären Unterricht hinaus. Hier zeigen wir auch Hinweise unserer Partnerschulen. Partner · FHNW 10. Dezember 2026 5. März 2027"
  },
  {
   "page": "Über uns",
@@ -147,7 +147,7 @@
   "page": "Über uns",
   "url": "ueber-uns.html#team",
   "title": "Team",
-  "text": "Organisation Strategische und operative Führung des Bildungszentrums. Franziska André – Anmeldungen, Auskünfte, Administration. Fachleute aus der Praxis in allen drei Sprachregionen."
+  "text": "Organisation AR Geschäftsführung OG Geschäftsleitung, Schulleitung Deutschschweiz / Tessin MS Geschäftsleitung, Schulleitung Romandie milena.scrignari@biz-geo.ch NS Schuladministration FA Schulsekretariat andre@biz-geo.ch +41 78 674 13 77 LR Sekretariat Tessin ticino@biz-geo.ch PN Finanzen LB Kommunikation und Projekte PR IT-Systeme"
  },
  {
   "page": "Über uns",
@@ -162,12 +162,6 @@
   "text": "Netzwerk BIZ Geo arbeitet eng mit Verbänden, Behörden und Bildungspartnern zusammen – unter anderem mit dem SBFI und den Trägerorganisationen der Geomatikberufe. Fachliche Verankerung und Qualitätssicherung. Eidgenössische Anerkennung und Subventionierung. Branchenplattform und Nachwuchsförderung. Kooperationen mit Schulen und Hochschulen."
  },
  {
-  "page": "Über uns",
-  "url": "ueber-uns.html#stellen",
-  "title": "Offene Stellen",
-  "text": "Als Dozentin oder Dozent mitwirken: Wir suchen laufend Fachleute, die ihr Wissen weitergeben – in allen Sprachregionen."
- },
- {
   "page": "Anmeldung",
   "url": "anmeldung.html",
   "title": "Anmeldung",
@@ -177,7 +171,7 @@
   "page": "Anmeldung",
   "url": "anmeldung.html",
   "title": "Anmeldung",
-  "text": "Anmeldung für den gesamten Lehrgang inkl. Basismodule. Anmeldungen für die Basismodule 2027 sind ab sofort möglich – die Studienplätze sind beschränkt. Basis- oder Wahlmodule separat buchen, mit Anrechnung an den Fachausweis. Anmeldung zur eidgenössischen Berufsprüfung über die Qualitätssicherungskommission."
+  "text": "Anmeldung für den gesamten Lehrgang inkl. Basismodule. Basis- oder Wahlmodule separat buchen, mit Anrechnung an den Fachausweis. Anmeldung zur eidgenössischen Berufsprüfung über die Qualitätssicherungskommission."
  },
  {
   "page": "Anmeldung",

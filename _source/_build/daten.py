@@ -283,7 +283,18 @@ def highlights(events):
     return out
 
 
+def team():
+    """Team als Gruppen in Reihenfolge des ersten Auftretens: [(gruppe, [person, …]), …]."""
+    if not (DATEN / "team.csv").exists():
+        return []
+    gruppen = {}
+    for z in lesen("team.csv"):
+        gruppen.setdefault(z["gruppe"], []).append(
+            {"name": z["name"], "funktion": z["funktion"], "email": z.get("email", ""), "telefon": z.get("telefon", "")})
+    return list(gruppen.items())
+
+
 def zusammenfassung():
     """Kurzer Überblick für die Build-Ausgabe."""
     return (f"{len(module())} Module, {sum(len(f['kurse']) for f in fachgebiete())} Kurse, "
-            f"{len(veranstaltungen())} kommende Termine")
+            f"{len(veranstaltungen())} kommende Termine, {sum(len(p) for _, p in team())} Personen im Team")

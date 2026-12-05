@@ -82,9 +82,20 @@ Vergangene Termine werden nicht angezeigt und dürfen stehen bleiben. «Aktuelle
 zeigt die nächsten drei Termine vom Typ Kurs. Ohne kommende Termine erscheint ein Hinweis
 («Aktuell sind keine Termine eingetragen.»).
 
+### Blatt «Team»
+| Spalte | Beispiel | Hinweis |
+|---|---|---|
+| Gruppe | `Geschäftsleitung` | Pflicht; Personen derselben Gruppe erscheinen zusammen, Gruppen in der Reihenfolge ihres ersten Auftretens |
+| Name | `Franziska André` | Pflicht; die Initialen erscheinen im Kreis (keine Fotos) |
+| Funktion | `Schulsekretariat` | Pflicht |
+| E-Mail | `andre@biz-geo.ch` | freiwillig – nur mit Einverständnis der Person |
+| Telefon | `+41 78 674 13 77` | freiwillig – nur mit Einverständnis der Person |
+
+Die Reihenfolge der Zeilen ist die Reihenfolge auf der Seite «Über uns».
+
 ## Die CSV-Dateien
 
-`module.csv`, `fachgebiete.csv`, `kursangebot.csv`, `veranstaltungen.csv` und `kurse.csv` in jedem
+`module.csv`, `fachgebiete.csv`, `kursangebot.csv`, `veranstaltungen.csv`, `kurse.csv` und `team.csv` in jedem
 Region-Ordner werden **automatisch aus `inhalte.xlsx` erzeugt** und vom Website-Build gelesen.
 **Nicht von Hand ändern** – sie werden beim nächsten Import überschrieben. Sie dienen dazu, Änderungen
 im Pull Request nachvollziehbar zu machen.

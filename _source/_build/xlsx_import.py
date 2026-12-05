@@ -55,6 +55,10 @@ SPALTEN = {
         "partner": ("Partner", False), "startseite": ("Startseite", False),
         "highlight": ("Highlight", False), "titel": ("Titel", True), "text": ("Text", False),
     },
+    "Team": {
+        "gruppe": ("Gruppe", True), "name": ("Name", True), "funktion": ("Funktion", True),
+        "email": ("E-Mail", False), "telefon": ("Telefon", False),
+    },
 }
 
 
@@ -275,6 +279,21 @@ def importieren(region):
     if vergangen:
         p.hinweis("Blatt «Termine»", f"{vergangen} vergangene Termine werden nicht angezeigt (dürfen stehen bleiben)")
 
+    # Team (Reihenfolge der Zeilen = Reihenfolge auf der Website, Gruppen in der Reihenfolge ihres ersten Auftretens)
+    team = []
+    for z in blatt(wb, "Team", p):
+        name, funktion, gruppe = text(z.get("name")), text(z.get("funktion")), text(z.get("gruppe"))
+        if not name or not funktion or not gruppe:
+            p.fehler_(z["_wo"], "Gruppe, Name und Funktion sind Pflicht")
+            continue
+        email = text(z.get("email"))
+        if email and not re.fullmatch(r"[^@\s]+@[^@\s]+\.[a-z]{2,}", email, re.I):
+            p.fehler_(z["_wo"], f"E-Mail «{email}» ungültig")
+        telefon = text(z.get("telefon"))
+        if telefon and not re.fullmatch(r"[+\d][\d ()/-]{6,}", telefon):
+            p.fehler_(z["_wo"], f"Telefon «{telefon}» ungültig (z. B. +41 78 674 13 77)")
+        team.append([gruppe, name, funktion, email, telefon])
+
     dateien = {
         "module.csv": (["code", "art", "lektionen", "kosten_chf", "titel", "kurzbeschreibung",
                         "kompetenzen", "voraussetzungen", "kurse", "bild"], module),
@@ -286,8 +305,9 @@ def importieren(region):
                                  "startseite", "highlight", "titel", "text"], termine),
         "kurse.csv": (["modul", "fachgebiet", "kurs", "beschreibung", "voraussetzungen", "ziel", "inhalt",
                        "lektionen", "kosten_chf", "quelle", "bemerkung"], kurse),
+        "team.csv": (["gruppe", "name", "funktion", "email", "telefon"], team),
     }
-    p.zahlen = {"Module": len(module), "Kurse": len(kurse), "Fachgebiete": len(fachgebiete),
+    p.zahlen = {"Module": len(module), "Kurse": len(kurse), "Fachgebiete": len(fachgebiete), "Team": len(team),
                 "Termine": len(termine), "kommende Termine": sum(
                     1 for r in termine if datum(r[1] or r[0]) >= heute)}
     return p, dateien

@@ -51,7 +51,7 @@ deshalb `BIZGEO_SITE` nie auf einen anderen Ordner (schon gar nicht die Repo-Wur
 | `build.py` | Hauptseiten aus Inline-DE-HTML (fachausweis, weiterbildung, veranstaltungen, ueber-uns, anmeldung, kontakt, datenschutz); füllt ausserdem die `<!-- DATEN:… -->`-Bereiche der Quell-`index.html` (Module, Termine, Highlights) mit den Inhalten der Region. |
 | `build_modules.py` | 13 Modul-Detailseiten `modul-b1…s8.html` aus `daten/<region>/module.csv`. |
 | `build_index.py` | `assets/search-index.json` für den Frage-Bot. |
-| `xlsx_import.py` | Prüft `daten/<region>/inhalte.xlsx` (Blätter Module, Kurse, Fachgebiete, Termine) und schreibt daraus `module.csv`, `fachgebiete.csv`, `kursangebot.csv`, `veranstaltungen.csv`, `kurse.csv` (alle Kursdetails). Exit 1 bei Fehlern; `--pruefen`, `--region`, `--bericht`. Braucht `openpyxl`. |
+| `xlsx_import.py` | Prüft `daten/<region>/inhalte.xlsx` (Blätter Module, Kurse, Fachgebiete, Termine, Team) und schreibt daraus `team.csv`, `module.csv`, `fachgebiete.csv`, `kursangebot.csv`, `veranstaltungen.csv`, `kurse.csv` (alle Kursdetails). Exit 1 bei Fehlern; `--pruefen`, `--region`, `--bericht`. Braucht `openpyxl`. |
 | `daten.py` | Liest `_source/daten/<region>/*.csv` (Region aus `BIZGEO_REGION`), formatiert Daten/Zeiten in der Sprache der Region, blendet vergangene Termine aus; enthält die Textbausteine (`TEXT`), die mit CSV-Inhalten kombiniert werden. |
 | `translate_data.py` | **Übersetzungstabelle** `TRIPLES = [(DE, FR, IT), …]` für die festen Seitentexte. |
 | `assemble_single.py` u. a. | Hilfsskripte (eingebettete Präsentationsdatei, Höhenlinien, Varianten). |
@@ -77,6 +77,10 @@ Jede Datei ist **einsprachig** (Sprache der Region); Blattnamen und Spaltentitel
   jedem Modul das thematisch passende Motiv zu (Basismodule ein B-, Wahlmodule ein S-Motiv – CD-Farbe!).
 - `kurse.csv` enthält alle Kursdetails (Beschreibung, Ziel, Inhalt, Lektionen, Kosten); die Website
   zeigt sie noch nicht an.
+- **Team** (Seite «Über uns»): Blatt «Team» → `team.csv`, gruppiert nach Spalte «Gruppe», Kacheln mit
+  Initialen (weiss auf Navy) statt Fotos; E-Mail/Telefon nur, wo eingetragen.
+- Bewusst **entfernt** (nicht wieder einbauen): Downloads der Schulplanung, «Offene Stellen»,
+  Anmeldestatus auf der Anmeldeseite. Einen Anmeldehinweis gibt es nur sporadisch auf Wunsch.
 
 - Die Regionen sind vollständig getrennt: Inhalte aus `daten/fr/` erscheinen nur unter `/fr/` usw.
   Es gibt keine Übersetzung der CSV-Inhalte zwischen den Regionen.
@@ -141,7 +145,8 @@ dann arbeitet Claude in GitHub Actions am Repo und öffnet PRs.
 
 ## Offene To-dos
 
-- Teamseite: Kernteam mit Fotos, Dozierende als Text.
+- Team: Kontaktangaben für die übrigen Personen ergänzen (nur mit Einverständnis); Fotos evtl. später.
+- Termine/Highlights: künftig aus der Schulplanung auf OneDrive (Struktur und Zugriff in Abklärung).
 - Ticino: eigenes Sekretariat (Ladina Rauch, Bellinzona) – Footer/Kontakt zeigen überall Tschingel;
   Lektionen der IT-Module fehlen auf der alten Seite.
 - Eyecatcher-Zuordnung FR/IT (Spalte «Bild») fachlich prüfen; ggf. eigene Motive für FR S9/S10, IT F-Module.
