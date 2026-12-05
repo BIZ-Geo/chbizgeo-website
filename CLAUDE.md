@@ -54,7 +54,7 @@ deshalb `BIZGEO_SITE` nie auf einen anderen Ordner (schon gar nicht die Repo-Wur
 | `xlsx_import.py` | Prüft `daten/<region>/inhalte.xlsx` (Blätter Module, Kurse, Fachgebiete, Termine, Team) und schreibt daraus `team.csv`, `module.csv`, `fachgebiete.csv`, `kursangebot.csv`, `veranstaltungen.csv`, `kurse.csv` (alle Kursdetails). Exit 1 bei Fehlern; `--pruefen`, `--region`, `--bericht`. Braucht `openpyxl`. |
 | `daten.py` | Liest `_source/daten/<region>/*.csv` (Region aus `BIZGEO_REGION`), formatiert Daten/Zeiten in der Sprache der Region, blendet vergangene Termine aus; enthält die Textbausteine (`TEXT`), die mit CSV-Inhalten kombiniert werden. |
 | `translate_data.py` | **Übersetzungstabelle** `TRIPLES = [(DE, FR, IT), …]` für die festen Seitentexte. |
-| `hero_gelaende.py` | Einmalig lokal (numpy, Pillow): erzeugt `assets/hero-gelaende.svg` (Hero der Startseite) und `assets/vorschau.png` (Link-Vorschau). Ergebnis committen. |
+| `hero_gelaende.py` | Einmalig lokal (numpy, Pillow): erzeugt `assets/hero-gelaende.svg` (Höhenlinienkarte im Hero der Startseite) und `assets/vorschau.png` (Link-Vorschau). Ergebnis committen. |
 | `assemble_single.py` u. a. | Hilfsskripte (eingebettete Präsentationsdatei, Höhenlinien, Varianten). |
 
 ## Inhalte aus Excel → CSV (`_source/daten/<region>/`)
@@ -131,7 +131,8 @@ Bewusst so gewählt (Team-Feedback) – nicht „verbessern", nur bei echten Def
   Flaggen-Emojis + „Empfohlen"-Badge im Regionen-Picker.
 - Fixierter Header ohne graue Trennlinie; dezente Höhenlinien im Hintergrund;
   Logo oben links nicht zu klein; Scroll-Cue sichtbar lassen.
-- Hero der Startseite: generierte Geländeprofile mit Fixpunkten (kein Foto, kein Stockbild), rechts
+- Hero der Startseite: ruhige Höhenlinienkarte (ein Bergmassiv von oben, wenige feine Linien, kleines
+  Gipfeldreieck; kein Foto, kein Stockbild), rechts
   unten, nach links ins Navy auslaufend; Unterseiten behalten die Höhenlinien.
 
 ## Mehrregionen / Einstieg

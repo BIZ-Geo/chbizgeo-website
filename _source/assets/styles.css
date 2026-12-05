@@ -209,21 +209,21 @@ ul { margin: 0 0 1em; padding-left: 1.15em; }
 .hero__claim { font-size: var(--step-1); max-width: 52ch; color: var(--on-dark); }
 .hero__actions { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 2rem; }
 
-/* Startseite: Geländeprofile mit Fixpunkten (assets/hero-gelaende.svg, erzeugt von
-   _build/hero_gelaende.py) statt eines Fotos. Rechts unten, nach links in das Navy
+/* Startseite: ruhige Höhenlinienkarte (assets/hero-gelaende.svg, erzeugt von
+   _build/hero_gelaende.py) statt eines Fotos. Rechts, nach links in das Navy
    auslaufend, damit der Text links frei lesbar bleibt. */
 .hero--start::before { display: none; }
 .hero .eyebrow { color: rgba(255, 255, 255, .72); }   /* weiss auf Blau (CD) – vorher Navy auf Navy */
 .hero--start { padding-block: clamp(5rem, 13vw, 10rem); }
 .hero__gelaende {
-  position: absolute; z-index: 0; right: 0; bottom: 0; width: min(64%, 1060px); height: 92%;
-  background: url("hero-gelaende.svg") right bottom / cover no-repeat;
+  position: absolute; z-index: 0; right: 0; bottom: 0; width: min(66%, 1100px); height: 100%;
+  background: url("hero-gelaende.svg") right center / cover no-repeat;
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 32%);
           mask-image: linear-gradient(to right, transparent 0, #000 32%);
   pointer-events: none;
 }
 @media (max-width: 760px) {
-  .hero__gelaende { width: 100%; height: 42%; opacity: .45;
+  .hero__gelaende { width: 100%; height: 50%; opacity: .7;
     -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 55%);
             mask-image: linear-gradient(to bottom, transparent 0, #000 55%); }
 }
