@@ -43,6 +43,13 @@ TEXT = {
     "einzelkurs": {"de": "Einzelkurs", "fr": "Cours individuel", "it": "Corso singolo"},
     "partner": {"de": "Partner", "fr": "Partenaire", "it": "Partner"},
     "basismodule": {"de": "Basismodule", "fr": "Modules de base", "it": "Moduli di base"},
+    "naechste_termine": {"de": "Nächste Termine", "fr": "Prochaines dates", "it": "Prossime date"},
+    "alle_termine": {"de": "Alle Termine im Kalender →", "fr": "Toutes les dates dans le calendrier →",
+                     "it": "Tutte le date nel calendario →"},
+    "k_beschreibung": {"de": "Beschreibung", "fr": "Description", "it": "Descrizione"},
+    "k_voraussetzungen": {"de": "Voraussetzungen", "fr": "Prérequis", "it": "Requisiti"},
+    "k_ziel": {"de": "Ziel", "fr": "Objectif", "it": "Obiettivo"},
+    "k_inhalt": {"de": "Inhalt", "fr": "Contenu", "it": "Contenuto"},
     "wahlmodule": {"de": "Wahlmodule", "fr": "Modules à option", "it": "Moduli a scelta"},
     "bereit": {"de": "Bereit für Modul {code}?", "fr": "Prêt·e pour le module {code} ?", "it": "Pronto per il modulo {code}?"},
     "naechste": {"de": "Nächste Termine:", "fr": "Prochaines dates :", "it": "Prossime date:"},
@@ -261,10 +268,48 @@ def veranstaltungen(ab=None):
             "partner": z.get("partner", ""), "ort": ort,
             "startseite": ja(z.get("startseite", "")), "highlight": ja(z.get("highlight", "")),
             "titel": z["titel"], "text": z.get("text", ""),
-            "meta": " · ".join(x for x in (vorne, ort) if x),
+            "meta": " · ".join(x for x in (vorne, ort) if x), "vorne": vorne,
             "datum_lang": datum_lang(von, bis),
         })
     return sorted(out, key=lambda e: (e["von"], e["titel"]))
+
+
+def termin_serien(events):
+    """Fasst gleiche Termine (Titel und Typ) desselben Monats zu einer Serie zusammen:
+    «Interlis (B4-2026)» am 7., 8. und 13.1. wird eine Zeile. Zeit und Ort erscheinen nur,
+    wenn sie bei allen Terminen der Serie gleich sind. Ergebnis: [(monat, [serie, …]), …]."""
+    monate = {}
+    for e in events:
+        schluessel = (e["von"].year, e["von"].month)
+        serien = monate.setdefault(schluessel, {})
+        serien.setdefault((e["titel"], e["typ"]), []).append(e)
+    out = []
+    for (jahr, monat), serien in monate.items():
+        zeilen = []
+        for gruppe in serien.values():
+            e = gruppe[0]
+            if len(gruppe) == 1:
+                meta = e["meta"]
+            else:
+                gleich = lambda feld: len({g[feld] for g in gruppe}) == 1
+                meta = " · ".join(x for x in (termine_liste([g["von"] for g in gruppe]),
+                                              e["vorne"] if gleich("vorne") else "",
+                                              e["ort"] if gleich("ort") else "") if x)
+            zeilen.append({**e, "meta": meta, "anzahl": len(gruppe)})
+        name = MONATE[REGION][monat - 1]
+        out.append((f"{name[0].upper()}{name[1:]} {jahr}", zeilen))
+    return out
+
+
+def kursdetails():
+    """Kursdetails aus kurse.csv: {(modul, kurs): {beschreibung, voraussetzungen, ziel, inhalt, lektionen, kosten}}."""
+    if not (DATEN / "kurse.csv").exists():
+        return {}
+    return {(z.get("modul", "").upper(), z["kurs"]): {
+                "beschreibung": z.get("beschreibung", ""), "voraussetzungen": z.get("voraussetzungen", ""),
+                "ziel": z.get("ziel", ""), "inhalt": z.get("inhalt", ""),
+                "lektionen": z.get("lektionen", ""), "kosten": chf(z["kosten_chf"]) if z.get("kosten_chf") else ""}
+            for z in lesen("kurse.csv")}
 
 
 def highlights(events):

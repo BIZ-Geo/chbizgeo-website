@@ -87,6 +87,57 @@ def kurse_html(m):
     return f'<div class="chips">{chips}</div>'
 
 
+def absatz_html(text):
+    """Mehrzeiliger Text aus dem Excel: Zeilen mit «- » werden Aufzählungen, der Rest Absätze."""
+    out, liste = [], []
+    for z in [z.strip() for z in text.splitlines() if z.strip()]:
+        if z.startswith(("- ", "• ", "– ")):
+            liste.append(f"<li>{esc(z[2:].strip())}</li>")
+            continue
+        if liste:
+            out.append(f'<ul>{"".join(liste)}</ul>'); liste = []
+        out.append(f"<p>{esc(z)}</p>")
+    if liste:
+        out.append(f'<ul>{"".join(liste)}</ul>')
+    return "".join(out)
+
+
+def kurse_details_html(m):
+    """Enthaltene Kurse: aufklappbar mit den Details aus kurse.csv; Kurse ohne Details als einfache Zeile."""
+    kurse = m.get("kurse") or []
+    if not kurse:
+        return ""
+    details = KURSDETAILS
+    out = []
+    for name in kurse:
+        d = details.get((m["code"], name), {})
+        fakten = " · ".join(x for x in ((f"{d['lektionen']} {t('lektionen')}" if d.get("lektionen") else ""),
+                                         d.get("kosten", "")) if x)
+        kopf = (f'<span class="kurs__name">{esc(name)}</span>'
+                + (f'<span class="kurs__fakten">{esc(fakten)}</span>' if fakten else ""))
+        inhalt = "".join(f'<h4>{esc(t("k_" + feld))}</h4>{absatz_html(d[feld])}'
+                         for feld in ("beschreibung", "voraussetzungen", "ziel", "inhalt") if d.get(feld))
+        if inhalt:
+            out.append(f'<details class="kurs"><summary>{kopf}</summary><div class="kurs__inhalt">{inhalt}</div></details>')
+        else:
+            out.append(f'<div class="kurs kurs--kurz">{kopf}</div>')
+    return f'<div class="kurse">{"".join(out)}</div>'
+
+
+def termine_html(m):
+    """Nächste Termine des Moduls aus dem Kalender (Spalte «Modul» im Blatt «Termine»)."""
+    events = [e for e in EVENTS if e["modul"] == m["code"]]
+    if not events:
+        return ""
+    zeilen = []
+    for _, serien in daten.termin_serien(events):
+        for e in serien:
+            zeilen.append(f'<li><b>{esc(e["datum_lang"])}</b><span><span class="termine__titel">{esc(e["titel"])}</span>'
+                          f'<br>{esc(e["meta"])}</span></li>')
+    return (f'<ul class="termine">{"".join(zeilen[:6])}</ul>'
+            f'<p class="mt-2"><a class="card__link" href="veranstaltungen.html">{esc(t("alle_termine"))}</a></p>')
+
+
 def page(key, m):
     code = m["code"]
     kind = m["kind"]
@@ -123,7 +174,8 @@ def page(key, m):
 """
     body += block("Ihre Kompetenzen nach der Modulprüfung", outcomes_html(m.get("outcomes", [])))
     body += block("Voraussetzungen", voraussetzungen_html(m))
-    body += block("Enthaltene Kurse und Lernziele", kurse_html(m))
+    body += block(t("naechste_termine"), termine_html(m))
+    body += block("Enthaltene Kurse und Lernziele", kurse_details_html(m))
     body += """
 <section class="section section--tight">
   <div class="wrap">
@@ -147,6 +199,8 @@ def page(key, m):
 # ------------------------------------------------------------------ Moduldaten
 # Quelle: _source/daten/<region>/module.csv (Region über BIZGEO_REGION)
 MODULES = daten.module()
+EVENTS = daten.veranstaltungen()
+KURSDETAILS = daten.kursdetails()
 
 if __name__ == "__main__":
     for key, m in MODULES.items():

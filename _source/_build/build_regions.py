@@ -83,7 +83,23 @@ def process(html, region, fname):
     html = html.replace('</head>', hreflang(fname) + '\n</head>', 1)
     # Sprach-Umschalter mit echten Querverweisen
     html = re.sub(r'<div class="langs">.*?</div>', langs_block(region, fname), html, flags=re.S)
+    html = html.replace('</head>', vorschau_tags(html, region, fname) + '\n</head>', 1)
     return html
+
+
+def vorschau_tags(html, region, fname):
+    """Angaben für die Link-Vorschau (LinkedIn, Teams, WhatsApp …) aus Titel und Beschreibung der Seite."""
+    titel = re.search(r"<title>(.*?)</title>", html, re.S)
+    beschr = re.search(r'<meta name="description" content="([^"]*)"', html)
+    locale = {"de": "de_CH", "fr": "fr_CH", "it": "it_CH"}[region]
+    tags = [("og:type", "website"), ("og:site_name", "BIZ Geo"), ("og:locale", locale),
+            ("og:title", titel.group(1).strip() if titel else "BIZ Geo"),
+            ("og:description", beschr.group(1) if beschr else ""),
+            ("og:url", f"{BASE}/{region}/{fname}"), ("og:image", f"{BASE}/{region}/assets/vorschau.png"),
+            ("og:image:width", "1200"), ("og:image:height", "630")]
+    zeilen = [f'<meta property="{k}" content="{v}">' for k, v in tags if v]
+    zeilen.append('<meta name="twitter:card" content="summary_large_image">')
+    return "\n".join(zeilen)
 
 
 def build_flat(region):

@@ -382,14 +382,19 @@ MON = daten.MONATE_KURZ[daten.REGION]
 
 
 def event_items(events):
+    """Kalender: Monatsüberschriften, gleiche Termine eines Monats als eine Serie."""
     if not events:
         return f'      <li class="events__leer">{esc(daten.t("keine_termine"))}</li>\n'
-    return "".join(f"""      <li>
+    out = ""
+    for monat, serien in daten.termin_serien(events):
+        out += f'      <li class="events__monat">{esc(monat)}</li>\n'
+        out += "".join(f"""      <li>
         <span class="event__date"><b>{e["von"].day:02}</b><span>{MON[e["von"].month - 1]}</span></span>
         <span><span class="event__title">{esc(e["titel"])}</span><br><span class="event__meta">{esc(e["meta"])}</span></span>
         <span class="event__tag">{e["typ"]}</span>
       </li>
-""" for e in events)
+""" for e in serien)
+    return out
 
 
 def highlight_cards(items):
