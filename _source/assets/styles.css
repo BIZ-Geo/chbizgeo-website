@@ -209,6 +209,29 @@ ul { margin: 0 0 1em; padding-left: 1.15em; }
 .hero__claim { font-size: var(--step-1); max-width: 52ch; color: var(--on-dark); }
 .hero__actions { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 2rem; }
 
+/* Startseite: Geländeprofile mit Fixpunkten (assets/hero-gelaende.svg, erzeugt von
+   _build/hero_gelaende.py) statt eines Fotos. Rechts unten, nach links in das Navy
+   auslaufend, damit der Text links frei lesbar bleibt. */
+.hero--start::before { display: none; }
+.hero .eyebrow { color: rgba(255, 255, 255, .72); }   /* weiss auf Blau (CD) – vorher Navy auf Navy */
+.hero--start { padding-block: clamp(5rem, 13vw, 10rem); }
+.hero__gelaende {
+  position: absolute; z-index: 0; right: 0; bottom: 0; width: min(64%, 1060px); height: 92%;
+  background: url("hero-gelaende.svg") right bottom / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 32%);
+          mask-image: linear-gradient(to right, transparent 0, #000 32%);
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .hero__gelaende { width: 100%; height: 42%; opacity: .45;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 55%);
+            mask-image: linear-gradient(to bottom, transparent 0, #000 55%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero__gelaende { animation: gelaende-ein 1.4s cubic-bezier(.22, .61, .36, 1) both; }
+  @keyframes gelaende-ein { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+}
+
 /* Scroll-Hinweis: macht sichtbar, dass es unter dem Hero weitergeht */
 .scroll-cue {
   display: inline-flex; flex-direction: column; align-items: center; gap: .3rem;
@@ -359,8 +382,34 @@ a.card { text-decoration: none; color: inherit; }
   padding: 1.15rem 0; border-top: 1px solid var(--line-on-dark);
 }
 .events li:last-child { border-bottom: 1px solid var(--line-on-dark); }
-.events li.events__leer { display: block; }          /* Hinweis, wenn keine Termine eingetragen sind */
+.events li.events__leer { display: block; }
+.events li.events__monat {               /* Monatsüberschrift im Kalender */
+  display: block; padding: 2rem 0 .6rem; border-top: 0;
+  font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--on-dark); opacity: .72;
+}
+.events li.events__monat:first-child { padding-top: 0; }          /* Hinweis, wenn keine Termine eingetragen sind */
 .grid > .grid__leer { grid-column: 1 / -1; margin: 0; }
+
+/* Modulseite: nächste Termine und aufklappbare Kurse */
+.termine { list-style: none; margin: 0; padding: 0; max-width: 72ch; }
+.termine li { display: grid; grid-template-columns: minmax(8.5rem, auto) 1fr; gap: 1rem;
+  padding: .75rem 0; border-bottom: 1px solid var(--line); font-size: .95rem; color: var(--ink-muted); }
+.termine b { color: var(--ink); font-weight: 600; }
+.termine__titel { color: var(--ink); }
+.kurse { display: grid; gap: .6rem; max-width: 80ch; }
+.kurs { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+.kurs summary, .kurs--kurz { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem;
+  padding: .85rem 1.1rem; }
+.kurs summary { cursor: pointer; list-style: none; }
+.kurs summary::-webkit-details-marker { display: none; }
+.kurs summary::after { content: "+"; font-weight: 600; color: var(--geo-navy-2); margin-left: auto; }
+.kurs[open] summary::after { content: "–"; }
+.kurs__name { font-weight: 600; }
+.kurs__fakten { color: var(--ink-muted); font-size: .9rem; }
+.kurs__inhalt { padding: 0 1.1rem 1rem; font-size: .95rem; color: var(--ink-muted); }
+.kurs__inhalt h4 { margin: 1rem 0 .3rem; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--geo-navy-2); }
+.kurs__inhalt ul { margin: .2rem 0; padding-left: 1.2rem; }
+.kurs__inhalt p { margin: .2rem 0; }
 
 /* Team (Über uns): Gruppen mit Personenkacheln; Initialen statt Fotos, weiss auf Navy */
 .team__gruppe { margin: 2.5rem 0 1rem; font-size: var(--step-0, 1.05rem); }
