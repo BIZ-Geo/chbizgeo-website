@@ -127,9 +127,7 @@ def page(key, m):
     body += """
 <section class="section section--tight">
   <div class="wrap">
-    <p class="note">Diese Angaben stammen aus dem bisherigen Kursverzeichnis und werden im
-    Livebetrieb automatisch aus der Kursdatenbank gezogen (Termine, Kosten, Lernziele).</p>
-    <div class="cta mt-2">
+    <div class="cta">
       <div><h2>{bereit}</h2>
       <p style="margin:.4rem 0 0;opacity:.85">Nächste Kursdaten und Online-Anmeldung im Anmeldebereich.</p></div>
       <a class="btn btn--primary" href="anmeldung.html">Zur Anmeldung</a>

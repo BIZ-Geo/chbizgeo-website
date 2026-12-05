@@ -42,6 +42,8 @@ TEXT = {
     "kurs": {"de": "Kurs", "fr": "Cours", "it": "Corso"},
     "einzelkurs": {"de": "Einzelkurs", "fr": "Cours individuel", "it": "Corso singolo"},
     "partner": {"de": "Partner", "fr": "Partenaire", "it": "Partner"},
+    "basismodule": {"de": "Basismodule", "fr": "Modules de base", "it": "Moduli di base"},
+    "wahlmodule": {"de": "Wahlmodule", "fr": "Modules à option", "it": "Moduli a scelta"},
     "bereit": {"de": "Bereit für Modul {code}?", "fr": "Prêt·e pour le module {code} ?", "it": "Pronto per il modulo {code}?"},
     "naechste": {"de": "Nächste Termine:", "fr": "Prochaines dates :", "it": "Prossime date:"},
     "und": {"de": "und", "fr": "et", "it": "e"},

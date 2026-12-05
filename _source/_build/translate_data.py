@@ -370,6 +370,10 @@ TRIPLES += [
 ("Modulkosten", "Coûts du module", "Costi del modulo"),
 ("Modulplanung 2026–2028", "Planification des modules 2026–2028", "Pianificazione dei moduli 2026–2028"),
 ("Modulpreise gemäss Preisliste;", "Prix des modules selon la liste de prix ;", "Prezzi dei moduli secondo il listino;"),
+("Modulpreise auf den Modulseiten;", "Prix des modules sur les pages des modules ;", "Prezzi dei moduli nelle pagine dei moduli;"),
+("Regionale Ansprechpersonen", "Interlocuteurs régionaux", "Referenti regionali"),
+("Milena Scrignari, Schulleitung Romandie", "Milena Scrignari, direction de l’école en Suisse romande", "Milena Scrignari, direzione scolastica nella Svizzera romanda"),
+("Ladina Rauch, Sekretariat Tessin", "Ladina Rauch, secrétariat Tessin", "Ladina Rauch, Segreteria Ticino"),
 ("Modulprüfungen – Termine", "Examens de module – dates", "Esami di modulo – date"),
 ]
 TRIPLES += [
