@@ -587,6 +587,8 @@ an_body = hero(
   </div>
 </section>
 """
+# Formular in der Sprache der Region öffnen (Microsoft Forms ist DE/FR/IT/EN übersetzt)
+an_body = an_body.replace("Ty4u\"", "Ty4u&amp;lang=" + {"de": "de-DE", "fr": "fr-FR", "it": "it-IT"}[daten.REGION] + "\"")
 page("anmeldung.html", "Anmeldung", "Anmeldung zum Lehrgang, zu einzelnen Modulen und zu Einzelkursen bei BIZ Geo.", an_body)
 
 # ------------------------------------------------------------------- KONTAKT
