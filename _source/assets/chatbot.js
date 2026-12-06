@@ -43,7 +43,7 @@
       a: "Die Anmeldung läuft online – für den gesamten Lehrgang, für einzelne Module oder für Einzelkurse.",
       url: "anmeldung.html" },
     { k: ["kontakt", "telefon", "email", "mail", "erreichen", "sekretariat"],
-      a: "Das Sekretariat (Franziska André) erreichen Sie unter +41 78 674 13 77 oder andre@biz-geo.ch.",
+      a: "Das Sekretariat (Franziska André) erreichen Sie unter +41 78 674 13 77 oder franziska.andre@biz-geo.ch.",
       url: "kontakt.html" },
     { k: ["modul", "module", "basismodul", "wahlmodul"],
       a: "Der Lehrgang umfasst fünf Basismodule (B1–B5) und acht Wahlmodule (S1–S8). Jedes Modul ist auch einzeln als Weiterbildung buchbar.",

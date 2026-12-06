@@ -608,7 +608,7 @@ ko_body = hero(
         </p>
         <p>
           Tel. <a href="tel:+41786741377">+41 78 674 13 77</a><br>
-          E-Mail <a href="mailto:andre@biz-geo.ch">andre@biz-geo.ch</a>
+          E-Mail <a href="mailto:franziska.andre@biz-geo.ch">franziska.andre@biz-geo.ch</a>
         </p>
       </div>
       <div class="card">

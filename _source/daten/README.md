@@ -88,7 +88,7 @@ zeigt die nächsten drei Termine vom Typ Kurs. Ohne kommende Termine erscheint e
 | Gruppe | `Geschäftsleitung` | Pflicht; Personen derselben Gruppe erscheinen zusammen, Gruppen in der Reihenfolge ihres ersten Auftretens |
 | Name | `Franziska André` | Pflicht; die Initialen erscheinen im Kreis (keine Fotos) |
 | Funktion | `Schulsekretariat` | Pflicht |
-| E-Mail | `andre@biz-geo.ch` | freiwillig – nur mit Einverständnis der Person |
+| E-Mail | `franziska.andre@biz-geo.ch` | freiwillig – nur mit Einverständnis der Person |
 | Telefon | `+41 78 674 13 77` | freiwillig – nur mit Einverständnis der Person |
 
 Die Reihenfolge der Zeilen ist die Reihenfolge auf der Seite «Über uns».
