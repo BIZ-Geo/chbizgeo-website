@@ -58,7 +58,7 @@ REGION_NAME = {c: n for c, n, _ in REGIONS}
 SEKRETARIAT = {
     "fr": {"titel": "Secrétariat Romandie", "name": "Loane Berset", "strasse": None,
            "ort": "Hauterive NE", "mail": "loane.berset@biz-geo.ch", "tel": None,
-           "tel_label": "Tél.", "zentral": "Secrétariat central", "eyebrow": "Secrétariat", "karte": None},
+           "tel_label": "Tél.", "zentral": "Secrétariat central", "eyebrow": "Secrétariat", "karte": "Romandie"},
     "it": {"titel": "Segreteria Ticino", "name": "Ladina Rauch", "strasse": "via Brunari 5",
            "ort": "6500 Bellinzona", "mail": "ladina.rauch@biz-geo.ch", "tel": None,
            "tel_label": "Tel.", "zentral": "Segreteria centrale", "eyebrow": "Segreteria", "karte": "Ticino"},
