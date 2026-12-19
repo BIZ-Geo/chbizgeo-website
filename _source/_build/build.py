@@ -123,8 +123,22 @@ TAIL = ('<script src="assets/site.js"></script>\n'
         '<script src="assets/chatbot.js"></script>\n</body>\n</html>\n')
 
 
+# Dokumente in der Sprache der Region (eigene PDFs in assets/dokumente/, QSK-Dokumente beim Trägerverein).
+# Wo es keine Fassung gibt, bleibt die deutsche (z. B. Teilnahmebedingungen und Antrag auf Italienisch).
+_QSK = "https://www.berufsbildung-geomatik.ch/fileadmin/documents/Weiterbildung/QSK/"
+DOKUMENTE = {
+    "fr": {"assets/dokumente/teilnahmebedingungen-de.pdf": "assets/dokumente/teilnahmebedingungen-fr.pdf",
+           "assets/dokumente/antrag-gleichwertigkeit-de.pdf": "assets/dokumente/antrag-gleichwertigkeit-fr.pdf",
+           _QSK + "PO_BP_Geomatiktechniker_d_genehmigt_20-05-2015.pdf": _QSK + "PO_BP_Geomatiktechniker_f_genehmigt_20.05.2015.pdf",
+           _QSK + "Wegleitung_Geomatiktechniker_d.pdf": _QSK + "Wegleitung_Geomatiktechniker_f_01.pdf"},
+    "it": {_QSK + "PO_BP_Geomatiktechniker_d_genehmigt_20-05-2015.pdf": _QSK + "Regolamento_d_esame_20-05-2015.pdf"},
+}
+
+
 def page(slug, title, desc, body):
     html = HEAD.format(title=title, desc=desc, slug=slug) + HEADER + body + FOOTER + TAIL
+    for de, ersatz in DOKUMENTE.get(daten.REGION, {}).items():
+        html = html.replace(de, ersatz)
     (ROOT / slug).write_text(html, encoding="utf-8")
     print("geschrieben:", slug)
 
@@ -277,8 +291,8 @@ fa_body = hero(
           <li><a href="https://www.berufsbildung-geomatik.ch/fileadmin/documents/Weiterbildung/QSK/PO_BP_Geomatiktechniker_d_genehmigt_20-05-2015.pdf" target="_blank" rel="noopener">Prüfungsordnung</a> <span>PDF · QSK</span></li>
           <li><a href="https://www.berufsbildung-geomatik.ch/fileadmin/documents/Weiterbildung/QSK/Wegleitung_Geomatiktechniker_d.pdf" target="_blank" rel="noopener">Wegleitung zur Prüfungsordnung</a> <span>PDF · QSK</span></li>
           <li><a href="http://portal.tv-geo.ch/" target="_blank" rel="noopener">Anmeldung Berufsprüfung</a> <span>Portal Trägerverein</span></li>
-          <li><a href="https://geo-education.ch/wp-content/uploads/2026/07/1_Teilnahmebedingungen_20260716.pdf" target="_blank" rel="noopener">Teilnahmebedingungen</a> <span>PDF</span></li>
-          <li><a href="https://geo-education.ch/wp-content/uploads/2020/06/Antragsformular-fu%CC%88r-Gleichwertigkeit_D.pdf" target="_blank" rel="noopener">Antrag Gleichwertigkeit Module</a> <span>PDF · QSK</span></li>
+          <li><a href="assets/dokumente/teilnahmebedingungen-de.pdf" target="_blank" rel="noopener">Teilnahmebedingungen</a> <span>PDF</span></li>
+          <li><a href="assets/dokumente/antrag-gleichwertigkeit-de.pdf" target="_blank" rel="noopener">Antrag Gleichwertigkeit Module</a> <span>PDF · QSK</span></li>
           <li><a href="https://www.sbfi.admin.ch/de/bundesbeitraege-fuer-kurse-die-auf-eidgenoessische-pruefungen-vorbereiten" target="_blank" rel="noopener">Bundesbeiträge (SBFI)</a> <span>Finanzierung</span></li>
         </ul>
       </div>
@@ -515,7 +529,7 @@ ub_body = hero(
           <li><a href="https://www.berufsbildung-geomatik.ch/fileadmin/documents/Weiterbildung/QSK/PO_BP_Geomatiktechniker_d_genehmigt_20-05-2015.pdf" target="_blank" rel="noopener">Prüfungsordnung Berufsprüfung Geomatiktechnik</a> <span>PDF · QSK</span></li>
           <li><a href="https://www.berufsbildung-geomatik.ch/fileadmin/documents/Weiterbildung/QSK/Wegleitung_Geomatiktechniker_d.pdf" target="_blank" rel="noopener">Wegleitung zur Prüfungsordnung</a> <span>PDF · QSK</span></li>
           <li><a href="http://portal.tv-geo.ch/" target="_blank" rel="noopener">Anmeldung Berufsprüfung (QSK)</a> <span>Portal Trägerverein</span></li>
-          <li><a href="https://geo-education.ch/wp-content/uploads/2020/06/Antragsformular-fu%CC%88r-Gleichwertigkeit_D.pdf" target="_blank" rel="noopener">Antrag Gleichwertigkeit Module</a> <span>PDF · QSK</span></li>
+          <li><a href="assets/dokumente/antrag-gleichwertigkeit-de.pdf" target="_blank" rel="noopener">Antrag Gleichwertigkeit Module</a> <span>PDF · QSK</span></li>
           <li><a href="https://www.berufsbildung-geomatik.ch/de/weiterbildung/kommission-fuer-qualitaetssicherung-qsk.html" target="_blank" rel="noopener">Reglement Abschlussarbeit</a> <span>QSK</span></li>
         </ul>
       </div>
