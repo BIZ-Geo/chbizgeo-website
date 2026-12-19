@@ -426,7 +426,6 @@ TRIPLES += [
 ("Raumplanung", "Aménagement du territoire", "Pianificazione del territorio"),
 ("Rechtliche und geomatiktechnische Grundlagen auf Stufe Bund und Kanton beschreiben, Zusammenhänge in der amtlichen Vermessung unterscheiden und die Arbeitsschritte situationsgerecht anwenden. Die wichtigen Artikel aus Grundbuch-, Bau- und Raumplanungsrecht beschreiben und Vertragsverhältnisse aus dem Obligationenrecht anwenden; Grundzüge des Handels- und Gesellschaftsrechts sowie Personen- und Sachrecht korrekt anwenden.", "Décrire les bases juridiques et géomatiques au niveau fédéral et cantonal, distinguer les liens dans la mensuration officielle et appliquer les étapes de travail selon la situation. Décrire les articles importants du droit du registre foncier, de la construction et de l'aménagement du territoire et appliquer les rapports contractuels du droit des obligations ; appliquer correctement les principes du droit commercial et des sociétés ainsi que le droit des personnes et des biens.", "Descrivere le basi giuridiche e geomatiche a livello federale e cantonale, distinguere i nessi nella misurazione ufficiale e applicare le fasi di lavoro a seconda della situazione. Descrivere gli articoli importanti del diritto del registro fondiario, edilizio e della pianificazione del territorio e applicare i rapporti contrattuali del diritto delle obbligazioni; applicare correttamente i principi del diritto commerciale e societario nonché il diritto delle persone e delle cose."),
 ("Rechtliche und geomatiktechnische Grundlagen der amtlichen Vermessung – von Grundbuch- und Baurecht bis zu den einzelnen Arbeitsschritten.", "Bases juridiques et géomatiques de la mensuration officielle – du droit du registre foncier et de la construction jusqu'aux différentes étapes de travail.", "Basi giuridiche e geomatiche della misurazione ufficiale – dal diritto del registro fondiario ed edilizio fino alle singole fasi di lavoro."),
-("Reglement Abschlussarbeit", "Règlement du travail de diplôme", "Regolamento del lavoro di diploma"),
 ("Rund 2 Jahre berufsbegleitend", "Environ 2 ans en emploi", "Circa 2 anni in servizio"),
 ]
 TRIPLES += [
@@ -576,7 +575,7 @@ TRIPLES += [
 ("Jedes Modul schliesst mit einer Modulprüfung ab; bestanden ab Note 4, gültig während sechs Jahren.", "Chaque module se termine par un examen de module ; réussi à partir de la note 4, valable six ans.", "Ogni modulo si conclude con un esame di modulo; superato a partire dal voto 4, valido sei anni."),
 ("Lehrgangsstart", "Début du cursus", "Inizio del ciclo di formazione"),
 ("Die Basismodule starten jeweils im August und dauern bis Juli des Folgejahres. Die Studienplätze sind beschränkt.", "Les modules de base débutent chaque année en août et durent jusqu'en juillet de l'année suivante. Le nombre de places est limité.", "I moduli di base iniziano ogni anno ad agosto e durano fino a luglio dell'anno successivo. I posti sono limitati."),
-("Am besten nach den Basismodulen besuchen. Bei der Anmeldung den Klassencode angeben, z. B. S1-27.", "À suivre de préférence après les modules de base. Indiquer le code de classe lors de l'inscription, p. ex. S1-27.", "Da frequentare preferibilmente dopo i moduli di base. All'iscrizione indicare il codice della classe, ad es. S1-27."),
+("Am besten nach den Basismodulen besuchen. Bei der Anmeldung den Klassencode angeben, z. B. S1-27.", "À suivre de préférence après les modules de base. Indiquer le code de classe lors de l'inscription, p. ex. S1-27.", "Da frequentare preferibilmente dopo i moduli di base. All'iscrizione indicare il codice della classe, ad es. F1-27."),
 ("Planung", "Planification", "Pianificazione"),
 ("Mindestens zwei Jahre einplanen. Für die Ferienplanung gilt der", "Prévoir au moins deux ans. Pour les vacances, se référer au", "Prevedere almeno due anni. Per le vacanze vale il"),
 ("Ferienplan des Kantons Zürich", "calendrier des vacances du canton de Zurich", "calendario delle vacanze del Cantone di Zurigo"),
@@ -603,13 +602,28 @@ _lek = (40, 48, 56, 64, 68, 72, 84, 104)
 for _n in _lek:
     TRIPLES.append((f"{_n} Lektionen", f"{_n} leçons", f"{_n} lezioni"))
 
+TRIPLES += [
+# --- Go-Live: Impressum, Barrierefreiheit, Dokumente (Dezember 2026) ---
+("Impressum", "Mentions légales", "Note legali"),
+("Impressum – BIZ Geo", "Mentions légales – BIZ Geo", "Note legali – BIZ Geo"),
+("Angaben zur Betreiberin dieser Website.", "Informations sur l’exploitant de ce site web.", "Informazioni sul gestore di questo sito web."),
+("Impressum von BIZ Geo: Betreiberin, Adresse und Handelsregister.", "Mentions légales de BIZ Geo : exploitant, adresse et registre du commerce.", "Note legali di BIZ Geo: gestore, indirizzo e registro di commercio."),
+("Zum Inhalt", "Aller au contenu", "Vai al contenuto"),
+("Kursangebot", "Offre de cours", "Offerta di corsi"),
+("In fünf Schritten", "En cinq étapes", "In cinque passi"),
+("Website", "Site web", "Sito web"),
+("Was möchten Sie buchen?", "Que souhaitez-vous réserver ?", "Che cosa desiderate prenotare?"),
+("Änderung der Prüfungsordnung vom 1. Oktober 2026", "Modification du règlement d’examen du 1er octobre 2026", "Modifica del regolamento d’esame del 1° ottobre 2026"),
+("QSK beim Trägerverein", "La QSK auprès de l’association faîtière", "La QSK presso l’associazione mantello"),
+]
+
 _mods = ["B1", "B2", "B3", "B4", "B5", "S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8"]
 for _c in _mods:
     TRIPLES.append((f"Modul {_c}", f"Module {_c}", f"Modulo {_c}"))
 
 # Breadcrumb-Endsegmente ">&nbsp;/&nbsp; LABEL<" (Separator + Label in EINEM Textknoten)
 _look = {de: (fr, it) for de, fr, it in TRIPLES}
-_crumb_labels = ["Anmeldung", "Datenschutz", "Eidg. Fachausweis", "Kontakt",
+_crumb_labels = ["Anmeldung", "Datenschutz", "Eidg. Fachausweis", "Impressum", "Kontakt",
                  "Veranstaltungen", "Weiterbildung", "Über uns"] + [f"Modul {_c}" for _c in _mods]
 for _lab in _crumb_labels:
     _fr, _it = _look[_lab]

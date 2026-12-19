@@ -11,3 +11,6 @@ Neue Logos/
 
 # Build-Ausgabe (lokale Vorschau; live baut die GitHub Action)
 _source/_site/
+
+# Frage-Bot-Index: wird beim Build je Region erzeugt (_build/chatbot.py)
+_source/assets/search-index.json

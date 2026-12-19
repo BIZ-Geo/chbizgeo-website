@@ -21,7 +21,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 REGIONEN = ("de", "fr", "it")
 # Modulcodes: B/S (Deutschschweiz, Romandie), O/F (Ticino), z. B. B1, S10, O3, F9
 CODE_MUSTER = re.compile(r"\s*([BSOF]\d{1,2})\b", re.I)
-BILDER = {p.stem for p in (ROOT / "assets" / "eyecatcher").glob("*.png")}
+# Eyecatcher-Bilder: Gross-/Kleinschreibung in der Spalte «Bild» egal («b5n» findet B5n.png)
+BILDER = {p.stem.upper(): p.stem for p in (ROOT / "assets" / "eyecatcher").glob("*.png")}
 TYPEN = {
     "Unterricht": ("unterricht", "enseignement", "lezione", "lezioni"),
     "Kurs": ("kurs", "cours", "corso"),
@@ -236,7 +237,8 @@ def importieren(region):
             ohne_lektionen.append(code)
         bild = text(z.get("bild")).upper() or code
         if bild not in BILDER:
-            p.fehler_(z["_wo"], f"Bild «{bild}» gibt es nicht (vorhanden: {', '.join(sorted(BILDER))})")
+            p.fehler_(z["_wo"], f"Bild «{bild}» gibt es nicht (vorhanden: {', '.join(sorted(BILDER.values()))})")
+        bild = BILDER.get(bild, bild)
         if kosten is None:
             p.fehler_(z["_wo"], f"Kosten von {code} fehlen oder sind keine Zahl")
         if not kurse_je_modul.get(code):

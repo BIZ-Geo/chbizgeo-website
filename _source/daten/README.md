@@ -13,6 +13,21 @@ Die Regionen sind vollständig getrennt: Ein Termin in `de/inhalte.xlsx` erschei
 deutschsprachigen Seiten. Soll ein Anlass in mehreren Regionen erscheinen, wird er in jeder
 Region-Datei eingetragen (in der jeweiligen Sprache).
 
+## Welche Inhalte kommen woher?
+
+| Inhalt auf der Website | Quelle | Wer ändert es |
+|---|---|---|
+| Module, Kurse, Preise, Lektionen, Fachgebiete | `inhalte.xlsx` der Region (Blätter Module, Kurse, Fachgebiete) | Sekretariat/Schulleitung der Region, per Pull Request |
+| Termine, Kalender, Highlights, «Nächste Veranstaltungen» | `inhalte.xlsx`, Blatt «Termine» (künftig evtl. aus der Schulplanung auf OneDrive) | Sekretariat der Region |
+| Team und Kontaktangaben der Personen | `inhalte.xlsx`, Blatt «Team» | Geschäftsleitung |
+| Regionale Sekretariate (Footer, Kontaktseite) | `SEKRETARIAT` in `_build/build_regions.py` | Entwicklung |
+| Feste Seitentexte (Lehrgang, Regeln, Über uns …) | `_build/build.py` (DE) + `_build/translate_data.py` (FR/IT) | Entwicklung |
+| Datenschutzerklärung, Impressum | `_build/datenschutz/` und `_build/impressum/` (je eine Datei pro Sprache) | Entwicklung, nach Freigabe |
+| Teilnahmebedingungen, Antrag Gleichwertigkeit (PDF) | `assets/dokumente/` (DE und FR) | Datei mit gleichem Namen ersetzen |
+| Prüfungsordnung, Wegleitung, QSK, Prüfungsportal | Websites des Trägervereins (verlinkt, je Sprache) | Trägerverein / QSK |
+| Anmeldeformular | Microsoft Forms (Microsoft 365 von BIZ Geo, DE/FR/IT/EN) | Sekretariat in Microsoft Forms |
+| Frage-Bot | wird beim Build automatisch aus den Seiten erzeugt | – |
+
 ## Ablauf
 
 1. **Aktuelle Datei holen:** auf GitHub `_source/daten/<region>/inhalte.xlsx` öffnen → «Download raw file».
@@ -46,7 +61,7 @@ die Spaltentitel bleiben in allen Regionen deutsch. Dunkle Spaltentitel = Pflich
 | Kurzbeschreibung | | ein Satz unter dem Modultitel |
 | Kompetenzen | | **eine Angabe pro Zeile** (Zeilenumbruch in der Zelle: Alt+Enter, Mac: ctrl+option+Enter) |
 | Voraussetzungen | | eine Angabe pro Zeile |
-| Bild | `S3` | Eyecatcher-Motiv aus `assets/eyecatcher/` (B1–B5 greige für Basis-, S1–S8 navy für Wahlmodule); leer = gleich wie der Code. Nötig, wenn Code und Thema nicht zum Motiv passen (z. B. FR S1 Gestion du territoire → `S3`) |
+| Bild | `S3` | Eyecatcher-Motiv aus `assets/eyecatcher/` (B1–B5 greige für Basis-, S1–S8 navy für Wahlmodule; zusätzlich `B1n` und `B5n` = B1/B5 in Navy für Wahlmodule, z. B. Datenbanken); leer = gleich wie der Code, Gross-/Kleinschreibung egal. Nötig, wenn Code und Thema nicht zum Motiv passen (z. B. FR S1 Gestion du territoire → `S3`) |
 | Modulseite (Quelle) | | nur zur Information |
 
 ### Blatt «Kurse»

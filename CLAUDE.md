@@ -47,10 +47,10 @@ deshalb `BIZGEO_SITE` nie auf einen anderen Ordner (schon gar nicht die Repo-Wur
 
 | Skript | Zweck |
 |---|---|
-| `build_regions.py` | **Hauptskript.** Baut Root-Picker + `de/ fr/ it/` nach `_source/_site/`. Für jede Region (fr, it, de – DE zuletzt) ruft es die drei folgenden mit `BIZGEO_REGION=<region>` auf, kopiert `assets/` und übersetzt die festen Seitentexte (FR/IT). Meldet je Region die Anzahl Module/Kurse/Termine und am Ende unübersetzte DE-Reste. |
-| `build.py` | Hauptseiten aus Inline-DE-HTML (fachausweis, weiterbildung, veranstaltungen, ueber-uns, anmeldung, kontakt, datenschutz – Text je Sprache in `_build/datenschutz/{de,fr,it}.html`); füllt ausserdem die `<!-- DATEN:… -->`-Bereiche der Quell-`index.html` (Module, Termine, Highlights) mit den Inhalten der Region. |
+| `build_regions.py` | **Hauptskript.** Baut Root-Picker + `de/ fr/ it/` nach `_source/_site/`. Für jede Region (fr, it, de – DE zuletzt) ruft es `build.py` und `build_modules.py` mit `BIZGEO_REGION=<region>` auf, kopiert `assets/`, übersetzt die festen Seitentexte (FR/IT), setzt das regionale Sekretariat (`SEKRETARIAT`) und ein kürzeres IT-Menülabel (`NAV_KURZ`). Danach je Region den Frage-Bot-Index (`chatbot.py`) sowie `404.html`, `sitemap.xml`, `robots.txt`. Meldet je Region die Anzahl Module/Kurse/Termine und am Ende unübersetzte DE-Reste. |
+| `build.py` | Hauptseiten aus Inline-DE-HTML (fachausweis, weiterbildung, veranstaltungen, ueber-uns, anmeldung, kontakt, datenschutz und impressum – deren Text je Sprache in `_build/datenschutz/` bzw. `_build/impressum/{de,fr,it}.html`). Externe Links (Prüfungsordnung, Wegleitung, QSK, Portal, SBFI, Ferienplan) als Konstanten oben; `DOKUMENTE` ersetzt sie für FR/IT durch die Fassung der Region. Füllt ausserdem die `<!-- DATEN:… -->`-Bereiche der Quell-`index.html` (Module, Termine, Highlights) mit den Inhalten der Region. |
 | `build_modules.py` | 13 Modul-Detailseiten `modul-b1…s8.html` aus `daten/<region>/module.csv`. |
-| `build_index.py` | `assets/search-index.json` für den Frage-Bot. |
+| `chatbot.py` | Frage-Bot je Region: Oberfläche, Vorschläge und Kurzantworten (DE/FR/IT) plus Suchindex aus den **übersetzten** Seiten inkl. Modulseiten → `<region>/assets/search-index.json`. Sekretariat, Modulcodes und Anzahl Fachgebiete kommen aus den Daten der Region. |
 | `xlsx_import.py` | Prüft `daten/<region>/inhalte.xlsx` (Blätter Module, Kurse, Fachgebiete, Termine, Team) und schreibt daraus `team.csv`, `module.csv`, `fachgebiete.csv`, `kursangebot.csv`, `veranstaltungen.csv`, `kurse.csv` (alle Kursdetails). Exit 1 bei Fehlern; `--pruefen`, `--region`, `--bericht`. Braucht `openpyxl`. |
 | `daten.py` | Liest `_source/daten/<region>/*.csv` (Region aus `BIZGEO_REGION`), formatiert Daten/Zeiten in der Sprache der Region, blendet vergangene Termine aus; enthält die Textbausteine (`TEXT`), die mit CSV-Inhalten kombiniert werden. |
 | `translate_data.py` | **Übersetzungstabelle** `TRIPLES = [(DE, FR, IT), …]` für die festen Seitentexte. |
@@ -138,8 +138,10 @@ Bewusst so gewählt (Team-Feedback) – nicht „verbessern", nur bei echten Def
 ## Mehrregionen / Einstieg
 
 Die generierte `_site/index.html` ist der trilinguale Picker (Deutschschweiz / Romandie / Ticino);
-er setzt das Cookie `bizgeo_region` und leitet Wiederkehrer automatisch weiter. Quelle: `ROOT_INDEX`
-in `build_regions.py`. hreflang je Seite, `x-default`→`/de`. `BASE` in `build_regions.py` steht auf
+`site.js` merkt sich die zuletzt besuchte Region im `localStorage` (`bizgeo_region`, kein Cookie), der
+Picker leitet Wiederkehrer dorthin weiter. Quelle: `ROOT_INDEX` in `build_regions.py`. Je Seite
+`canonical` und hreflang (`x-default` → Picker bzw. `/de`). `404.html` (dreisprachig, absolute Links),
+`sitemap.xml` und `robots.txt` entstehen beim Build aus `BASE`. `BASE` in `build_regions.py` steht auf
 `…github.io/chbizgeo-website` → **zum Livegang auf `https://biz-geo.ch` umstellen.**
 
 ## `@claude` im Repo
@@ -153,11 +155,12 @@ dann arbeitet Claude in GitHub Actions am Repo und öffnet PRs.
 - Termine/Highlights: künftig aus der Schulplanung auf OneDrive (Struktur und Zugriff in Abklärung).
 - Regionale Sekretariate: `SEKRETARIAT` in `build_regions.py` setzt Footer und Kontaktseite je Region
   (Romandie: Loane Berset, Hauterive NE – bewusst ohne Strasse/Telefon; Ticino: Ladina Rauch, Bellinzona).
-- Ticino: Lektionen der IT-Module fehlen auf der alten Seite.
-- Eyecatcher-Zuordnung FR/IT (Spalte «Bild») fachlich prüfen; ggf. eigene Motive für FR S9/S10, IT F-Module.
-- Kursdetails aus `kurse.csv` auf der Website zeigen (eigene Kursseiten oder aufklappbare Kurs-Chips).
-- Frage-Bot (`search-index.json`) wird je Region aus den noch nicht übersetzten Seiten gebaut
-  (feste Texte deutsch) – ggf. auf die übersetzten Seiten umstellen.
+- Ticino: Lektionen der IT-Module fehlen auf der alten Seite; im IT-Kalender steht erst ein Termin.
+- Fachausweis-Seite FR/IT: Kursort («Zürich oder Zug»), Start im August und Ferienplan Zürich sind
+  noch die Deutschschweizer Angaben (offene Frage an die Regionen).
+- Ferienplan-Link (BBZH-PDF 2026–2028) in `build.py` → `FERIENPLAN` vor Sommer 2028 erneuern.
+- Navigation: volle Menüleiste ab 1261 px, darunter Burgermenü (`@media (max-width: 1260px)`);
+  neue/längere Menüpunkte im Browser in allen drei Sprachen prüfen (IT ist am längsten).
 - Eigene PDFs liegen in `_source/assets/dokumente/` (Teilnahmebedingungen, Antrag Gleichwertigkeit; DE und FR,
   IT verlinkt DE). Sprachzuordnung in `DOKUMENTE` in `build.py`. Neue Fassung: Datei gleichen Namens ersetzen.
   Die Teilnahmebedingungen nennen noch geo-education.ch → beim Domainwechsel aktualisieren.

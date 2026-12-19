@@ -6,7 +6,7 @@ O4;Modulo obbligatorio;;1600;Geomatica + IT;;;;Interlis I+II | Modello dati | Fo
 O5;Modulo obbligatorio;;1700;Amministrazione IT;;;;Management dei dati | Diritti IT | Progetto IT | Sicurezza IT;B5
 F1;Modulo facoltativo;;1800;Gestione territoriale;;;;Pianificazione del territorio | Tecnica ambientale | Mobilità e infrastrutture;S3
 F3;Modulo facoltativo;;2000;GIS;;;;Implementazione di un GIS in azienda | Progetti GIS;S5
-F4;Modulo facoltativo;;1500;Banca dati;;;;Elaborazione di database con FME | Banca dati | BD pratico;S5
+F4;Modulo facoltativo;;1500;Banca dati;;;;Elaborazione di database con FME | Banca dati | BD pratico;B5n
 F7;Modulo facoltativo;;1300;Punti fissi;;;;Punti fissi / GNSS | Teoria degli errori;S7
 F8;Modulo facoltativo;;1300;Misurazione ufficiale;;;;Diritto del Registro Fondiario/Diritti | Misurazione ufficiale;S1
 F9;Modulo facoltativo;;2000;Geomatica nell’edilizia;;;;Catasto delle condotte | Calcolo tecnico | Misurazione tecnica di precisione | Misurazione edile;S4

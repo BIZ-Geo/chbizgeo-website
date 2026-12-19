@@ -16,6 +16,7 @@
 <body>
 <!-- ================================================================ HEADER -->
 <header class="header">
+  <a class="skip" href="#inhalt">Zum Inhalt</a>
   <div class="wrap header__inner">
     <a class="logo" href="index.html" aria-label="BIZ Geo – Startseite">
       <img class="logo__mark" src="assets/logo-bizgeo.png" alt="BIZ Geo">
@@ -56,7 +57,7 @@
             <li><a href="veranstaltungen.html#highlights">Highlights</a></li>
           </ul>
         </li>
-        <li class="has-sub">
+        <li class="has-sub has-sub--rechts">
           <a href="ueber-uns.html">Über uns</a>
           <button class="sub-toggle" aria-expanded="false" aria-label="Untermenü Über uns"></button>
           <ul class="submenu">
@@ -79,6 +80,7 @@
   </div>
 </header>
 
+<main id="inhalt">
 
 <section class="hero">
   <div class="wrap">
@@ -245,7 +247,7 @@
         <li><strong>Modulprüfungen</strong><br><span>Jedes Modul schliesst mit einer Modulprüfung ab; bestanden ab Note 4, gültig während sechs Jahren.</span></li>
         <li><strong>Lehrgangsstart</strong><br><span>Die Basismodule starten jeweils im August und dauern bis Juli des Folgejahres. Die Studienplätze sind beschränkt.</span></li>
         <li><strong>Wahlmodule</strong><br><span>Am besten nach den Basismodulen besuchen. Bei der Anmeldung den Klassencode angeben, z. B. S1-27.</span></li>
-        <li><strong>Planung</strong><br><span>Mindestens zwei Jahre einplanen. Für die Ferienplanung gilt der <a href="https://www.bbzh.ch/services/unterrichtszeiten-ferienplaene/" target="_blank" rel="noopener">Ferienplan des Kantons Zürich</a>.</span></li>
+        <li><strong>Planung</strong><br><span>Mindestens zwei Jahre einplanen. Für die Ferienplanung gilt der <a href="https://www.bbzh.ch/wp-content/uploads/2026/01/Ferienplan_2026_2028_Homepage.pdf" target="_blank" rel="noopener">Ferienplan des Kantons Zürich</a>.</span></li>
         <li><strong>Technik</strong><br><span>Persönlicher Laptop erforderlich; die GIS-Module benötigen Windows.</span></li>
         <li><strong>Berufsprüfung</strong><br><span>Anmeldung jeweils sechs Monate vor Prüfungsbeginn; bis dahin müssen alle gültigen Modulabschlüsse vorliegen.</span></li>
       </ul>
@@ -255,7 +257,7 @@
 
 <section class="section section--dark" id="ablauf">
   <div class="wrap">
-    <p class="eyebrow">Weg zum Abschluss</p>
+    <p class="eyebrow">In fünf Schritten</p>
     <h2 style="font-size:var(--step-2)">Weg zum Abschluss</h2>
     <ol class="steps mt-2" style="max-width:70ch">
       <li><div><h3>Beratung und Standortbestimmung</h3><p>Wir klären mit Ihnen Voraussetzungen, Anrechnungen und den passenden Einstiegszeitpunkt.</p></div></li>
@@ -283,8 +285,9 @@
       <div>
         <ul class="filelist">
           <li><a href="https://www.berufsbildung-geomatik.ch/fileadmin/documents/Weiterbildung/QSK/PO_BP_Geomatiktechniker_d_genehmigt_20-05-2015.pdf" target="_blank" rel="noopener">Prüfungsordnung</a> <span>PDF · QSK</span></li>
+          <li><a href="https://www.berufsbildung-geomatik.ch/fileadmin/documents/Weiterbildung/Berufspr%C3%BCfung/Berufspr%C3%BCfung_Geomatiktechnikerin_Geomatiktechniker_%C3%84nderung_01.10.2026.pdf" target="_blank" rel="noopener">Änderung der Prüfungsordnung vom 1. Oktober 2026</a> <span>PDF · QSK</span></li>
           <li><a href="https://www.berufsbildung-geomatik.ch/fileadmin/documents/Weiterbildung/QSK/Wegleitung_Geomatiktechniker_d.pdf" target="_blank" rel="noopener">Wegleitung zur Prüfungsordnung</a> <span>PDF · QSK</span></li>
-          <li><a href="http://portal.tv-geo.ch/" target="_blank" rel="noopener">Anmeldung Berufsprüfung</a> <span>Portal Trägerverein</span></li>
+          <li><a href="https://portal.tv-geo.ch/" target="_blank" rel="noopener">Anmeldung Berufsprüfung</a> <span>Portal Trägerverein</span></li>
           <li><a href="assets/dokumente/teilnahmebedingungen-de.pdf" target="_blank" rel="noopener">Teilnahmebedingungen</a> <span>PDF</span></li>
           <li><a href="assets/dokumente/antrag-gleichwertigkeit-de.pdf" target="_blank" rel="noopener">Antrag Gleichwertigkeit Module</a> <span>PDF · QSK</span></li>
           <li><a href="https://www.sbfi.admin.ch/de/bundesbeitraege-fuer-kurse-die-auf-eidgenoessische-pruefungen-vorbereiten" target="_blank" rel="noopener">Bundesbeiträge (SBFI)</a> <span>Finanzierung</span></li>
@@ -303,6 +306,8 @@
     </div>
   </div>
 </section>
+</main>
+
 <!-- ================================================================ FOOTER -->
 <footer class="footer">
   <div class="wrap">
@@ -315,12 +320,12 @@
         <p style="font-size:.92rem">
           Sekretariat<br>Franziska André<br>
           Ringoldswilstrasse 228<br>3656 Tschingel<br>
-          Tel. +41 78 674 13 77<br>
+          Tel. <a href="tel:+41786741377">+41 78 674 13 77</a><br>
           <a href="mailto:franziska.andre@biz-geo.ch">franziska.andre@biz-geo.ch</a>
         </p>
       </div>
       <div>
-        <h4>Angebot</h4>
+        <h2>Angebot</h2>
         <ul>
           <li><a href="fachausweis.html">Eidg. Fachausweis Geomatiktechnik</a></li>
           <li><a href="fachausweis.html#basismodule">Basismodule</a></li>
@@ -330,7 +335,7 @@
         </ul>
       </div>
       <div>
-        <h4>Organisation</h4>
+        <h2>Organisation</h2>
         <ul>
           <li><a href="ueber-uns.html">Über uns &amp; Vision</a></li>
           <li><a href="ueber-uns.html#team">Team</a></li>
@@ -340,12 +345,14 @@
         </ul>
       </div>
       <div>
-        <h4>Service</h4>
+        <h2>Service</h2>
         <ul>
           <li><a href="veranstaltungen.html">Veranstaltungskalender</a></li>
           <li><a href="datenschutz.html">Datenschutz</a></li>
-          <li><a href="https://www.linkedin.com/company/geo-education/">LinkedIn</a></li>
-          <li><a href="https://www.instagram.com/geoeducation/">Instagram</a></li>
+          <li><a href="impressum.html">Impressum</a></li>
+          <li><a href="https://www.linkedin.com/company/geo-education/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.instagram.com/geoeducation/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.youtube.com/channel/UCszHWvXN95JVYlphGygHE7A" target="_blank" rel="noopener">YouTube</a></li>
         </ul>
       </div>
     </div>
