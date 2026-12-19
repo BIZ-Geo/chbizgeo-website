@@ -158,8 +158,9 @@ dann arbeitet Claude in GitHub Actions am Repo und öffnet PRs.
 - Kursdetails aus `kurse.csv` auf der Website zeigen (eigene Kursseiten oder aufklappbare Kurs-Chips).
 - Frage-Bot (`search-index.json`) wird je Region aus den noch nicht übersetzten Seiten gebaut
   (feste Texte deutsch) – ggf. auf die übersetzten Seiten umstellen.
-- Downloads (Schulplanung, Teilnahmebedingungen) liegen noch auf geo-education.ch → vor dem
-  Domainwechsel ins Repo holen.
+- Eigene PDFs liegen in `_source/assets/dokumente/` (Teilnahmebedingungen, Antrag Gleichwertigkeit; DE und FR,
+  IT verlinkt DE). Sprachzuordnung in `DOKUMENTE` in `build.py`. Neue Fassung: Datei gleichen Namens ersetzen.
+  Die Teilnahmebedingungen nennen noch geo-education.ch → beim Domainwechsel aktualisieren.
 - Livegang: `BASE`/hreflang auf biz-geo.ch; geprüfte Datenschutzerklärung (revidiertes DSG).
 
 ## Konventionen für Claude Code
