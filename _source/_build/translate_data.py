@@ -372,7 +372,7 @@ TRIPLES += [
 ("Modulpreise gemäss Preisliste;", "Prix des modules selon la liste de prix ;", "Prezzi dei moduli secondo il listino;"),
 ("Modulpreise auf den Modulseiten;", "Prix des modules sur les pages des modules ;", "Prezzi dei moduli nelle pagine dei moduli;"),
 ("Regionale Ansprechpersonen", "Interlocuteurs régionaux", "Referenti regionali"),
-("Milena Scrignari, Schulleitung Romandie", "Milena Scrignari, direction de l’école en Suisse romande", "Milena Scrignari, direzione scolastica nella Svizzera romanda"),
+("Loane Berset, Sekretariat Romandie", "Loane Berset, secrétariat Romandie", "Loane Berset, segreteria Romandia"),
 ("Ladina Rauch, Sekretariat Tessin", "Ladina Rauch, secrétariat Tessin", "Ladina Rauch, Segreteria Ticino"),
 ("Modulprüfungen – Termine", "Examens de module – dates", "Esami di modulo – date"),
 ]

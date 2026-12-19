@@ -615,8 +615,8 @@ ko_body = hero(
       </div>
       <div class="card">
         <h3>Regionale Ansprechpersonen</h3>
-        <p><strong>Romandie</strong><br>Milena Scrignari, Schulleitung Romandie<br>
-          <a href="mailto:milena.scrignari@biz-geo.ch">milena.scrignari@biz-geo.ch</a></p>
+        <p><strong>Romandie</strong><br>Loane Berset, Sekretariat Romandie<br>Hauterive NE<br>
+          <a href="mailto:loane.berset@biz-geo.ch">loane.berset@biz-geo.ch</a></p>
         <p><strong>Ticino</strong><br>Ladina Rauch, Sekretariat Tessin<br>via Brunari 5, 6500 Bellinzona<br>
           <a href="mailto:ladina.rauch@biz-geo.ch">ladina.rauch@biz-geo.ch</a></p>
       </div>
