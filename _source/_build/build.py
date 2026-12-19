@@ -4,7 +4,7 @@
 Header und Footer werden aus index.html extrahiert, damit es genau eine
 Quelle der Wahrheit gibt. Aufruf:  python3 _build/build.py
 """
-import html, re, pathlib
+import datetime, html, re, pathlib
 import daten
 
 esc = lambda t: html.escape(t, quote=False)
@@ -19,6 +19,11 @@ KURSE = sorted(KURSE, key=lambda e: (e["von"], e["titel"]))[:3]
 def kursbild(e):
     """Eyecatcher eines Termins: Bild des zugehörigen Moduls, sonst das 3D-Motiv."""
     return MODULE.get(e["modul"].lower(), {}).get("bild") or "S2"
+
+
+def kursart(e):
+    """Kachelfarbe eines Termins: wie das Modul (Basis greige, Wahl navy); ohne Modul wie das 3D-Motiv."""
+    return MODULE.get(e["modul"].lower(), {}).get("kind") or "wahl"
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 index = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -38,8 +43,9 @@ def home_module(kind):
 def home_termine():
     mon = daten.MONATE_KURZ[daten.REGION]
     # markierte Termine (startseite=ja) zuerst; fehlen welche, mit den nächsten Terminen auffüllen
-    termine = [e for e in EVENTS if e["startseite"]][:5]
-    termine += [e for e in EVENTS if not e["startseite"]][:5 - len(termine)]
+    serien = [z for _, zeilen in daten.termin_serien(EVENTS) for z in zeilen]
+    termine = [e for e in serien if e["startseite"]][:5]
+    termine += [e for e in serien if not e["startseite"]][:5 - len(termine)]
     termine.sort(key=lambda e: (e["von"], e["titel"]))
     if not termine:
         return f'      <li class="events__leer">{esc(daten.t("keine_termine"))}</li>\n'
@@ -94,6 +100,7 @@ for _name, _inhalt in (("basismodule", home_module("basis")), ("wahlmodule", hom
                        ("zahlen", home_zahlen()), ("nav-module", nav_module())):
     index = re.sub(rf"(<!-- DATEN:{_name} -->\n).*?(<!-- /DATEN:{_name} -->)",
                    lambda mt, i=_inhalt: mt.group(1) + i + mt.group(2), index, flags=re.S)
+index = re.sub(r"© \d{4} BIZ Geo", f"© {datetime.date.today().year} BIZ Geo", index)
 (ROOT / "index.html").write_text(index, encoding="utf-8")
 
 HEADER = index[index.index("<!-- ================================================================ HEADER -->"):
@@ -123,8 +130,45 @@ TAIL = ('<script src="assets/site.js"></script>\n'
         '<script src="assets/chatbot.js"></script>\n</body>\n</html>\n')
 
 
+# Dokumente in der Sprache der Region (eigene PDFs in assets/dokumente/, QSK-Dokumente beim Trägerverein).
+# Wo es keine Fassung gibt, bleibt die deutsche (z. B. Teilnahmebedingungen und Antrag auf Italienisch).
+# Die Links im deutschen Quelltext unten (PO, WL, …) werden für FR/IT durch die Fassung der Region ersetzt.
+_TV = {"de": "https://www.berufsbildung-geomatik.ch", "fr": "https://www.formation-geomatique.ch",
+       "it": "https://www.formazione-geomatica.ch"}
+PO = _TV["de"] + "/fileadmin/documents/Weiterbildung/QSK/PO_BP_Geomatiktechniker_d_genehmigt_20-05-2015.pdf"
+PO_2026 = (_TV["de"] + "/fileadmin/documents/Weiterbildung/Berufspr%C3%BCfung/"
+           "Berufspr%C3%BCfung_Geomatiktechnikerin_Geomatiktechniker_%C3%84nderung_01.10.2026.pdf")
+WL = _TV["de"] + "/fileadmin/documents/Weiterbildung/QSK/Wegleitung_Geomatiktechniker_d.pdf"
+QSK_SEITE = _TV["de"] + "/de/weiterbildung/kommission-fuer-qualitaetssicherung-qsk.html"
+PORTAL = "https://portal.tv-geo.ch/"
+SBFI = "https://www.sbfi.admin.ch/de/bundesbeitraege-fuer-kurse-die-auf-eidgenoessische-pruefungen-vorbereiten"
+# Ferienplan der Baugewerblichen Berufsschule Zürich (gilt 2026–2028; danach neue Datei auf bbzh.ch)
+FERIENPLAN = "https://www.bbzh.ch/wp-content/uploads/2026/01/Ferienplan_2026_2028_Homepage.pdf"
+DOKUMENTE = {
+    "fr": {"assets/dokumente/teilnahmebedingungen-de.pdf": "assets/dokumente/teilnahmebedingungen-fr.pdf",
+           "assets/dokumente/antrag-gleichwertigkeit-de.pdf": "assets/dokumente/antrag-gleichwertigkeit-fr.pdf",
+           PO: _TV["fr"] + "/fileadmin/documents/Weiterbildung/QSK/PO_BP_Geomatiktechniker_f_genehmigt_20.05.2015.pdf",
+           PO_2026: _TV["fr"] + ("/fileadmin/documents/Weiterbildung/Berufspr%C3%BCfung/L_examen_professionnel_de_"
+                                 "technicienne_en_g%C3%A9omatique_technicien_en_g%C3%A9omatique_Modification_01.10.2026.pdf"),
+           WL: _TV["fr"] + "/fileadmin/documents/Weiterbildung/QSK/Wegleitung_Geomatiktechniker_f_01.pdf",
+           QSK_SEITE: _TV["fr"] + "/formation-continue/commission-dassurance-qualite-c-aq.html",
+           f'"{PORTAL}"': f'"{PORTAL}?lang=FR"',
+           SBFI: "https://www.sbfi.admin.ch/fr/subventions-federales-pour-cours-preparatoires-aux-examens-federaux"},
+    "it": {PO: _TV["it"] + "/fileadmin/documents/Weiterbildung/QSK/PO_BP_Geomatiktechniker_i_genehmigt_20.05.2015.pdf",
+           PO_2026: _TV["it"] + ("/fileadmin/documents/Weiterbildung/Berufspr%C3%BCfung/L_esame_federale_di_professione_"
+                                 "di_tecnica_in_geomatica_tecnico_in_geomatica_Modifica_01.10.2026.pdf"),
+           WL: _TV["it"] + "/fileadmin/documents/Weiterbildung/QSK/Wegleitung_i.pdf",
+           QSK_SEITE: _TV["it"] + "/formazione-continua/commissione-di-garanzia-della-qualita-c-gq.html",
+           f'"{PORTAL}"': f'"{PORTAL}?lang=IT"',
+           SBFI: "https://www.sbfi.admin.ch/it/contributi-per-i-corsi-di-preparazione-agli-esami-federali"},
+}
+
+
 def page(slug, title, desc, body):
-    html = HEAD.format(title=title, desc=desc, slug=slug) + HEADER + body + FOOTER + TAIL
+    html = (HEAD.format(title=title, desc=desc, slug=slug) + HEADER + '<main id="inhalt">\n' + body
+            + "</main>\n\n" + FOOTER + TAIL)
+    for de, ersatz in DOKUMENTE.get(daten.REGION, {}).items():
+        html = html.replace(de, ersatz)
     (ROOT / slug).write_text(html, encoding="utf-8")
     print("geschrieben:", slug)
 
@@ -186,7 +230,7 @@ fa_body = hero(
             <li><strong>Aufbau</strong><br><span>5 Basismodule + mind. 5 Wahlmodule + Abschlussarbeit</span></li>
             <li><strong>Dauer</strong><br><span>Rund 2 Jahre berufsbegleitend</span></li>
             <li><strong>Unterricht</strong><br><span>Präsenzkurse primär in Zürich oder Zug, viele Kurstage online</span></li>
-            <li><strong>Kosten</strong><br><span>Modulpreise auf den Modulseiten; <a href="https://www.sbfi.admin.ch/de/bundesbeitraege-fuer-kurse-die-auf-eidgenoessische-pruefungen-vorbereiten" target="_blank" rel="noopener">Bundesbeiträge</a> möglich</span></li>
+            <li><strong>Kosten</strong><br><span>Modulpreise auf den Modulseiten; <a href=\"""" + SBFI + """\" target="_blank" rel="noopener">Bundesbeiträge</a> möglich</span></li>
             <li><strong>Voraussetzungen</strong><br><span>EFZ Geomatiker/in oder gleichwertige Qualifikation mit Berufspraxis</span></li>
             <li><strong>Abschluss</strong><br><span>Eidg. Fachausweis nach bestandener Berufsprüfung</span></li>
           </ul>
@@ -237,7 +281,7 @@ fa_body = hero(
         <li><strong>Modulprüfungen</strong><br><span>Jedes Modul schliesst mit einer Modulprüfung ab; bestanden ab Note 4, gültig während sechs Jahren.</span></li>
         <li><strong>Lehrgangsstart</strong><br><span>Die Basismodule starten jeweils im August und dauern bis Juli des Folgejahres. Die Studienplätze sind beschränkt.</span></li>
         <li><strong>Wahlmodule</strong><br><span>Am besten nach den Basismodulen besuchen. Bei der Anmeldung den Klassencode angeben, z. B. S1-27.</span></li>
-        <li><strong>Planung</strong><br><span>Mindestens zwei Jahre einplanen. Für die Ferienplanung gilt der <a href="https://www.bbzh.ch/services/unterrichtszeiten-ferienplaene/" target="_blank" rel="noopener">Ferienplan des Kantons Zürich</a>.</span></li>
+        <li><strong>Planung</strong><br><span>Mindestens zwei Jahre einplanen. Für die Ferienplanung gilt der <a href=\"""" + FERIENPLAN + """\" target="_blank" rel="noopener">Ferienplan des Kantons Zürich</a>.</span></li>
         <li><strong>Technik</strong><br><span>Persönlicher Laptop erforderlich; die GIS-Module benötigen Windows.</span></li>
         <li><strong>Berufsprüfung</strong><br><span>Anmeldung jeweils sechs Monate vor Prüfungsbeginn; bis dahin müssen alle gültigen Modulabschlüsse vorliegen.</span></li>
       </ul>
@@ -247,7 +291,7 @@ fa_body = hero(
 
 <section class="section section--dark" id="ablauf">
   <div class="wrap">
-    <p class="eyebrow">Weg zum Abschluss</p>
+    <p class="eyebrow">In fünf Schritten</p>
     <h2 style="font-size:var(--step-2)">Weg zum Abschluss</h2>
     <ol class="steps mt-2" style="max-width:70ch">
       <li><div><h3>Beratung und Standortbestimmung</h3><p>Wir klären mit Ihnen Voraussetzungen, Anrechnungen und den passenden Einstiegszeitpunkt.</p></div></li>
@@ -274,12 +318,13 @@ fa_body = hero(
       </div>
       <div>
         <ul class="filelist">
-          <li><a href="https://www.berufsbildung-geomatik.ch/fileadmin/documents/Weiterbildung/QSK/PO_BP_Geomatiktechniker_d_genehmigt_20-05-2015.pdf" target="_blank" rel="noopener">Prüfungsordnung</a> <span>PDF · QSK</span></li>
-          <li><a href="https://www.berufsbildung-geomatik.ch/fileadmin/documents/Weiterbildung/QSK/Wegleitung_Geomatiktechniker_d.pdf" target="_blank" rel="noopener">Wegleitung zur Prüfungsordnung</a> <span>PDF · QSK</span></li>
-          <li><a href="http://portal.tv-geo.ch/" target="_blank" rel="noopener">Anmeldung Berufsprüfung</a> <span>Portal Trägerverein</span></li>
-          <li><a href="https://geo-education.ch/wp-content/uploads/2026/07/1_Teilnahmebedingungen_20260716.pdf" target="_blank" rel="noopener">Teilnahmebedingungen</a> <span>PDF</span></li>
-          <li><a href="https://geo-education.ch/wp-content/uploads/2020/06/Antragsformular-fu%CC%88r-Gleichwertigkeit_D.pdf" target="_blank" rel="noopener">Antrag Gleichwertigkeit Module</a> <span>PDF · QSK</span></li>
-          <li><a href="https://www.sbfi.admin.ch/de/bundesbeitraege-fuer-kurse-die-auf-eidgenoessische-pruefungen-vorbereiten" target="_blank" rel="noopener">Bundesbeiträge (SBFI)</a> <span>Finanzierung</span></li>
+          <li><a href=\"""" + PO + """\" target="_blank" rel="noopener">Prüfungsordnung</a> <span>PDF · QSK</span></li>
+          <li><a href=\"""" + PO_2026 + """\" target="_blank" rel="noopener">Änderung der Prüfungsordnung vom 1. Oktober 2026</a> <span>PDF · QSK</span></li>
+          <li><a href=\"""" + WL + """\" target="_blank" rel="noopener">Wegleitung zur Prüfungsordnung</a> <span>PDF · QSK</span></li>
+          <li><a href=\"""" + PORTAL + """\" target="_blank" rel="noopener">Anmeldung Berufsprüfung</a> <span>Portal Trägerverein</span></li>
+          <li><a href="assets/dokumente/teilnahmebedingungen-de.pdf" target="_blank" rel="noopener">Teilnahmebedingungen</a> <span>PDF</span></li>
+          <li><a href="assets/dokumente/antrag-gleichwertigkeit-de.pdf" target="_blank" rel="noopener">Antrag Gleichwertigkeit Module</a> <span>PDF · QSK</span></li>
+          <li><a href=\"""" + SBFI + """\" target="_blank" rel="noopener">Bundesbeiträge (SBFI)</a> <span>Finanzierung</span></li>
         </ul>
       </div>
     </div>
@@ -314,7 +359,7 @@ wb_body = hero(
     '<a class="btn btn--primary" href="anmeldung.html">Kurs buchen</a>') + """
 <section class="section" id="fachgebiete">
   <div class="wrap">
-    <p class="eyebrow">Fachgebiete</p>
+    <p class="eyebrow">Kursangebot</p>
     <h2 style="font-size:var(--step-2)">Fachgebiete</h2>
     <p class="lead mb-3">""" + esc(daten.satz("fachgebiete_lead", n=len(fields))) + """</p>
     <div class="grid grid--3">
@@ -341,7 +386,7 @@ wb_body = hero(
         </span>
       </a>
 """ for key, kind, code, t, meta in [
-    (kursbild(e), "basis" if kursbild(e).startswith("B") else "wahl",
+    (kursbild(e), kursart(e),
      f"{daten.t('kurs')} {e['klasse']}" if e["klasse"] else daten.t("einzelkurs"), esc(e["titel"]),
      esc(" · ".join(x for x in (e["datum_lang"], e["ort"]) if x)))
     for e in KURSE
@@ -364,7 +409,7 @@ wb_body = hero(
       <div class="grid" style="gap:1.25rem">
         <div class="audience"><h3>Berufsbegleitend</h3><p>Modulare Termine, planbar neben dem Tagesgeschäft.</p></div>
         <div class="audience"><h3>Anerkannt</h3><p>Module zahlen auf den eidg. Fachausweis ein.</p></div>
-        <div class="audience"><h3>Gefördert</h3><p><a href="https://www.sbfi.admin.ch/de/bundesbeitraege-fuer-kurse-die-auf-eidgenoessische-pruefungen-vorbereiten" target="_blank" rel="noopener">Bundesbeiträge</a> für die Vorbereitung auf die Berufsprüfung.</p></div>
+        <div class="audience"><h3>Gefördert</h3><p><a href=\"""" + SBFI + """\" target="_blank" rel="noopener">Bundesbeiträge</a> für die Vorbereitung auf die Berufsprüfung.</p></div>
         <div class="audience"><h3>Mehrsprachig</h3><p>Angebote in allen Sprachregionen der Schweiz.</p></div>
       </div>
     </div>
@@ -512,11 +557,12 @@ ub_body = hero(
       </div>
       <div>
         <ul class="filelist">
-          <li><a href="https://www.berufsbildung-geomatik.ch/fileadmin/documents/Weiterbildung/QSK/PO_BP_Geomatiktechniker_d_genehmigt_20-05-2015.pdf" target="_blank" rel="noopener">Prüfungsordnung Berufsprüfung Geomatiktechnik</a> <span>PDF · QSK</span></li>
-          <li><a href="https://www.berufsbildung-geomatik.ch/fileadmin/documents/Weiterbildung/QSK/Wegleitung_Geomatiktechniker_d.pdf" target="_blank" rel="noopener">Wegleitung zur Prüfungsordnung</a> <span>PDF · QSK</span></li>
-          <li><a href="http://portal.tv-geo.ch/" target="_blank" rel="noopener">Anmeldung Berufsprüfung (QSK)</a> <span>Portal Trägerverein</span></li>
-          <li><a href="https://geo-education.ch/wp-content/uploads/2020/06/Antragsformular-fu%CC%88r-Gleichwertigkeit_D.pdf" target="_blank" rel="noopener">Antrag Gleichwertigkeit Module</a> <span>PDF · QSK</span></li>
-          <li><a href="https://www.berufsbildung-geomatik.ch/de/weiterbildung/kommission-fuer-qualitaetssicherung-qsk.html" target="_blank" rel="noopener">Reglement Abschlussarbeit</a> <span>QSK</span></li>
+          <li><a href=\"""" + PO + """\" target="_blank" rel="noopener">Prüfungsordnung Berufsprüfung Geomatiktechnik</a> <span>PDF · QSK</span></li>
+          <li><a href=\"""" + PO_2026 + """\" target="_blank" rel="noopener">Änderung der Prüfungsordnung vom 1. Oktober 2026</a> <span>PDF · QSK</span></li>
+          <li><a href=\"""" + WL + """\" target="_blank" rel="noopener">Wegleitung zur Prüfungsordnung</a> <span>PDF · QSK</span></li>
+          <li><a href=\"""" + PORTAL + """\" target="_blank" rel="noopener">Anmeldung Berufsprüfung (QSK)</a> <span>Portal Trägerverein</span></li>
+          <li><a href="assets/dokumente/antrag-gleichwertigkeit-de.pdf" target="_blank" rel="noopener">Antrag Gleichwertigkeit Module</a> <span>PDF · QSK</span></li>
+          <li><a href=\"""" + QSK_SEITE + """\" target="_blank" rel="noopener">QSK beim Trägerverein</a> <span>Website</span></li>
         </ul>
       </div>
     </div>
@@ -550,6 +596,7 @@ an_body = hero(
     "Für den gesamten Lehrgang, für einzelne Module oder für Einzelkurse – die Anmeldung läuft online.") + """
 <section class="section">
   <div class="wrap">
+    <h2 class="sr-only">Was möchten Sie buchen?</h2>
     <div class="grid grid--3">
       <div class="card">
         <h3>Lehrgang Geomatiktechnik</h3>
@@ -636,5 +683,16 @@ ds_body = hero("Datenschutz", "Datenschutzerklärung",
 </section>
 """
 page("datenschutz.html", "Datenschutz", "Datenschutzerklärung von BIZ Geo.", ds_body)
+
+# ----------------------------------------------------------------- IMPRESSUM
+# Text je Sprache in _build/impressum/<region>.html (Angaben gemäss Handelsregister)
+im_body = hero("Impressum", "Impressum", "Angaben zur Betreiberin dieser Website.") + """
+<section class="section">
+  <div class="wrap rechtstext">
+""" + (pathlib.Path(__file__).parent / "impressum" / f"{daten.REGION}.html").read_text(encoding="utf-8") + """
+  </div>
+</section>
+"""
+page("impressum.html", "Impressum", "Impressum von BIZ Geo: Betreiberin, Adresse und Handelsregister.", im_body)
 
 print("\nFertig.")

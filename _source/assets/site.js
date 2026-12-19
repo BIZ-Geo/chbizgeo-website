@@ -1,4 +1,4 @@
-/* BIZ Geo – Prototyp: Mobile-Navigation + aktiver Navigationszustand */
+/* BIZ Geo – Navigation (mobil und Untermenüs), aktiver Menüpunkt, gemerkte Sprachregion, Scroll-Effekte */
 document.addEventListener('DOMContentLoaded', function () {
   var burger = document.querySelector('.burger');
   var nav = document.querySelector('.nav');
@@ -57,14 +57,12 @@ document.addEventListener('DOMContentLoaded', function () {
     if (href === here) a.setAttribute('aria-current', 'page');
   });
 
-  // Sprachumschalter: im Prototyp nur DE aktiv, FR/IT als Platzhalter
-  document.querySelectorAll('.langs a[data-placeholder]').forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      e.preventDefault();
-      alert('Sprachversion "' + a.textContent.trim() + '" ist im Prototyp noch nicht hinterlegt.\n' +
-            'Vorgesehenes URL-Schema: biz-geo.ch/' + a.textContent.trim().toLowerCase() + '/…');
-    });
-  });
+  // Sprachregion merken (nur im Browser, kein Cookie): Die Einstiegsseite leitet beim
+  // nächsten Besuch direkt in die zuletzt besuchte Region weiter.
+  var region = document.documentElement.lang;
+  if (region === 'de' || region === 'fr' || region === 'it') {
+    try { localStorage.setItem('bizgeo_region', region); } catch (e) { /* z. B. privater Modus */ }
+  }
 
   /* --------------------------------------------------- Scroll-Bewegung ----
      Nur aktivieren, wenn der Nutzer keine reduzierte Bewegung wünscht.     */

@@ -65,7 +65,7 @@ def block(title, inner):
     if not inner:
         return ""
     return (f'<section class="section section--tight">\n  <div class="wrap">\n'
-            f'    <p class="eyebrow">{esc(title)}</p>\n{inner}\n  </div>\n</section>\n')
+            f'    <h2 class="eyebrow">{esc(title)}</h2>\n{inner}\n  </div>\n</section>\n')
 
 
 def voraussetzungen_html(m):
@@ -115,7 +115,7 @@ def kurse_details_html(m):
                                          d.get("kosten", "")) if x)
         kopf = (f'<span class="kurs__name">{esc(name)}</span>'
                 + (f'<span class="kurs__fakten">{esc(fakten)}</span>' if fakten else ""))
-        inhalt = "".join(f'<h4>{esc(t("k_" + feld))}</h4>{absatz_html(d[feld])}'
+        inhalt = "".join(f'<h3>{esc(t("k_" + feld))}</h3>{absatz_html(d[feld])}'
                          for feld in ("beschreibung", "voraussetzungen", "ziel", "inhalt") if d.get(feld))
         if inhalt:
             out.append(f'<details class="kurs"><summary>{kopf}</summary><div class="kurs__inhalt">{inhalt}</div></details>')
@@ -191,7 +191,7 @@ def page(key, m):
     im = t("basismodul_im") if kind == "basis" else t("wahlmodul_im")
     doc = (HEAD.format(title=esc(f"{t('modul')} {code} – {m['title']}"),
                        desc=esc(f"{t('modul')} {code} {m['title']} – {im}"))
-           + HEADER + body + FOOTER + TAIL)
+           + HEADER + '<main id="inhalt">\n' + body + "</main>\n\n" + FOOTER + TAIL)
     (ROOT / f"modul-{key}.html").write_text(doc, encoding="utf-8")
     return f"modul-{key}.html"
 

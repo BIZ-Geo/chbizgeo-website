@@ -223,7 +223,9 @@ def module():
             "kurse": liste(z.get("kurse", "")),
             "lektionen": f"{z['lektionen']} {t('lektionen')}" if z.get("lektionen") else "",
             "kosten": chf(z["kosten_chf"]) if z.get("kosten_chf") else "",
-            "bild": (z.get("bild") or code).upper(),    # Eyecatcher-Motiv (assets/eyecatcher/<bild>.png)
+            # Eyecatcher-Motiv (assets/eyecatcher/<bild>.png); Schreibweise wie die Datei (z. B. B5n),
+            # der Excel-Import gleicht sie ab – Linux (GitHub Actions) unterscheidet Gross/klein
+            "bild": z.get("bild") or code,
         }
     return out
 

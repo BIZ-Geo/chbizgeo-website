@@ -16,6 +16,7 @@
 <body>
 <!-- ================================================================ HEADER -->
 <header class="header">
+  <a class="skip" href="#inhalt">Zum Inhalt</a>
   <div class="wrap header__inner">
     <a class="logo" href="index.html" aria-label="BIZ Geo – Startseite">
       <img class="logo__mark" src="assets/logo-bizgeo.png" alt="BIZ Geo">
@@ -56,7 +57,7 @@
             <li><a href="veranstaltungen.html#highlights">Highlights</a></li>
           </ul>
         </li>
-        <li class="has-sub">
+        <li class="has-sub has-sub--rechts">
           <a href="ueber-uns.html">Über uns</a>
           <button class="sub-toggle" aria-expanded="false" aria-label="Untermenü Über uns"></button>
           <ul class="submenu">
@@ -79,6 +80,7 @@
   </div>
 </header>
 
+<main id="inhalt">
 
 <section class="hero">
   <div class="wrap">
@@ -94,22 +96,6 @@
     <p class="eyebrow">Alle Termine</p>
     <h2 style="font-size:var(--step-2)">Kommende Veranstaltungen</h2>
     <ul class="events mt-2">
-      <li class="events__monat">Dezember 2026</li>
-      <li>
-        <span class="event__date"><b>10</b><span>Dez</span></span>
-        <span><span class="event__title">Infoanlässe und “Student for a day”-Termine im Bachelor in Geomatik Herbstsemester 2026</span><br><span class="event__meta"></span></span>
-        <span class="event__tag">Anlass</span>
-      </li>
-      <li>
-        <span class="event__date"><b>10</b><span>Dez</span></span>
-        <span><span class="event__title">Modulabschluss Pers. Kompetenz (B1-2026)</span><br><span class="event__meta">17:00 – 19:00 Uhr · PH ZH</span></span>
-        <span class="event__tag">Prüfung</span>
-      </li>
-      <li>
-        <span class="event__date"><b>14</b><span>Dez</span></span>
-        <span><span class="event__title">Modulabschluss Kommunikation; Präsentieren (B2-2026)</span><br><span class="event__meta">08:30 – 16:30 Uhr · PH ZH</span></span>
-        <span class="event__tag">Prüfung</span>
-      </li>
       <li class="events__monat">Januar 2027</li>
       <li>
         <span class="event__date"><b>05</b><span>Jan</span></span>
@@ -196,17 +182,14 @@
       Hier zeigen wir auch Hinweise unserer Partnerschulen.</p>
     <div class="grid grid--3">
       <div class="card">
-        <span class="event__tag" style="border-color:var(--geo-navy-2);color:var(--geo-navy-2);margin-bottom:.6rem;display:inline-block">Partner · FHNW</span>
-        <h3>Infoanlässe und “Student for a day”-Termine im Bachelor in Geomatik Herbstsemester 2026</h3>
-        <p>10. Dezember 2026</p>
-      </div>
-      <div class="card">
         <h3>Anmeldeschluss Abschlussarbeit eidg. Fachausweis für Session 2027-2</h3>
         <p>5. März 2027</p>
       </div>
     </div>
   </div>
 </section>
+</main>
+
 <!-- ================================================================ FOOTER -->
 <footer class="footer">
   <div class="wrap">
@@ -219,12 +202,12 @@
         <p style="font-size:.92rem">
           Sekretariat<br>Franziska André<br>
           Ringoldswilstrasse 228<br>3656 Tschingel<br>
-          Tel. +41 78 674 13 77<br>
+          Tel. <a href="tel:+41786741377">+41 78 674 13 77</a><br>
           <a href="mailto:franziska.andre@biz-geo.ch">franziska.andre@biz-geo.ch</a>
         </p>
       </div>
       <div>
-        <h4>Angebot</h4>
+        <h2>Angebot</h2>
         <ul>
           <li><a href="fachausweis.html">Eidg. Fachausweis Geomatiktechnik</a></li>
           <li><a href="fachausweis.html#basismodule">Basismodule</a></li>
@@ -234,7 +217,7 @@
         </ul>
       </div>
       <div>
-        <h4>Organisation</h4>
+        <h2>Organisation</h2>
         <ul>
           <li><a href="ueber-uns.html">Über uns &amp; Vision</a></li>
           <li><a href="ueber-uns.html#team">Team</a></li>
@@ -244,12 +227,14 @@
         </ul>
       </div>
       <div>
-        <h4>Service</h4>
+        <h2>Service</h2>
         <ul>
           <li><a href="veranstaltungen.html">Veranstaltungskalender</a></li>
           <li><a href="datenschutz.html">Datenschutz</a></li>
-          <li><a href="https://www.linkedin.com/company/geo-education/">LinkedIn</a></li>
-          <li><a href="https://www.instagram.com/geoeducation/">Instagram</a></li>
+          <li><a href="impressum.html">Impressum</a></li>
+          <li><a href="https://www.linkedin.com/company/geo-education/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.instagram.com/geoeducation/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.youtube.com/channel/UCszHWvXN95JVYlphGygHE7A" target="_blank" rel="noopener">YouTube</a></li>
         </ul>
       </div>
     </div>
