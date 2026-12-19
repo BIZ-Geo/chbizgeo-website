@@ -630,14 +630,8 @@ page("kontakt.html", "Kontakt", "Kontakt zum Sekretariat des Bildungszentrums Ge
 ds_body = hero("Datenschutz", "Datenschutzerklärung",
                "Informationen zur Bearbeitung von Personendaten auf biz-geo.ch.") + """
 <section class="section">
-  <div class="wrap" style="max-width:75ch">
-    <h2 style="font-size:var(--step-2)">Platzhalter</h2>
-    <p>
-      Dieser Text wird vor dem Livegang durch die geprüfte Datenschutzerklärung ersetzt
-      (revidiertes Schweizer DSG). Zu regeln sind mindestens: verantwortliche Stelle,
-      bearbeitete Daten, Anmeldeformulare, Newsletter, Analyse-Tools, Aufbewahrung,
-      Rechte der betroffenen Personen und Kontaktadresse.
-    </p>
+  <div class="wrap rechtstext">
+""" + (pathlib.Path(__file__).parent / "datenschutz" / f"{daten.REGION}.html").read_text(encoding="utf-8") + """
   </div>
 </section>
 """

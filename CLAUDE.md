@@ -48,7 +48,7 @@ deshalb `BIZGEO_SITE` nie auf einen anderen Ordner (schon gar nicht die Repo-Wur
 | Skript | Zweck |
 |---|---|
 | `build_regions.py` | **Hauptskript.** Baut Root-Picker + `de/ fr/ it/` nach `_source/_site/`. Für jede Region (fr, it, de – DE zuletzt) ruft es die drei folgenden mit `BIZGEO_REGION=<region>` auf, kopiert `assets/` und übersetzt die festen Seitentexte (FR/IT). Meldet je Region die Anzahl Module/Kurse/Termine und am Ende unübersetzte DE-Reste. |
-| `build.py` | Hauptseiten aus Inline-DE-HTML (fachausweis, weiterbildung, veranstaltungen, ueber-uns, anmeldung, kontakt, datenschutz); füllt ausserdem die `<!-- DATEN:… -->`-Bereiche der Quell-`index.html` (Module, Termine, Highlights) mit den Inhalten der Region. |
+| `build.py` | Hauptseiten aus Inline-DE-HTML (fachausweis, weiterbildung, veranstaltungen, ueber-uns, anmeldung, kontakt, datenschutz – Text je Sprache in `_build/datenschutz/{de,fr,it}.html`); füllt ausserdem die `<!-- DATEN:… -->`-Bereiche der Quell-`index.html` (Module, Termine, Highlights) mit den Inhalten der Region. |
 | `build_modules.py` | 13 Modul-Detailseiten `modul-b1…s8.html` aus `daten/<region>/module.csv`. |
 | `build_index.py` | `assets/search-index.json` für den Frage-Bot. |
 | `xlsx_import.py` | Prüft `daten/<region>/inhalte.xlsx` (Blätter Module, Kurse, Fachgebiete, Termine, Team) und schreibt daraus `team.csv`, `module.csv`, `fachgebiete.csv`, `kursangebot.csv`, `veranstaltungen.csv`, `kurse.csv` (alle Kursdetails). Exit 1 bei Fehlern; `--pruefen`, `--region`, `--bericht`. Braucht `openpyxl`. |
@@ -160,7 +160,8 @@ dann arbeitet Claude in GitHub Actions am Repo und öffnet PRs.
   (feste Texte deutsch) – ggf. auf die übersetzten Seiten umstellen.
 - Downloads (Schulplanung, Teilnahmebedingungen) liegen noch auf geo-education.ch → vor dem
   Domainwechsel ins Repo holen.
-- Livegang: `BASE`/hreflang auf biz-geo.ch; geprüfte Datenschutzerklärung (revidiertes DSG).
+- Livegang: `BASE`/hreflang auf biz-geo.ch. Datenschutzerklärung (Entwurf in `_build/datenschutz/`) fachlich
+  prüfen lassen und anpassen, wenn neue Dienste dazukommen (Cookies, Analyse, Newsletter, eingebettete Inhalte).
 
 ## Konventionen für Claude Code
 
