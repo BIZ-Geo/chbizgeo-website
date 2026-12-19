@@ -152,7 +152,7 @@ dann arbeitet Claude in GitHub Actions am Repo und öffnet PRs.
 - Team: Kontaktangaben für die übrigen Personen ergänzen (nur mit Einverständnis); Fotos evtl. später.
 - Termine/Highlights: künftig aus der Schulplanung auf OneDrive (Struktur und Zugriff in Abklärung).
 - Regionale Sekretariate: `SEKRETARIAT` in `build_regions.py` setzt Footer und Kontaktseite je Region
-  (Ticino: Segreteria Ticino, Ladina Rauch, Bellinzona). Romandie: Adresse noch ausstehend, zeigt bis dahin Tschingel.
+  (Romandie: Loane Berset, Hauterive NE; Ticino: Ladina Rauch, Bellinzona).
 - Ticino: Lektionen der IT-Module fehlen auf der alten Seite.
 - Eyecatcher-Zuordnung FR/IT (Spalte «Bild») fachlich prüfen; ggf. eigene Motive für FR S9/S10, IT F-Module.
 - Kursdetails aus `kurse.csv` auf der Website zeigen (eigene Kursseiten oder aufklappbare Kurs-Chips).
