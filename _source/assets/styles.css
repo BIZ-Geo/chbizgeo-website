@@ -586,3 +586,9 @@ a.card { text-decoration: none; color: inherit; }
   .anim [data-reveal-group] > * { opacity: 1 !important; transform: none !important; transition: none !important; }
   .anim .hero__inner { transform: none !important; opacity: 1 !important; }
 }
+
+/* Rechtstexte (Datenschutz) */
+.rechtstext{max-width:75ch}
+.rechtstext h2{font-size:var(--step-1);margin:2.4rem 0 .6rem}
+.rechtstext p{margin:0 0 1rem}
+.rechtstext__stand{font-size:.9rem;opacity:.7}

@@ -629,8 +629,8 @@ ko_body = hero(
       </div>
       <div class="card">
         <h3>Regionale Ansprechpersonen</h3>
-        <p><strong>Romandie</strong><br>Milena Scrignari, Schulleitung Romandie<br>
-          <a href="mailto:milena.scrignari@biz-geo.ch">milena.scrignari@biz-geo.ch</a></p>
+        <p><strong>Romandie</strong><br>Loane Berset, Sekretariat Romandie<br>Hauterive NE<br>
+          <a href="mailto:loane.berset@biz-geo.ch">loane.berset@biz-geo.ch</a></p>
         <p><strong>Ticino</strong><br>Ladina Rauch, Sekretariat Tessin<br>via Brunari 5, 6500 Bellinzona<br>
           <a href="mailto:ladina.rauch@biz-geo.ch">ladina.rauch@biz-geo.ch</a></p>
       </div>
@@ -644,14 +644,8 @@ page("kontakt.html", "Kontakt", "Kontakt zum Sekretariat des Bildungszentrums Ge
 ds_body = hero("Datenschutz", "Datenschutzerklärung",
                "Informationen zur Bearbeitung von Personendaten auf biz-geo.ch.") + """
 <section class="section">
-  <div class="wrap" style="max-width:75ch">
-    <h2 style="font-size:var(--step-2)">Platzhalter</h2>
-    <p>
-      Dieser Text wird vor dem Livegang durch die geprüfte Datenschutzerklärung ersetzt
-      (revidiertes Schweizer DSG). Zu regeln sind mindestens: verantwortliche Stelle,
-      bearbeitete Daten, Anmeldeformulare, Newsletter, Analyse-Tools, Aufbewahrung,
-      Rechte der betroffenen Personen und Kontaktadresse.
-    </p>
+  <div class="wrap rechtstext">
+""" + (pathlib.Path(__file__).parent / "datenschutz" / f"{daten.REGION}.html").read_text(encoding="utf-8") + """
   </div>
 </section>
 """
