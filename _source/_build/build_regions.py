@@ -51,6 +51,59 @@ REGIONS = [("de", "Deutschschweiz", "Deutsch"),
            ("it", "Ticino", "Italiano")]
 REGION_NAME = {c: n for c, n, _ in REGIONS}
 
+# Regionale Sekretariate: ersetzen in Footer und auf der Kontaktseite das zentrale Sekretariat
+# (Franziska André, Tschingel). Texte direkt in der Sprache der Region. Regionen ohne Eintrag
+# zeigen das zentrale Sekretariat. «karte»: Eintrag der Karte «Regionale Ansprechpersonen», den das
+# zentrale Sekretariat ersetzt (None = zentrales Sekretariat zuoberst einfügen).
+SEKRETARIAT = {
+    "fr": {"titel": "Secrétariat Romandie", "name": "Loane Berset", "strasse": None,
+           "ort": "Hauterive NE", "mail": "loane.berset@biz-geo.ch", "tel": None,
+           "tel_label": "Tél.", "zentral": "Secrétariat central", "eyebrow": "Secrétariat", "karte": None},
+    "it": {"titel": "Segreteria Ticino", "name": "Ladina Rauch", "strasse": "via Brunari 5",
+           "ort": "6500 Bellinzona", "mail": "ladina.rauch@biz-geo.ch", "tel": None,
+           "tel_label": "Tel.", "zentral": "Segreteria centrale", "eyebrow": "Segreteria", "karte": "Ticino"},
+}
+_ZENTRAL_MAIL = '<a href="mailto:franziska.andre@biz-geo.ch">franziska.andre@biz-geo.ch</a>'
+_FOOTER_ALT = re.compile(r'Sekretariat<br>Franziska André<br>\s*Ringoldswilstrasse 228<br>3656 Tschingel<br>\s*'
+                         r'Tel\. \+41 78 674 13 77<br>\s*' + re.escape(_ZENTRAL_MAIL))
+_KONTAKT_ALT = re.compile(r'<p class="eyebrow">Sekretariat</p>(\s*<h2[^>]*>)Bildungszentrum Geomatik Schweiz</h2>\s*'
+                          r'<p>\s*Franziska André<br>\s*Ringoldswilstrasse 228<br>\s*3656 Tschingel\s*</p>\s*'
+                          r'<p>\s*Tel\. <a href="tel:\+41786741377">\+41 78 674 13 77</a><br>\s*'
+                          r'E-Mail ' + re.escape(_ZENTRAL_MAIL) + r'\s*</p>')
+_KONTAKT_H3 = '<h3>Regionale Ansprechpersonen</h3>'
+
+
+def sekretariat(html, region, fname):
+    """Setzt das regionale Sekretariat ein (vor der Übersetzung, auf dem deutschen Quelltext)."""
+    s = SEKRETARIAT.get(region)
+    if not s:
+        return html
+    mail = f'<a href="mailto:{s["mail"]}">{s["mail"]}</a>'
+    tel = f'{s["tel_label"]} {s["tel"]}<br>\n          ' if s["tel"] else ''
+    adresse = f'{s["strasse"]}<br>{s["ort"]}' if s["strasse"] else s["ort"]      # ohne Strasse: nur Ort
+    html, n = _FOOTER_ALT.subn(f'{s["titel"]}<br>{s["name"]}<br>\n          {adresse}<br>\n'
+                               f'          {tel}{mail}', html)
+    assert n == 1, f"{region}/{fname}: Footer-Adresse nicht gefunden"
+    if fname == "kontakt.html":
+        tel_link = (f'{s["tel_label"]} <a href="tel:{s["tel"].replace(" ", "")}">{s["tel"]}</a><br>\n          '
+                    if s["tel"] else '')
+        html, n = _KONTAKT_ALT.subn(
+            lambda m: f'<p class="eyebrow">{s["eyebrow"]}</p>{m.group(1)}{s["titel"]}</h2>\n        '
+                      f'<p>\n          {s["name"]}<br>\n          {adresse}\n        </p>\n'
+                      f'        <p>\n          {tel_link}E-mail {mail}\n        </p>', html)
+        assert n == 1, f"{region}/kontakt.html: Sekretariat nicht gefunden"
+        # Zentrales Sekretariat in der Karte «Regionale Ansprechpersonen»
+        zentral = (f'<p><strong>{s["zentral"]}</strong><br>Franziska André<br>Ringoldswilstrasse 228, 3656 Tschingel<br>\n'
+                   f'          {s["tel_label"]} <a href="tel:+41786741377">+41 78 674 13 77</a><br>\n          {_ZENTRAL_MAIL}</p>')
+        if s["karte"]:
+            html, n = re.subn(r'<p><strong>' + re.escape(s["karte"]) + r'</strong>.*?</p>', lambda m: zentral, html,
+                              flags=re.S)
+        else:
+            html, n = html.replace(_KONTAKT_H3, _KONTAKT_H3 + '\n        ' + zentral, 1), html.count(_KONTAKT_H3)
+        assert n == 1, f"{region}/kontakt.html: Karte nicht gefunden"
+    return html
+
+
 EXCLUDE = {"varianten.html", "design-vorschau.html",
            "biz-geo-komplett.html", "biz-geo-praesentation.html"}
 
@@ -75,6 +128,7 @@ def hreflang(fname):
 
 def process(html, region, fname):
     # Inhalte übersetzen (nur FR/IT; DE bleibt Quelltext)
+    html = sekretariat(html, region, fname)
     if region != "de":
         html = translate(html, region)
     html = re.sub(r'<html lang="[^"]*"', f'<html lang="{region}"', html, count=1)
